@@ -1,0 +1,50 @@
+# 工作记录文档 (WORKLOG)
+
+* **日期**: 2026-11-18
+* **任务阶段**:
+  1. 完成第一阶段基础 CLI 搭建与端到端真实验证（累计估算花费 `$0.4854`）。
+  2. 完成 GitHub AI 影视工作流调研并武装全套前期制作与后期剪辑工具，同步建好《大唐双龙传》前期基础资产底座。
+
+## 第二阶段：工具链武装升级清单
+
+1. **安装内置 `ffmpeg-static` (`^5.3.0`)**
+   * 通过 `FFMPEG_BINARIES_URL=https://registry.npmmirror.com/-/binary/ffmpeg-static` 安装至项目本地 `node_modules`，避免破坏用户全局 Homebrew 路径。
+   * 新增 [media.js](file:///Users/apple/Desktop/ai-short-film/src/media.js)：实现 `probeVideo`、`extractFrame`（首/尾帧抽取）及 `stitchVideos`（多镜头自动统一分辨率/帧率/48kHz 立体声，支持硬切与 `xfade` + `acrossfade` 交叉转场合成）。
+2. **项目圣经与资产连续性系统（[bible.js](file:///Users/apple/Desktop/ai-short-film/src/bible.js)）**
+   * 管理 `projects/<name>/bible.json`（涵盖 `maps` 地理舆图、`scenes` 战阵/场景布局、`characters` 人物 3D 造型）。
+   * 实现 `buildContinuityContext`，使 `image` / `draft` 支持 `--project` / `--char` / `--scene` / `--map` 自动注入外观锚点词与定妆图。
+   * 实现 CLI `asset` 命令：生成圣经资产图后自动将相对路径回填写入 `bible.json`。
+3. **剧本拆镜与预算引擎（[storyboard.js](file:///Users/apple/Desktop/ai-short-film/src/storyboard.js)）**
+   * 使用 `gemini-3.6-flash` + JSON Schema (`responseJsonSchema`) 将故事拆解为结构化角色/地图/场景定义与分镜表，输出整片全流程预估预算，并支持一键并入 `bible.json`。
+4. **过场动画与镜头延展（[client.js](file:///Users/apple/Desktop/ai-short-film/src/client.js) / [cli.js](file:///Users/apple/Desktop/ai-short-film/src/cli.js)）**
+   * 补全 `generateTransition`（首尾帧 3–10s 插值过场）与 `extendVideo`（基于 `previous_interaction_id` 续写 3–10s），并统一抽取 `executeVideoInteraction` 公共逻辑。
+5. **专属导演 Skill 与《大唐双龙传》起步骨架**
+   * 写入 [.agents/skills/short-film-director/SKILL.md](file:///Users/apple/Desktop/ai-short-film/.agents/skills/short-film-director/SKILL.md)。
+   * 初始化 [projects/datang-shuanglong/bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json) 与 [projects/datang-shuanglong/README.md](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/README.md)，预置隋末中原与洛阳沙盘舆图、扬州运河夜色/洛阳冷兵器战阵布局，以及寇仲、徐子陵 3D 三视图造型圣经。
+
+## 第三阶段（2026-11-19）：《大唐双龙传》写实电影 CG 与 2D 先行资产档案建立
+
+1. **CLI `--mode 2d|3d` 支持**（[cli.js](file:///Users/apple/Desktop/ai-short-film/src/cli.js)、[bible.js](file:///Users/apple/Desktop/ai-short-film/src/bible.js)）
+   * 新增 `--mode 2d` 与 `--mode 3d` 模式：角色先出 `3:4` 写实电影 2D 定妆照并记录到 `referenceImages2d`；后续切到 `--mode 3d` 时会自动继承 `referenceImages2d` 作为参考图，确保 2D 转 3D 人脸与服饰零漂移。
+2. **完成历史地理与原著人物外貌/兵器考据，更新 [projects/datang-shuanglong/bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json)**
+   * 总基调锁定为**写实电影级 CG（Live-action photorealistic historical Chinese wuxia cinema CGI）**。
+   * `maps` 补充 `suimo_grand_map_2d`（2D 古风绢本历史舆图）与 `suimo_sandtable_3d`（3D 军事地形沙盘），涵盖 617–618 年真实割据势力与小说飞马牧场、江都、宋阀等重点。
+   * `characters` 依据黄易原著扩充至 24 位主要人物（含双龙、正道红颜、魔门两派六道、三大宗师、门阀皇室与割据群雄），精准刻画外貌特征、服饰材质与专属兵器（如婠婠白衣赤足+天魔缎带/双斩、徐子陵空手九字真言、宇文化及高瘦古挫、毕玄月泉矛等；暂按原著三大宗师“散人宁道奇”对应“五行散人”待用户确认）。
+
+3. **升级交互式 3D 军事地形沙盘（Three.js WebGL）与“天刀宋缺”重绘**
+   * 新增 [sandtable-server.js](file:///Users/apple/Desktop/ai-short-film/src/sandtable-server.js)、[web/sandtable/](file:///Users/apple/Desktop/ai-short-film/web/sandtable/index.html) 及 [sandtable-data.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/sandtable-data.json)，实现大尺度隋末 3D 地形沙盘（覆盖横断山、秦岭、太行、大巴山/神农架、川蜀盆地、关中平原、黄河/长江/运河等水系、14 座关隘城池模型及 4 条战役推演线），支持 360° 自由旋转、滚轮俯冲查看微缩城防细节、点击弹出历史与原著双线情报、预设机位飞跃及一键导出纯净 3D 机位底图保存至 `projects/datang-shuanglong/maps/`。
+   * 依据原著卷二十六修正 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json) 宋缺设定并完成两轮迭代：初版纠偏胡须重甲与直剑问题（`characters/song_que-2d-2026-11-19T02-42-34.jpg`）；第二轮采纳导演审片反馈，剔除“半拔刀摆拍”与偏儒雅的文士词汇，强化“冷酷狂傲、隐带煞气的南霸天刀尊”锐利骨相、利落收腕武袍与“长刀完全归鞘、双手负后回眸压迫感”，重绘定稿 `characters/song_que-2d-2026-11-19T03-13-32.jpg` 并通过审片。
+4. **2D 历史舆图局部手术式微调定稿（`suimo_grand_map_2d-v3.jpg`）**
+   * 基于初版 `suimo_grand_map_2d-2026-11-19T02-07-31.jpg` 进行两步高推理等级（`2K`, `thinking: high`）图生图局部修复：替换左上角现代玻璃煤油灯为隋唐陶瓷注油明火灯盏、清理全部错乱假字与陕北误标“洛水”、纠正“五陵→五岭”、将“飞马牧场”东迁至川鄂交界秦巴/神农架山谷并完整补回“河北”与“黄河”墨书题字，定稿图已更新写入 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json)。
+5. **逐人物精细打磨第 1 位：寇仲三时期跨年龄/境遇演进 2D 图谱**
+   * **20岁基准定稿 (`kou_zhong`)**：基于初版人脸消除现代方形皮带扣替换为古青铜玉环革带，将兵器重塑为云纹圆盘护手弯月宽背宝刀“井中月”（`characters/kou_zhong-2d-v2.jpg`）。
+   * **三期同脸衍生**：以 `kou_zhong-2d-v2.jpg` 为统一人脸锚点（`--ref`），分别生成 16 岁扬州街头混混期 `kou_zhong_youth`（清瘦少年的破麻衣补丁装与码头背景，`characters/kou_zhong_youth-2d-2026-11-19T05-34-53.jpg`）及 25 岁巅峰统帅期 `kou_zhong_commander`（棱角沉毅、浅疤微沧桑、明光双镜铠+绯红披风+井中月，`characters/kou_zhong_commander-2d-2026-11-19T05-35-23.jpg`），均已写入 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json)。
+6. **逐人物精细打磨第 2 位：徐子陵“市井泥腿子野性痞骨 + 仙风道骨”三时期图谱定稿**
+   * 淘汰首版偏白净偶像感的远景试样（`characters/xu_ziling-2d-2026-11-19T05-51-10.jpg`），重写三阶段设定并定脸 20 岁基准图 `characters/xu_ziling-2d-2026-11-19T06-04-51.jpg`（浅麦粗砺肤质、歪襟水洗麻衣、单手插腰带散漫痞笑并存竹林清气）。
+   * 以此为统一 `--ref` 人脸锚点衍生 **16岁扬州混混期** `xu_ziling_youth`（瘦骨野性乱发补丁衣，`characters/xu_ziling_youth-2d-2026-11-19T06-07-17.jpg`）与 **25岁隐士大宗师期** `xu_ziling_master`（细雨松崖青竹簪、深松青宽袍麻绳腰系、仙风道骨外象下仍留一丝散淡痞韵，`characters/xu_ziling_master-2d-2026-11-19T06-07-49.jpg`），全套已写入 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json)（累计估算总花费 `$1.0902`）。
+
+## 第一阶段实测踩坑保留备忘
+
+* `Node fetch` 代理需通过 `undici` `ProxyAgent` + `resolveProxyUrl` 接管 macOS 系统代理。
+* `@google/genai@^3.6.0` 默认 `apiVersion` 为 `v1`，调用 `gemini-omni-1.2-flash` 需显式设定 `v1beta`。
+* `v1beta` `interactions` 接口不允许同时传入 `previous_interaction_id` 与 `generation_config.video_config.task`，且暂不支持 `'upscale'` 枚举值；因此 `editVideo` 与 `upscaleVideo` 通过 `previous_interaction_id` + 指令 + 目标 `response_format.resolution` 完成重绘导出。

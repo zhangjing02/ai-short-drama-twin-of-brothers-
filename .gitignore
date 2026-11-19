@@ -1,0 +1,14 @@
+# Secrets
+.env
+.env.local
+
+# Dependencies
+node_modules/
+
+# Generated media outputs & local session state
+outputs/
+workspace/
+
+# OS & Logs
+.DS_Store
+*.log

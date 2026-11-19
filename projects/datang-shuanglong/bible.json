@@ -1,0 +1,362 @@
+{
+  "version": 2,
+  "project": "datang-shuanglong",
+  "title": "大唐双龙传 (Twin Dragons of the Great Tang)",
+  "era": "Late Sui to Early Tang Dynasty China (617-618 AD), turbulent warlord era",
+  "visualStyle": "Live-action photorealistic historical Chinese wuxia cinema CGI, feature film visual effects quality, authentic human skin pores and natural subsurface scattering, weathered Sui-Tang silk, hemp, leather, and hammered iron armor textures, natural volumetric atmospheric lighting, 35mm anamorphic film lens look, strictly avoiding anime, cartoon, cel-shaded, or Qing-era elements",
+  "colorPalette": "Weathered bronze, dusty ochre earth, soot iron grey, misty Jiangnan celadon, warm bronze-brazier and beeswax-candlelight amber",
+  "maps": {
+    "suimo_grand_map_2d": {
+      "id": "suimo_grand_map_2d",
+      "name": "隋末群雄割据与小说重点地理舆图 (2D古风堪舆)",
+      "description": "结合617-618年历史真实政区与《大唐双龙传》重点据点绘制的古风绢本彩绘舆图（v3 定稿）",
+      "promptAnchor": "Museum-grade ancient Chinese silk scroll cartographic map depicting Late Sui Dynasty China (617-618 AD) and the world of Twin Dragons of the Great Tang, rendered in photorealistic weathered mineral pigments, fine ink brushwork, and aged gold-leaf borders on textured silk parchment resting on a dark weathered wooden table lit on the upper left by an authentic Sui-Tang ceramic oil lamp dish with flickering warm flame (strictly NO modern glass kerosene lanterns). Geographically accurate coastline, Shandong peninsula, mountain ranges (Qinling, Taihang, Wuling Five Ridges), and five major rivers painted clearly in slate-indigo ink: Yellow River (黄河), Huai River (淮水), Grand Canal (大运河), and Yangtze River (长江). Clean crisp traditional Chinese ink calligraphy labels placed strictly at historically accurate positions with zero gibberish glyphs: '突厥', '高丽', '黄河', '太原', '河北', '长安', '洛阳', '瓦岗', '飞马牧场' (tucked cleanly in the Daba/Shennongjia mountains between 长安 and 江陵), '淮水', '大运河', '扬州', '江陵', '长江', '五岭', and '岭南'. Top-right gold-framed vertical title reading '隋末天下大势图'.",
+      "referenceImages": [
+        "maps/suimo_grand_map_2d-v3.jpg"
+      ],
+      "updatedAt": "2026-11-19T03:38:45.000Z"
+    },
+    "suimo_sandtable_3d": {
+      "id": "suimo_sandtable_3d",
+      "name": "隋末大势 3D 军事地形沙盘图",
+      "description": "立体地形沙盘：呈现关中、太原、中原洛阳-瓦岗、河北、江淮扬州、飞马牧场与岭南战略纵深",
+      "promptAnchor": "Photorealistic live-action film 3D topographical military war-table diorama of Late Sui China (617-618 AD), crafted from dark carved slate, weathered walnut wood, hammered bronze mountain ridges, and deep translucent jade-blue resin river channels (Yellow River, Grand Canal, Yangtze River). Geographically accurate strategic basins and mountain passes: western Guanzhong plateau (Chang'an), northern Shanxi mountains (Taiyuan), central Yiluo valley (Luoyang and Wagang), northeastern Hebei plains, southeastern Yangzhou canal port, secluded Sichuan-Hubei canyon (Feima Ranch), and southern Five Ridges barrier (Lingnan Song Clan). Tiny sculpted wooden-and-bronze walled citadels, miniature colored silk faction pennants, and subtle strategic campaign lines marking key rival power blocs. Cinematic warm candle-and-torch key light slicing across cool slate shadows, 35mm cinema macro depth of field.",
+      "referenceImages": [
+        "maps/suimo_sandtable_3d-2026-11-19T02-08-30.jpg"
+      ],
+      "updatedAt": "2026-11-19T02:09:15.002Z"
+    },
+    "luoyang_campaign_map": {
+      "id": "luoyang_campaign_map",
+      "name": "洛阳外围攻防地形沙盘",
+      "description": "东都洛阳、北邙山、伊洛水系与虎牢关东出咽喉要道战役地形沙盘",
+      "promptAnchor": "Photorealistic film 3D tactical sand-table diorama of the Luoyang basin in 618 AD. Square rammed-earth walled city of Luoyang at the center, Mangshan ridge rising sharply along the northern flank, Luo River and Yi River winding past the southern and eastern walls, and the narrow fortified Hulao Pass canyon on the eastern approach. Miniaturized carved wooden watchtowers, earthen siege ramps, and painted bronze cavalry/infantry formation markers facing off across the plain, warm torch-like rim light against cool slate mist.",
+      "referenceImages": []
+    }
+  },
+  "characters": {
+    "kou_zhong_youth": {
+      "id": "kou_zhong_youth",
+      "name": "寇仲（少年混混期 · 16岁）",
+      "role": "双龙之一·扬州街头混混（16岁，清瘦桀骜，机敏痞气，粗布补丁）",
+      "promptAnchor": "16-year-old Chinese teenage street urchin Kou Zhong in Yangzhou — sharing the EXACT SAME facial bone structure, bright roguish eyes, arched heroic brows, nose bridge, and sun-tanned warm complexion as adult Kou Zhong, but 4-5 years younger: slightly leaner youthful cheekbones and thinner teenage frame, shaggy unkempt black hair tied messily half-up with a frayed hemp string leaving wild stray bangs across his forehead. Dressed in faded dirty-ochre and ash-grey coarse patched Sui-era linen short tunic (loose tattered sleeves, frayed hem, rope-tied waist) with worn cloth-wrapped sandals/leggings, completely unarmed, standing with a sharp alert street-smart smirk and restless fighting spirit.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait (knee-up street stance, 3:4 portrait) of 16-year-old Kou Zhong during his destitute street-urchin days in Yangzhou. Strictly preserve the exact same eyes, brows, nose, mouth shape, and facial identity of the adult Kou Zhong in the reference image, de-aged by 4-5 years into a leaner, slightly scrawnier 16-year-old boy with weathered sun-tanned dusty skin and street smudges. Messy shaggy dark hair loosely bunched up with an old frayed hemp cord and stray locks falling over his forehead; dressed in worn-out faded brown-grey coarse linen rags with stitched patches and a simple hemp rope belt (strictly NO armor, NO weapons, NO metal belt buckles). Posed slightly sideways in an alert roguish street posture with thumbs hooked in his rope belt or arms loosely crossed, casting a cocky shrewd half-smirk. Background: misty dawn canal wharf alleys of Late Sui Yangzhou with wooden boat masts and timber shacks in soft bokeh, 35mm cinema photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset character turnaround sheet of 16-year-old Kou Zhong, neutral matte light-grey backdrop, preserving his exact teenage face, messy hemp-tied hair, faded patched linen rags, and rope waist belt.",
+      "referenceImages2d": [
+        "characters/kou_zhong_youth-2d-2026-11-19T05-34-53.jpg"
+      ],
+      "referenceImages": [],
+      "updatedAt": "2026-11-19T05:35:23.241Z"
+    },
+    "kou_zhong": {
+      "id": "kou_zhong",
+      "name": "寇仲（少帅初立期 · 20岁）",
+      "role": "双龙之一·江湖少侠与起兵初成（20岁，阳刚野性，井中月重刀初锋）",
+      "promptAnchor": "20-year-old Chinese male martial hero (Kou Zhong), lean muscular athletic build, warm sun-tanned skin, sharp heroic eyebrows, intense ambitious eyes with roguish charisma and fearless dominance. Dark hair tied neatly into a windswept warrior topknot. Dressed in layered Late Sui indigo-black and weathered bronze-trimmed martial tunic slightly open at the collar, leather bracers, ancient embossed bronze-ring leather-and-cloth sash (NO modern prong buckles), wielding his curved 3-foot pristine heavy single-edged Jingzhongyue Dao broadsword (wide upturned crescent belly, thick blunt back spine, carved cloud-bronze disk guard).",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait (knee-up heroic stance) of 20-year-old Kou Zhong, sun-tanned athletic Chinese martial hero with sharp eyebrows, fearless ambitious gaze and slight confident grin. Wearing Late Sui indigo-black and weathered bronze shoulder armor tunic, embossed bronze-ring waist sash, and gripping the curved Jingzhongyue heavy broadsword. Misty dawn military camp background.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset character turnaround sheet of 20-year-old Kou Zhong, neutral matte light-grey studio backdrop, even three-point lighting. Full-body front, 3/4 side, and back views matching his exact face from the 2D benchmark, windswept topknot, indigo-black tunic with weathered bronze shoulder plates, embossed bronze-ring sash, leather bracers, and curved Jingzhongyue broadsword with matching curved scabbard.",
+      "referenceImages2d": [
+        "characters/kou_zhong-2d-v2.jpg"
+      ],
+      "referenceImages": [],
+      "updatedAt": "2026-11-19T05:34:30.000Z"
+    },
+    "kou_zhong_commander": {
+      "id": "kou_zhong_commander",
+      "name": "寇仲（统帅争霸巅峰期 · 25岁）",
+      "role": "少帅军统帅·一代年轻霸主（25岁，沉雄冷冽，明光轻铠披风配井中月）",
+      "promptAnchor": "25-year-old battle-hardened Chinese military commander and ambitious warlord contender Kou Zhong — sharing the EXACT SAME facial bone structure, brows, nose, and identity as 20-year-old Kou Zhong, subtly aged 5 years into rugged peak manhood: sharper sculpted jawline, thicker weathered brow, faint tiny scar grazing his outer eyebrow, deeply weathered bronze-tanned skin, and calm, razor-sharp ambitious eyes holding a subtle dangerous warlord smirk stripped of youthful recklessness. Dark hair swept back tightly into an ornate blackened iron warrior topknot crown. Wearing authentic Late Sui / Early Tang dark hammered-iron and gilt-bronze Mingguang chestplate light armor (characteristic round bronze mirror plaques on chest) over a deep crimson-and-black war robe with a heavy charcoal-crimson commander cloak billowing in dusk wind, bronze-plate leather belt, one hand resting heavily on the cloud-bronze hilt of his curved Jingzhongyue broadsword hanging at his hip (or blade casually held angled downward at his side with natural battlefield authority).",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait (slightly low-angle heroic 3/4 knee-up stance) of 25-year-old Supreme Warlord Commander Kou Zhong at the height of his Shaoshuai Army campaign. Strictly preserve the exact same facial identity, nose bridge, brow ridge, and eyes of the 20-year-old Kou Zhong reference image, matured by 5 years with a more chiseled angular jaw, hardened battle-tested sun-weathered skin, tiny faint scar near the temple-brow, and a calm, ruthless, commanding half-smile of absolute confidence. Full black hair bound tightly under an engraved dark-iron Sui warrior topknot crown. Dressed in authentic historical Sui-Tang hammered blackened-steel Mingguang light cavalry armor (ornate dual bronze mirror chest plates over dark indigo-crimson brocade under-robe) and a heavy dark-crimson weathered wool commander cloak whipping in dusk wind, heavy embossed leather-and-bronze war belt (NO modern buckles). Right hand resting authoritatively on the carved cloud-bronze hilt of his sheathed curved Jingzhongyue broadsword (or holding the heavy broad blade angled low downward with unforced battlefield majesty). Background: high earthen fortress parapet at stormy crimson dusk overlooking distant banners and watchtower torchlight, 35mm cinema photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset character turnaround sheet of 25-year-old Commander Kou Zhong, neutral matte light-grey backdrop, preserving his matured warlord face, iron warrior crown, Sui-Tang Mingguang light armor with crimson cloak, and curved Jingzhongyue broadsword.",
+      "referenceImages2d": [
+        "characters/kou_zhong_commander-2d-2026-11-19T05-35-23.jpg"
+      ],
+      "referenceImages": [],
+      "updatedAt": "2026-11-19T05:35:51.064Z"
+    },
+    "xu_ziling_youth": {
+      "id": "xu_ziling_youth",
+      "name": "徐子陵（扬州混混期 · 16岁）",
+      "role": "双龙之一·扬州泥腿子野少年（16岁，清瘦带痞、晒黑粗砺、不驯混混底色）",
+      "promptAnchor": "16-year-old gritty Chinese teenage street urchin Xu Ziling in Yangzhou — sharing the EXACT SAME lean earthy face, sun-tanned textured skin, natural wild brows, bright street-smart eyes, and mischievous relaxed smirk as 20-year-old Xu Ziling, de-aged 4-5 years into a wiry scrawny street rat. Unkempt shaggy black hair tied hurriedly with frayed hemp twine, messy bangs framing an unpolished sunburnt face full of stubborn street-kid nerve and calm underlying depth. Dressed in dusty faded patched coarse grey hemp rags with sleeves rolled roughly up his lean forearms and a plain rope waist cord (NO weapons, NO belt buckles), lounging with an irreverent street-alley ease in misty Yangzhou wharf lanes.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait (medium knee-up framing matching a casting still, 3:4 portrait) of 16-year-old gritty street urchin Xu Ziling in Yangzhou. Strictly preserve the exact lean wire-tough face, sun-tanned coarse skin texture, wild natural brows, and mischievously bright perceptive eyes of the 20-year-old Xu Ziling reference image, de-aged by 4-5 years into a scrawnier, dusty teen street rascal (ZERO pretty-boy idol softness). Messy shaggy black hair roughly knotted with hemp string; dressed in ragged, frayed patched ash-grey hemp tunic with collar open and sleeves pushed haphazardly to his elbows, tied with rough rope (NO weapons, NO metal buckles). Leaning casually with one shoulder angled, weight shifted onto one leg and thumbs tucked lazily into his rope belt, wearing an unbothered sly street grin against a misty Yangzhou canal dock alley, 35mm cinema photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset character turnaround sheet of 16-year-old Xu Ziling, neutral matte light-grey backdrop, preserving his earthy sun-tanned teen rascal face, messy hemp-tied hair, and patched ash-grey coarse linen rags.",
+      "referenceImages2d": [
+        "characters/xu_ziling_youth-2d-2026-11-19T06-07-17.jpg"
+      ],
+      "referenceImages": [],
+      "updatedAt": "2026-11-19T06:07:48.545Z"
+    },
+    "xu_ziling": {
+      "id": "xu_ziling",
+      "name": "徐子陵（长生诀破茧期 · 20岁）",
+      "role": "双龙之一·市井痞骨初蕴清气（20岁，泥腿子野性不改，散漫松弛，浅麦粗砺）",
+      "promptAnchor": "20-year-old Chinese grassroots martial wanderer Xu Ziling — raised in the rough alleys of Yangzhou alongside Kou Zhong, retaining an unmistakable street-rat grit, raw earthy charisma, and lifelong unbothered roguish streak beneath his growing internal-martial stillness. NOT a pretty-boy idol or soft scholar: lean wire-tough frame, warm sun-tanned olive-bronze skin showing real pores and outdoor roughness, angular cheekbones, thick natural untamed eyebrows, bright sly yet unexpectedly lucid deep eyes, and a relaxed crooked half-grin free of aristocratic stiffness. Long dark hair tied haphazardly half-up with a worn slate-blue cloth strip while unruly loose strands brush his face. Wearing washed faded moon-white inner tunic and pale celadon-grey coarse Sui hemp martial robes draped loosely — collar slightly askew and relaxed rather than primly buttoned, sleeves casually pushed slightly, simple cloth wrap belt with NO metal buckles, completely unarmed.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait (medium knee-up cinematic casting framing from mid-thigh up so his facial features, skin texture, and relaxed street-born posture fill the frame clearly, 3:4 portrait) of 20-year-old Xu Ziling. Strictly avoid pale pretty-boy idol looks or prim noble posture: cast an earthy, sun-tanned, wire-lean Chinese young man from the streets with authentic weathered skin pores, sharp rugged jaw, natural untrimmed eyebrows, mischievous yet lucid perceptive eyes, and an easygoing crooked street-kid half-smile — equal parts street rascal and unburdened Taoist wanderer. Dark hair loosely half-tied with a faded slate-blue linen strip with messy windswept bangs at his temples. Dressed in simple washed moon-white and muted celadon-grey coarse hemp martial robes worn loosely and unpretentiously (collar casually open a touch, cloth sash wrapped simply with zero metal buckles, NO sword or weapon). Standing unposed with weight shifted casually onto one hip and one thumb hooked lazily in his cloth waist belt, natural easy slouch contrasting the ethereal misty mountain-bamboo dawn trail behind him, 35mm cinema photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset character turnaround sheet of 20-year-old Xu Ziling, neutral matte light-grey backdrop, even studio lighting. Front, 3/4 side, and back views matching his earthy sun-tanned roguish yet lucid face from the 2D benchmark, messy slate-blue ribbon hair, and loosely draped moon-white and celadon-grey coarse hemp robes.",
+      "referenceImages2d": [
+        "characters/xu_ziling-2d-2026-11-19T06-04-51.jpg"
+      ],
+      "referenceImages": [],
+      "updatedAt": "2026-11-19T06:05:13.742Z"
+    },
+    "xu_ziling_master": {
+      "id": "xu_ziling_master",
+      "name": "徐子陵（大宗师隐士期 · 25岁）",
+      "role": "武道宗师·道骨藏痞隐者（25岁，仙风道骨外象下犹存市井洒脱不羁）",
+      "promptAnchor": "25-year-old Chinese grandmaster hermit Xu Ziling — sharing the EXACT SAME earthy lean bone structure, weathered sun-tanned textured skin, wild brows, and unpolished street-born features as 20-year-old Xu Ziling, matured 5 years into an extraordinary paradox: true Taoist sage transcendence layered over an irrepressible street-kid irreverence. Deep calm eyes that still hold a twinkle of amused roguish freedom; long wind-tousled hair gathered loosely with a plain green bamboo pin. Wearing wide-sleeved weathered deep pine-celadon and ink-charcoal coarse linen hermit robes draped effortlessly loose at the collar (still casually unbothered, tied with plain cloth cord, zero weapons, zero armor, zero jewelry), radiating timeless mountain-sage grace fused with raw earthy authenticity.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait (medium knee-up framing, 3:4 portrait) of 25-year-old Grandmaster Xu Ziling. Strictly preserve the exact sun-tanned lean rugged facial identity, untamed brows, and lively mouth contour of the 20-year-old Xu Ziling reference image, subtly weathered by 5 years of war and wandering: profound Taoist calm and immortal mountain-mist poise around his lucid eyes blended seamlessly with a faint lifelong street-rascal ease and playful irreverence. Long dark hair with subtle temple wisps tied loosely with a simple rustic bamboo pin. Dressed in wide-sleeved weathered deep pine-celadon and ink-charcoal textured linen hermit robes worn comfortably loose around the neckline and belted with twisted hemp cord (completely unarmed, no metal buckles). Standing in natural unforced relaxation beside misty pine cliff rocks in soft mountain rain — embodying genuine celestial sage bearing that never forgot the Yangzhou alleys, 35mm cinema photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset character turnaround sheet of 25-year-old Hermit Xu Ziling, neutral matte light-grey backdrop, preserving his matured earthy-transcendent face, bamboo-pinned tousled hair, and wide-sleeved deep pine-celadon coarse linen robes.",
+      "referenceImages2d": [
+        "characters/xu_ziling_master-2d-2026-11-19T06-07-49.jpg"
+      ],
+      "referenceImages": [],
+      "updatedAt": "2026-11-19T06:08:18.306Z"
+    },
+    "shifeixuan": {
+      "id": "shifeixuan",
+      "name": "师妃暄",
+      "role": "慈航静斋圣女（圣洁空灵，出尘脱俗）",
+      "promptAnchor": "19-year-old ethereal Chinese female swordswoman (Shi Feixuan), transcendent classic beauty, pure porcelain-clear skin, crystal-clear compassionate yet detached eyes, dark hair styled in a simple neat Taoist-style bun with subtle white silk ribbon. Dressed in layered flowing pure snow-white linen and sheer silk robes fluttering gently in wind, holding the ancient spirit-like Sekong Sword (Color-Emptiness straight Chinese jian) with serene wisdom rather than bloodlust.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Shi Feixuan, an ethereal 19-year-old Chinese swordswoman of sacred tranquil beauty, clear calm eyes piercing worldly illusion. Wearing layered pure snow-white coarse-and-fine silk robes with delicate sheer veil sleeves billowing softly, holding the ancient straight Sekong Jian sword vertically in serene poise. Soft backlit misty mountain-temple dawn, photorealistic skin and flowing fabric physics.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Shi Feixuan, neutral light-grey backdrop, front, 3/4 side, and back views matching her pure snow-white layered silk robes, serene facial portrait close-up, and the straight Sekong Jian sword detail.",
+      "referenceImages2d": [
+        "characters/shifeixuan-2d-2026-11-19T02-09-50.jpg"
+      ],
+      "referenceImages": [],
+      "updatedAt": "2026-11-19T02:10:10.181Z"
+    },
+    "song_que": {
+      "id": "song_que",
+      "name": "天刀宋缺",
+      "role": "岭南宋阀阀主·一代刀尊（冷酷狂傲、隐带煞气、骨相锋利、天刀归鞘不轻出）",
+      "promptAnchor": "42-year-old towering ruthless martial supreme grandmaster and Lingnan hegemon Song Que (the Heavenly Blade), radiating a lethal, untamed domineering Southern overlord aura. Harshly chiseled, blade-sharp angular facial bone structure (high cheekbones, razor-sharp jawline, weathered tanned complexion, clean-shaven NO beard — utterly devoid of soft scholarly delicacy), fiercely slanted sword-brows over icy, hawk-like piercing eyes brimming with cold disdain and barely restrained killing intent, stark jet-black topknot with wind-swept silver-frosted hair strands at temples. Tailored fitted-sleeve (NOT baggy sweeping court sleeves) dark charcoal-black and deep dried-blood crimson brocade martial robe cinched cleanly with a heavy embossed leather-and-bronze warlord belt. A massive single-edged wide-spined curved Chinese Dao broadsword rests COMPLETELY SHEATHED inside its dark wood-and-bronze scabbard at his left hip — blade completely hidden and UNDRAWN, NEVER holding a drawn weapon. Stands like a human blade itself with hands clasped behind his back or arms hanging naturally idle.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait (slightly low-angle heroic 3/4 view) of Grandmaster Song Que — a cold, fiercely arrogant, menacing Southern martial overlord whose lethal sharpness radiates purely from his own body rather than a posed weapon. Blade-chiseled harsh handsome bone structure (razor-sharp jawline, high cheekbones, intense predatory hawk eyes slanting under sharp brows, clean-shaven weathered tough skin, zero soft scholarly charm), dark high-knotted hair with loose silver-frosted temple locks whipping across his brow in wind. Wearing a sharp-shouldered, fitted-forearm tailored dark iron-charcoal and deep crimson patterned Sui-era martial long coat cinched tightly by a heavy leather-and-bronze belt, dark fabric coattails snapping fiercely sideways. His heavy broad curved Chinese Dao broadsword remains COMPLETELY SHEATHED at his hip in a stark black-iron scabbard with ZERO exposed blade — one hand casually clasped behind his back, the other arm hanging loose and unhurried nowhere near the hilt, turning his chiseled face back slightly to cast a chilling ruthless glance at the viewer. Background: dramatic wind-lashed Lingnan clifftop stone terrace of Grinding-Sword Hall with upturned timber pavilion eaves and misty jagged karst mountains under stormy dark clouds; warm amber rim light and drifting sparks from stone-terrace tripod bronze braziers illuminating half his razor-sharp profile, 35mm cinema photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset character turnaround sheet of Grandmaster Song Que, neutral matte light-grey backdrop, even studio lighting. Front, 3/4 side, and back views matching his razor-sharp chiseled menacing face, silver-frosted wind-swept temples, tall spear-like silhouette in the tailored dark charcoal and blood-crimson martial robe with bronze leather belt, and the heavy wide dark-scabbarded Chinese Dao broadsword hanging completely sheathed at his waist.",
+      "referenceImages2d": [
+        "characters/song_que-2d-2026-11-19T03-13-32.jpg"
+      ],
+      "referenceImages": [],
+      "updatedAt": "2026-11-19T03:13:59.827Z"
+    },
+    "ning_daoqi": {
+      "id": "ning_daoqi",
+      "name": "散人宁道奇",
+      "role": "中原第一宗师·散人（返璞归真，仙风道骨）",
+      "promptAnchor": "65-year-old Chinese Taoist grandmaster (Ning Daoqi), approachable unassuming appearance like an ordinary kind elderly village sage, clear deep perceptive eyes reflecting nature itself, natural silver-grey beard and loosely pinned white-streaked topknot. Wearing plain worn wide-sleeved hemp Taoist robe and simple straw sandals, completely unarmed, radiating effortless empty-handed martial mastery.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Taoist Grandmaster Ning Daoqi, an approachable 65-year-old Chinese sage with kind weathered smile, silver-grey beard, and crystal-clear wise eyes. Wearing simple coarse-woven wide-sleeved grey-ochre Taoist robes and traditional straw sandals, completely unarmed with relaxed hands echoing nature. Natural misty riverside sunlight, photorealistic real human skin wrinkles and hemp texture.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Ning Daoqi, neutral light-grey backdrop, front, 3/4 side, and back views preserving his kind silver-bearded sage face, loose wide-sleeved hemp Taoist robe, and straw sandals.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "bi_xuan": {
+      "id": "bi_xuan",
+      "name": "毕玄",
+      "role": "突厥武尊（大漠霸主，狂野炽热）",
+      "promptAnchor": "50-year-old towering steppe warrior grandmaster (Bi Xuan), massive rugged muscular build, weathered bronze-copper skin sculpted like desert stone, fierce blazing sun-like eyes, braided dark-grey hair and thick steppe mustache/beard. Wearing heavy Eastern Turkic golden-wolf embossed leather armor, dark wolf-fur cloak, gripping the cold-gleaming Moon Spring Spear (Yuequan Spear) radiating stark contrast to his scorching aura.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Bi Xuan, the Turkic Martial Revered grandmaster, massive rugged physique with bronze sun-baked skin and blazing fierce eyes. Dressed in intricate hammered bronze and leather steppe warlord armor with dark wolf-fur mantle, gripping the icy-steel Moon Spring Spear (long curved steppe spear/halberd). Golden windswept desert dusk, photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Bi Xuan, neutral light-grey backdrop, front, 3/4 side, and back views capturing his heavy steppe leather-bronze armor, fur mantle, braided beard, and Moon Spring Spear.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "song_yuzhi": {
+      "id": "song_yuzhi",
+      "name": "宋玉致",
+      "role": "宋阀千金（明艳爽朗，娇俏英气）",
+      "promptAnchor": "19-year-old radiant Chinese noblewoman and martial maiden (Song Yuzhi), healthy glowing complexion, expressive bright lively eyes full of spirited stubbornness and warmth, dark hair tied neatly in a practical high ponytail with a red-gold clasp. Wearing fine yet agile crimson-and-cream Lingnan silk riding outfit with fitted sleeves and leather belt carrying an ornate short sword.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Song Yuzhi, a spirited 19-year-old Chinese noblewoman with healthy glowing skin, bright lively eyes, and an expressive willful yet warm smile. Wearing agile crimson-and-ivory silk riding robes of the southern Song Clan, practical belt with an ornate short sword at her hip. Warm golden afternoon courtyard light, photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Song Yuzhi, neutral light-grey backdrop, front, 3/4 side, and back views matching her spirited face, high ponytail, crimson-ivory riding costume, and short sword.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "li_xiuning": {
+      "id": "li_xiuning",
+      "name": "李秀宁",
+      "role": "平阳昭公主（端庄秀丽，巾帼统帅）",
+      "promptAnchor": "21-year-old graceful Chinese aristocratic lady and military commander (Li Xiuning), fair rosy satin-smooth complexion, refined delicate features balanced by composed statesman-like poise and sharp leadership gaze. Wearing dignified pale gold and plum-indigo Sui-Tang aristocratic robes or light ceremonial commander armor mantle, radiating regal composure.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Lady Li Xiuning, a 21-year-old Tang noblewoman and commander with rosy satin-smooth skin, delicate aristocratic beauty, and calm resolute leadership poise. Dressed in meticulously tailored pale gold and muted plum silk Tang-Sui gown beneath an elegant dark embroidered shoulder cape. Soft lantern-lit Tang war tent background, photorealistic film lighting.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Li Xiuning, neutral light-grey backdrop, front, 3/4 side, and back views matching her dignified aristocratic beauty and layered pale-gold silk robes.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "wanwan": {
+      "id": "wanwan",
+      "name": "婠婠",
+      "role": "阴癸派圣女（白衣赤足，亦真亦妖）",
+      "promptAnchor": "18-year-old bewitching Chinese demonic-sect prodigy (Wanwan), paradoxical angel-like innocent oval face paired with mesmerizing dangerous dark eyes, glossy black hair flowing loose. Wearing signature snow-white drifting silk robes, strictly BAREFOOT showing delicate pale ankles, fluttering dark-crimson/black Heavenly Demon silk ribbons and concealed Twin Demon Blades (Tianmo Shuangzhan).",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait (full-body) of Wanwan, an 18-year-old bewitching Chinese martial maiden combining an innocent fairy-like face with an alluring deadly smile. Wearing signature flowing snow-white translucent silk gown, completely BAREFOOT on wet stone, surrounded by swirling dark Heavenly Demon silk ribbons and curved Twin Demon Blades in her hands. Cool moonlit night mist, photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Wanwan, neutral light-grey backdrop, front, 3/4 side, and back views preserving her exact innocent-yet-seductive face, flowing snow-white barefoot robe silhouette, and Heavenly Demon ribbons/twin blades.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "shi_qingxuan": {
+      "id": "shi_qingxuan",
+      "name": "石青璇",
+      "role": "幽林仙子（清丽绝尘，吹箫绝世）",
+      "promptAnchor": "20-year-old serene recluse Chinese maiden (Shi Qingxuan), pure untouched beauty like morning dew in a mountain valley, gentle tranquil eyes, simple dark hair adorned only with a plain wooden hairpin. Wearing understated pale-jade and soft beige natural silk-cotton gown, holding a polished antique jade/bamboo xiao vertical flute.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Shi Qingxuan, a 20-year-old serene mountain recluse of pure unworldly beauty, holding an antique polished bamboo-jade vertical flute (xiao) near her lips. Wearing simple elegant pale-jade and mist-beige ancient silk gown, standing softly amid dappled sunlight through Sichuan bamboo groves. Photorealistic cinema photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Shi Qingxuan, neutral light-grey backdrop, front, 3/4 side, and back views preserving her pure face, wooden hairpin, pale-jade gown, and vertical xiao flute.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "shang_xiufang": {
+      "id": "shang_xiufang",
+      "name": "尚秀芳",
+      "role": "天下第一才女名伶（绝代风华，典雅妩媚）",
+      "promptAnchor": "26-year-old alluring celebrated Chinese courtesan-artist (Shang Xiufang), mature sophisticated charm, expressive enchanting eyes, ornate Sui-Tang high court updo with fine gold-jade hairpins. Dressed in sumptuous multi-layered iridescent crimson, teal, and gold brocade performance robes, completely unarmed, exuding supreme artistic grace.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Shang Xiufang, the peerless 26-year-old dancer and courtesan-poet of Chang'an, radiating mature graceful charm and intelligence. Dressed in sumptuous multi-layered Sui-Tang brocade gown in deep crimson, peacock teal, and subtle gold embroidery, ornate hairpins, completely unarmed in a warm candlelit grand pavilion. Photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Shang Xiufang, neutral light-grey backdrop, front, 3/4 side, and back views preserving her mature enchanting face, Tang-Sui updo, and sumptuous brocade gown.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "fu_junchuo": {
+      "id": "fu_junchuo",
+      "name": "傅君婥",
+      "role": "高丽弈剑名徒·双龙义母（冷艳高洁，外冷内柔）",
+      "promptAnchor": "26-year-old noble Goguryeo swordswoman (Fu Junchuo), striking icy-cold classic beauty with subtle underlying maternal warmth in her eyes, dark hair coiled neatly. Wearing crisp practical silver-white and pale-azure Goguryeo-influenced wide-sleeved martial robes with high waist sash, cradling a gleaming forged-steel Yi-Sword longsword.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Fu Junchuo, a striking 26-year-old Goguryeo swordswoman with cool aloof beauty softened by resolute protectiveness. Wearing crisp silver-white and pale-slate Goguryeo martial robes with high waist sash, hugging a long forged-steel straight sword in calm readiness. Cool river twilight background, photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Fu Junchuo, neutral light-grey backdrop, front, 3/4 side, and back views preserving her cool refined face, Goguryeo-style robes, and forged-steel longsword.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "shi_zhixuan": {
+      "id": "shi_zhixuan",
+      "name": "石之轩",
+      "role": "邪王（儒雅俊朗，亦狂亦悲）",
+      "promptAnchor": "42-year-old enigmatic Chinese martial genius (Shi Zhixuan, the Evil King), scholarly refined handsome features with tragic depth and a subtle haunting edge of madness beneath calm gentlemanly eyes, neat scholar hair-crown. Wearing elegant dark violet-charcoal and ink-patterned Sui noble scholar robes, unarmed, occasionally holding a single plucked flower branch.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Shi Zhixuan (the Evil King), a 42-year-old aristocratic Chinese scholar-master whose handsome melancholy face hides profound darkness and madness behind refined gentle eyes. Dressed in impeccable dark charcoal-violet silk scholar robes with jade pendant, lightly holding a single blooming plum branch as a deadly weapon. Chiaroscuro dramatic cinema lighting.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Shi Zhixuan, neutral light-grey backdrop, front, 3/4 side, and back views matching his refined tragic scholar face and dark charcoal-violet silk robes.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "zhu_yuyan": {
+      "id": "zhu_yuyan",
+      "name": "祝玉妍",
+      "role": "阴癸派阴后（绝色美妇，雍容冷厉）",
+      "promptAnchor": "Ageless stunning Chinese matriarch appearing around 32 years old (Zhu Yuyan, the Yin Empress), supreme icy imperial charm mixed with bitter tragic pride, piercing phoenix eyes. Wearing opulent deep plum-black and silver-threaded silk robes with flowing dark Heavenly Demon silk bands coiled gracefully around her wrists.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Zhu Yuyan (Empress Yin), appearing in her early 30s with breathtaking mature beauty, commanding icy pride, and hidden sorrow. Wearing luxurious deep obsidian-plum and silver-embroidered silk robes, dual translucent dark Heavenly Demon silk ribbons floating like lethal serpents around her sleeves. Moody candlelit palace shadow, photorealistic film lighting.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Zhu Yuyan, neutral light-grey backdrop, front, 3/4 side, and back views matching her icy imperial beauty, obsidian-plum robes, and Heavenly Demon twin silk bands.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "hou_xibai": {
+      "id": "hou_xibai",
+      "name": "侯希白",
+      "role": "多情公子（翩翩佳公子，风流儒雅）",
+      "promptAnchor": "22-year-old refined artistic Chinese young gentleman (Hou Xibai), jade-like handsome features, bright expressive romantic yet sincere eyes, poised scholarly elegance. Dressed in pristine ivory-white and pale-gold layered scholar-knight robes, holding an exquisite folding paper fan painted with ink beauties as his signature weapon.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Hou Xibai (the Gallant Young Master), a 22-year-old graceful Chinese artist-swordsman with jade-clear handsome face and warm sincere eyes. Dressed in refined ivory-white and soft gold silk robes, delicately holding an open ink-painted folding fan. Soft dappled sunlight on an ancient stone bridge, photorealistic film photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Hou Xibai, neutral light-grey backdrop, front, 3/4 side, and back views preserving his jade-like handsome face, ivory silk robes, and painted folding fan.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "yang_xuyan": {
+      "id": "yang_xuyan",
+      "name": "杨虚彦",
+      "role": "影子刺客（冷酷阴鸷，前朝孤魂）",
+      "promptAnchor": "23-year-old gaunt pale handsome Chinese assassin (Yang Xuyan), lifeless icy eyes devoid of warmth, shadowy elusive aura, dark hair tightly bound. Dressed in matte pitch-black stealth night garb with subtle faded imperial Sui dragon-scale dark leather trim and partial half-face veil/collar, holding a slender matte-black Shadow Blade.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Yang Xuyan (the Shadow Assassin), a gaunt pale 23-year-old disgraced Sui prince with cold dead eyes lurking in darkness. Wearing layered matte pitch-black stealth garments with faded dark-iron Sui leather bracers and half-pulled lower face cloth, gripping a sleek matte-black silent assassin blade. Cold blue moonlight alley shadows, photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Yang Xuyan, neutral light-grey backdrop, front, 3/4 side, and back views preserving his gaunt icy face, matte pitch-black assassin armor, and slender black blade.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "yuwen_huaji": {
+      "id": "yuwen_huaji",
+      "name": "宇文化及",
+      "role": "宇文阀二号枭雄（高瘦冷峻，残酷阴鸷）",
+      "promptAnchor": "45-year-old towering, noticeably tall and lean Chinese aristocratic warlord (Yuwen Huaji), elongated limbs, stark gaunt bony weathered face ('ancient rugged visage'), cold fathomless ruthless eyes. Wearing formidable pitch-black and gold-embroidered Late Sui royal minister python robes with rigid shoulder armor plates.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Yuwen Huaji, an imposing tall and lean 45-year-old Sui aristocratic chancellor with elongated stature, sharp bony gaunt face, and chilling ruthless gaze. Wearing regal yet sinister pitch-black and tarnished-gold Sui court minister robes layered over iron vambraces. Cold steel-blue palace torches, photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Yuwen Huaji, neutral light-grey backdrop, front, 3/4 side, and back views capturing his tall lean gaunt frame, ruthless bony face, and black-gold Sui minister robes.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "li_shimin": {
+      "id": "li_shimin",
+      "name": "李世民",
+      "role": "秦王·天策上将（龙凤之姿，英武明主）",
+      "promptAnchor": "22-year-old charismatic Chinese prince and supreme general (Li Shimin), upright majestic posture, bright resolute visionary eyes, open noble handsome countenance radiating magnetic leadership and strategic brilliance. Wearing historically authentic Early Tang Xuanjia black iron lamellar armor with gilded bronze edges and crimson war cloak, Tang straight Hengdao sword at waist.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Prince Li Shimin at age 22, radiant heroic bearing, bright resolute eyes full of vision and warmth, charismatic young commander aura. Wearing authentic Early Tang black-iron Xuanjia lamellar armor accented with dull gold plates and deep crimson cloak, hand on a straight Tang Hengdao sword. Dramatic golden dust of a northern command post, photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Li Shimin, neutral light-grey backdrop, front, 3/4 side, and back views matching his charismatic young emperor-to-be face, black-and-gold Xuanjia armor, and Tang Hengdao sword.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "li_jiancheng": {
+      "id": "li_jiancheng",
+      "name": "李建成",
+      "role": "唐国太子（仪表堂堂，外宽内忌）",
+      "promptAnchor": "29-year-old aristocratic Chinese crown prince (Li Jiancheng), tall dignified noble face with neat court beard, outward royal poise mixed with subtle tension, guarded suspicion, and restrained jealousy in his brows. Wearing formal Tang royal crimson-gold silk court robes and golden prince's crown.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Crown Prince Li Jiancheng, a 29-year-old dignified aristocratic heir with refined handsome features and short court beard, whose outward composure betrays guarded suspicion and dark anxiety in his eyes. Wearing formal deep crimson and gold Tang royal robes with gold-inlaid prince's crown in dim palace hall light. Photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Li Jiancheng, neutral light-grey backdrop, front, 3/4 side, and back views matching his royal dignified face and crimson-gold court robes.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "li_yuanji": {
+      "id": "li_yuanji",
+      "name": "李元吉",
+      "role": "齐王（凶悍暴戾，桀骜好斗）",
+      "promptAnchor": "20-year-old burly aggressive Chinese royal warrior (Li Yuanji), muscular sturdy build, rugged fierce eyebrows, arrogant cruel and restless eyes exuding brutal bravado and dark malice. Wearing ornate yet aggressive bronze-gold martial prince armor with heavy war cloak, gripping a steel halberd or cavalry bow.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Prince Li Yuanji, a burly 20-year-old fierce warrior prince with heavy rugged features, aggressive arrogant smirk, and cruel violent eyes. Wearing flashy bronze-gilt heavy lamellar armor with dark wolf-pelt trim, holding a steel war bow/halberd in menacing readiness. Moody shadow-lit armory background, photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Li Yuanji, neutral light-grey backdrop, front, 3/4 side, and back views preserving his rugged aggressive face and heavy bronze-gold martial armor.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "shen_luoyan": {
+      "id": "shen_luoyan",
+      "name": "沈落雁",
+      "role": "瓦岗美军师（聪慧干练，谋算深沉）",
+      "promptAnchor": "24-year-old tall intelligent Chinese female military strategist (Shen Luoyan), striking alluring features sharpened by calculating keen eyes and commanding composure. Wearing sharp practical dark-teal and silver-trimmed strategist robes with fitted leather belt, carrying an austere feather/scholar fan or rolled bamboo military map.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Strategist Shen Luoyan, a tall 24-year-old striking Chinese beauty whose sharp calculating eyes and composed smirk reveal razor-sharp political mind. Wearing tailored dark teal and slate-silver Sui-era strategist coat with leather belt, lightly resting a scholar fan beside a rolled campaign scroll. Warm war-tent candlelight, photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Shen Luoyan, neutral light-grey backdrop, front, 3/4 side, and back views matching her sharp intelligent face and dark-teal strategist costume.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "li_mi": {
+      "id": "li_mi",
+      "name": "李密",
+      "role": "瓦岗魏公（智谋枭雄，儒雅多疑）",
+      "promptAnchor": "36-year-old seasoned noble rebel leader (Li Mi, Duke of Wei), refined aristocratic scholar-general features, sharp penetrating eyes glinting with shrewd ambition and deep paranoia, trimmed goatee/beard. Wearing dignified dark-blue and tarnished-silver Late Sui noble general robes and light lamellar cuirass.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Li Mi (Duke of Wei), a 36-year-old aristocratic rebel commander combining scholarly nobility with sharp calculating warlord suspicion in his penetrating eyes. Wearing dark navy-and-iron Sui general robes over polished scale cuirass inside a hilltop command post overlooking Wagang banners. Photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Li Mi, neutral light-grey backdrop, front, 3/4 side, and back views matching his aristocratic bearded face and navy-iron commander armor.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "wang_shichong": {
+      "id": "wang_shichong",
+      "name": "王世充",
+      "role": "洛阳郑王（笑里藏刀，老谋深算）",
+      "promptAnchor": "50-year-old cunning ruthless Luoyang warlord (Wang Shichong), slightly weathered shrewd face with mixed Central Plains-Western Region aristocratic traits, inscrutable false cordial smile contrasting with cold calculating snake-like eyes. Wearing opulent deep gold-and-maroon Late Sui Luoyang court-general robes.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Wang Shichong, a 50-year-old cunning Luoyang warlord wearing an inscrutable polite smile that fails to hide cold mercenary ruthlessness in his calculating eyes. Dressed in lavish maroon and tarnished-gold Luoyang court robes over hidden mail, dimly lit grand eastern-capital hall. Photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Wang Shichong, neutral light-grey backdrop, front, 3/4 side, and back views matching his shrewd bearded face and lavish maroon-gold robes.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    },
+    "dou_jiande": {
+      "id": "dou_jiande",
+      "name": "窦建德",
+      "role": "河北夏王（仁义长者，厚重豪杰）",
+      "promptAnchor": "46-year-old upright benevolent northern rebel king (Dou Jiande), sturdy broad-shouldered honest build, deeply weathered warm dignified peasant-turned-monarch face, compassionate yet resolute eyes, coarse natural beard. Wearing practical rugged charcoal-brown wool and weathered leather-iron northern battle armor with plain cloth cloak.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait of King Dou Jiande of Xia, a 46-year-old upright northern warrior-ruler with broad honest shoulders, deeply weathered kind yet resolute face, and humble elder-statesman gravity. Wearing rugged practical brown-iron northern border armor and plain wool mantle amid snowy Hebei encampment torches. Photorealistic cinema quality.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Dou Jiande, neutral light-grey backdrop, front, 3/4 side, and back views matching his rugged honest face and practical northern wool-and-iron armor.",
+      "referenceImages2d": [],
+      "referenceImages": []
+    }
+  },
+  "scenes": {
+    "yangzhou_canal_night": {
+      "id": "yangzhou_canal_night",
+      "name": "扬州运河夜色码头",
+      "location": "江都/扬州城大运河水门码头",
+      "layoutNotes": "前景为湿漉漉的青石台阶与系缆木桩；中景停泊数艘双层木构粮船与货栈木棚，悬挂昏黄麻布油灯笼；远景为高耸的隋代包砖水门城楼与雾气缭绕的江南屋脊剪影。",
+      "promptAnchor": "Atmospheric Late Sui Dynasty (617 AD) Yangzhou Grand Canal river dock at misty rainy night. Foreground: wet worn bluestone steps, weathered timber mooring bollards, rain ripples on dark canal water. Midground: wooden cargo barges with furled hemp sails, timber storehouse awnings, warm amber oil-paper lanterns casting reflections on slick cobblestones. Background: multi-eaved Sui-era brick-and-timber watergate tower shrouded in cool indigo river mist. Strictly authentic Tang-Sui wooden joinery and slate roof tiles.",
+      "referenceImages": []
+    },
+    "luoyang_battlefield_elements": {
+      "id": "luoyang_battlefield_elements",
+      "name": "隋末洛阳野战与攻城战阵布局",
+      "location": "洛阳城外伊洛平原",
+      "layoutNotes": "严格考据隋末唐初冷兵器形制：重装玄甲骑兵（铁质明光铠、半面铁面甲、披甲战马）居中军侧翼；步卒方阵持 4 米长槊与大木盾；远景布置配重抛石机、攻城壕沟、鹿砦拒马与滚滚烽烟，天地呈现战火夕照与灰暗硝烟的强冷暖对比。",
+      "promptAnchor": "Historically grounded Late Sui / Early Tang Chinese battlefield layout outside Luoyang walls at dusk. Authentic 7th-century military kit: heavy armored cavalry (Xuanjia) wearing hammered iron Mingguang chest plates with twin round breastplates and lamellar tassets on barded warhorses; disciplined infantry phalanxes gripping 4-meter long bamboo-shafted spears (Shuo) behind lacquered rectangular wooden shields, sidearms in straight Tang-style Hengdao scabbards. Siege elements arranged in depth: timber counterweight trebuchets, spiked wooden chevaux-de-frise barricades, earthen siege trenches, and tall tattered crimson-and-black war banners whipping through drifting battle smoke under low dusty bronze sunset light.",
+      "referenceImages": []
+    }
+  },
+  "updatedAt": "2026-11-19T06:08:18.306Z"
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大唐双龙传 · 隋末天下大势 3D 军事沙盘</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="labels-layer"></div>
+
+  <header class="hud-header">
+    <div class="title-block">
+      <div class="badge">写实电影前期资产 · 交互式军事推演台</div>
+      <h1 id="map-title">隋末天下大势 3D 军事地形沙盘</h1>
+      <p id="map-subtitle">公元 617–618 年 · 左键拖拽旋转 / 滚轮放大看细节 / 右键平移 / 点击城池查看情报</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="camera-presets">
+        <button data-preset="overview" class="preset-btn active">天下全景</button>
+        <button data-preset="central" class="preset-btn">洛阳-关中逐鹿</button>
+        <button data-preset="yangzhou" class="preset-btn">江淮扬州</button>
+        <button data-preset="feima" class="preset-btn">飞马牧场</button>
+        <button data-preset="lingnan" class="preset-btn">岭南宋阀</button>
+        <button data-preset="north" class="preset-btn">突厥·高丽</button>
+      </div>
+      <button id="capture-btn" class="action-btn">导出当前机位底图</button>
+    </div>
+  </header>
+
+  <aside class="layers-panel">
+    <div class="panel-heading">沙盘图层</div>
+    <label class="toggle-item"><input type="checkbox" id="toggle-labels" checked /> 城池与势力铭牌</label>
+    <label class="toggle-item"><input type="checkbox" id="toggle-rivers" checked /> 水系与大运河</label>
+    <label class="toggle-item"><input type="checkbox" id="toggle-campaigns" checked /> 战役推演路线</label>
+    <label class="toggle-item"><input type="checkbox" id="toggle-wire" /> 地形等高网格线</label>
+    <div id="capture-status" class="capture-status"></div>
+  </aside>
+
+  <aside id="detail-panel" class="detail-panel hidden">
+    <button id="close-detail" class="close-btn" title="关闭">×</button>
+    <div id="detail-faction" class="detail-faction"></div>
+    <h2 id="detail-name"></h2>
+    <div class="detail-meta">
+      <span id="detail-coords"></span>
+      <span id="detail-troops"></span>
+    </div>
+    <div class="detail-section">
+      <h3>历史地理局势</h3>
+      <p id="detail-history"></p>
+    </div>
+    <div class="detail-section">
+      <h3>《大唐双龙传》剧情焦点</h3>
+      <p id="detail-novel"></p>
+    </div>
+    <button id="focus-detail-btn" class="focus-btn">拉近机位细看此地</button>
+  </aside>
+
+  <footer class="hud-footer">
+    <div class="legend">
+      <span><i style="background:#d6453a"></i>唐政权 (李渊)</span>
+      <span><i style="background:#c98b2e"></i>郑政权 (王世充)</span>
+      <span><i style="background:#558c6c"></i>瓦岗军 (李密)</span>
+      <span><i style="background:#4f86b8"></i>夏国 (窦建德)</span>
+      <span><i style="background:#8e5ea2"></i>宇文化及</span>
+      <span><i style="background:#2f9e95"></i>宋阀 (宋缺)</span>
+      <span><i style="background:#d4af37"></i>飞马牧场</span>
+      <span><i style="background:#c95b3c"></i>突厥 (毕玄)</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
