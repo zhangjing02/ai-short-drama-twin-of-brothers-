@@ -47,7 +47,14 @@
    * **第 2 批（名门千金、才女与公子 · 5人）**：`song_yuzhi`（宋玉致）、`shang_xiufang`（尚秀芳）、`hou_xibai`（侯希白，墨梅折扇）、`shen_luoyan`（沈落雁，羽扇竹简）及 `li_xiuning`（李秀宁，**主动消除桌面背景玻璃灯罩穿帮并重绘替换为青铜高足油盏至 v2**，`characters/li_xiuning-2d-v2.jpg`）。
    * **第 3 批（魔门双尊与影子宿敌 · 4人）**：`shi_zhixuan`（邪王石之轩）、`zhu_yuyan`（阴后祝玉妍）、`yang_xuyan`（影子刺客杨虚彦）及 `yuwen_huaji`（宇文化及），均一次通过审片。
    * **第 4 批（李唐皇室与天下群雄 · 6人）**：`li_shimin`（李世民）、`li_jiancheng`（李建成）、`li_yuanji`（李元吉）、`li_mi`（李密）、`wang_shichong`（王世充）及 `dou_jiande`（窦建德，**主动移除腰间现代方形金属皮带扣并替换为暗铁圆环粗麻绳结至 v2**，`characters/dou_jiande-2d-v2.jpg`）。
-   * 至此全剧圣经 `characters` 共计 28 个造型条目（覆盖 24 位原著主要人物及双龙各自 3 个时代演进形象）**2D 写实电影级定妆照已 100% 收官定稿**（累计估算总花费 `$1.8630`），并全量同步至 GitHub 仓库 `zhangjing02/ai-short-drama-twin-of-brothers-`。
+   * 至此全剧圣经 `characters` 共计 28 个造型条目（覆盖 24 位原著主要人物及双龙各自 3 个时代演进形象）**2D 写实电影级定妆照已 100% 收官定稿**。
+8. **采纳导演深度审片反馈，重构升级 5 位核心角色至定稿并全量同步 GitHub**
+   * `ning_daoqi`（散人宁道奇）：摒弃初版枯瘦苦老农感，改为“鹤发红颜、清奇50余岁精气神”立大江苔石负手，保留干净素道袍与编织草鞋（`characters/ning_daoqi-2d-2026-11-19T07-07-05.jpg`）。
+   * `bi_xuan`（武尊毕玄）：剔除屈膝下蹲动作，改用极限低角度强仰拍 + 笔直如铁塔站姿与冷冽俯视眼风，重建草原宗师窒息威压（`characters/bi_xuan-2d-2026-11-19T07-07-32.jpg`）。
+   * `wanwan`（婠婠）：重构猫系媚眼、丰润红唇与轻纱微露香肩尤物身段，并保持全身夜雨青石赤足、天魔飘带与双斩不减（`characters/wanwan-2d-2026-11-19T07-08-10.jpg`）。
+   * `shang_xiufang`（尚秀芳）：彻底推翻端坐高髻贵妇形象，改绘 23 岁倾城名伶清灵仙髻+桃绯叠翠蝉翼舞衣披帛立于夜水画舫栏前，并**主动二次原地擦除背后凭空悬浮琵琶穿帮至 v2**（`characters/shang_xiufang-2d-v2.jpg`）。
+   * `hou_xibai`（侯希白）：改立倚石栏垂柳下、增暗竹金银织锦并精准呈现墨笔仕女折扇与眉间那一丝深情犹疑感（`characters/hou_xibai-2d-2026-11-19T07-09-23.jpg`）。
+   * 同步更新 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json) 并推送 GitHub 仓库（累计估算总花费 `$2.0646`）。
 
 ## 第一阶段实测踩坑保留备忘
 
