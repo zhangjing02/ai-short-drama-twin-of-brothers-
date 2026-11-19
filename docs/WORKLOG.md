@@ -82,6 +82,10 @@
    * **服务端优化与新路由** [sandtable-server.js](file:///Users/apple/Desktop/ai-short-film/src/sandtable-server.js)：新增 `/timeline` 页面路由，并为图片静态资源开启 `Cache-Control: public, max-age=3600` 缓存，防止百个头像节点重复拉取 2K 大图造成加载卡顿。
    * **多泳道甘特时序图页面** [timeline.html](file:///Users/apple/Desktop/ai-short-film/web/sandtable/timeline.html) / [timeline.css](file:///Users/apple/Desktop/ai-short-film/web/sandtable/timeline.css) / [timeline.js](file:///Users/apple/Desktop/ai-short-film/web/sandtable/timeline.js)：实现按像素防撞宽度自适应排布（`packLaneEvents`）、可拖动“游标”扫描并发大事、事件条内直嵌按时期自动换装的人物圆形头像、人物全剧生涯轨迹连线（`#trajectory-svg`）、及与 `3D 军事沙盘`、`人物关系网` 的顶部三视图互通联动。
    * **验证与验收**：`npm test` 19/19 通过；通过 Chrome DevTools CDP 实拍验证全部 94 个内嵌头像（含 28 组写实定妆图与篆章占位）完整加载解码、`江舟血战` 与 `李渊太原` 无交叠且右侧详报/轨迹功能完好。
+13. **静态化打包与 Netlify 生产部署**
+   * **共用构建逻辑与静态导出** [scripts/build-web.mjs](file:///Users/apple/Desktop/ai-short-film/scripts/build-web.mjs) / [src/sandtable-server.js](file:///Users/apple/Desktop/ai-short-film/src/sandtable-server.js)：抽离共用 `buildChroniclePayload`，一键生成自足的静态站点 `dist/`（仅含 3 页 HTML/CSS/JS、最小化 Three.js 核心 3 文件、静态化 API JSON、28 张引用角色定妆图及 `_redirects`，全包约 `27MB`）。
+   * **导出兼容与路由重写** [netlify.toml](file:///Users/apple/Desktop/ai-short-film/netlify.toml) / [app.js](file:///Users/apple/Desktop/ai-short-film/web/sandtable/app.js)：配置 `/chronicle`、`/timeline` 与 `/api/...` 的 200 重写规则；当 3D 沙盘底图导出处于静态托管环境（无 `/api/capture`）时自动降级触发浏览器本地下载 PNG。
+   * **上线部署与核验**：部署至 Netlify 站点 `datang-shuanglong-film`（`https://datang-shuanglong-film.netlify.app`，Deploy ID `6afeca406e046563a6c6c859`）。核验确认账号团队默认开启 `account_sso_login: true`，未登录请求返回 401 Login Redirect，需登录团队账号浏览器预览或在 Netlify 控制台调整访问权限为 Public。`npm test` 全量 `20 / 20` 通过。
 
 ## 第一阶段实测踩坑保留备忘
 

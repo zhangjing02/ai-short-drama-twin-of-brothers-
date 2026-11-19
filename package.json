@@ -7,6 +7,7 @@
   "scripts": {
     "film": "node src/cli.js",
     "sandtable": "node src/sandtable-server.js",
+    "build:web": "node scripts/build-web.mjs",
     "test": "node --test test/*.test.js"
   },
   "engines": {

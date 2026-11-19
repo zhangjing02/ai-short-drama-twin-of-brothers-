@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 
 import { startSandtableServer } from "../src/sandtable-server.js";
+import { buildStaticSite } from "../scripts/build-web.mjs";
 
 const SAMPLE_PNG_BASE64 =
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
@@ -197,5 +198,29 @@ test("chronicle server routes serve page, aggregated API, and safe character ima
   } finally {
     server.closeAllConnections?.();
     await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("buildStaticSite generates complete self-contained Netlify bundle", () => {
+  const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), "ai-film-dist-"));
+  try {
+    const res = buildStaticSite({ outDir: tmpOut });
+    assert.ok(res.projectsBuilt.includes("datang-shuanglong"));
+    assert.equal(res.copiedImages, 28);
+    for (const rel of [
+      "index.html",
+      "chronicle.html",
+      "timeline.html",
+      "_redirects",
+      "vendor/three/build/three.module.js",
+      "vendor/three/build/three.core.js",
+      "vendor/three/examples/jsm/controls/OrbitControls.js",
+      "api/sandtable/datang-shuanglong.json",
+      "api/chronicle/datang-shuanglong.json",
+    ]) {
+      assert.ok(fs.existsSync(path.join(tmpOut, rel)), `Missing dist file: ${rel}`);
+    }
+  } finally {
+    fs.rmSync(tmpOut, { recursive: true, force: true });
   }
 });

@@ -1,0 +1,33 @@
+[build]
+  publish = "dist"
+  command = "npm run build:web"
+
+[[redirects]]
+  from = "/chronicle"
+  to = "/chronicle.html"
+  status = 200
+
+[[redirects]]
+  from = "/timeline"
+  to = "/timeline.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/sandtable/:project"
+  to = "/api/sandtable/:project.json"
+  status = 200
+
+[[redirects]]
+  from = "/api/chronicle/:project"
+  to = "/api/chronicle/:project.json"
+  status = 200
+
+[[headers]]
+  for = "/projects/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"

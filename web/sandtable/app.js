@@ -734,13 +734,25 @@ async function main() {
     const imageDataUrl = renderer.domElement.toDataURL("image/png");
     const activeBtn = document.querySelector(".preset-btn.active");
     const label = activeBtn ? activeBtn.dataset.preset : "custom";
-    const resp = await fetch(`/api/capture/${encodeURIComponent(PROJECT_NAME)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ imageDataUrl, label }),
-    });
-    const json = await resp.json();
-    statusEl.textContent = json.ok ? `已保存至项目: ${json.relativePath}` : `导出失败: ${json.error}`;
+    try {
+      const resp = await fetch(`/api/capture/${encodeURIComponent(PROJECT_NAME)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imageDataUrl, label }),
+      });
+      if (resp.ok) {
+        const json = await resp.json();
+        statusEl.textContent = json.ok ? `已保存至项目: ${json.relativePath}` : `导出失败: ${json.error}`;
+        return;
+      }
+    } catch {
+      // 静态托管环境自动降级为浏览器本地下载 PNG
+    }
+    const link = document.createElement("a");
+    link.href = imageDataUrl;
+    link.download = `sandtable-${label}.png`;
+    link.click();
+    statusEl.textContent = `已触发浏览器下载: sandtable-${label}.png`;
   };
 
   window.addEventListener("resize", () => {

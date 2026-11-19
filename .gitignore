@@ -8,6 +8,8 @@ node_modules/
 # Generated media outputs & local session state
 outputs/
 workspace/
+dist/
+.netlify/
 
 # OS & Logs
 .DS_Store
