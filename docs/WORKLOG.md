@@ -54,7 +54,10 @@
    * `wanwan`（婠婠）：重构猫系媚眼、丰润红唇与轻纱微露香肩尤物身段，并保持全身夜雨青石赤足、天魔飘带与双斩不减（`characters/wanwan-2d-2026-11-19T07-08-10.jpg`）。
    * `shang_xiufang`（尚秀芳）：彻底推翻端坐高髻贵妇形象，改绘 23 岁倾城名伶清灵仙髻+桃绯叠翠蝉翼舞衣披帛立于夜水画舫栏前，并**主动二次原地擦除背后凭空悬浮琵琶穿帮至 v2**（`characters/shang_xiufang-2d-v2.jpg`）。
    * `hou_xibai`（侯希白）：改立倚石栏垂柳下、增暗竹金银织锦并精准呈现墨笔仕女折扇与眉间那一丝深情犹疑感（`characters/hou_xibai-2d-2026-11-19T07-09-23.jpg`）。
-   * 同步更新 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json) 并推送 GitHub 仓库（累计估算总花费 `$2.0646`）。
+   * 同步更新 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json) 并推送 GitHub 仓库。
+9. **最终拔高 `尚秀芳` 与 `侯希白` 选角格调并同步远端**
+   * `shang_xiufang`：去除“小家碧玉”甜感，升级为盛唐牡丹级绝代倾城大美人——朱砂花钿、流苏金凤步摇高唐双髻、孔雀宝蓝配金丝朱红大袖长袍与流金披帛立画舫栏前（`characters/shang_xiufang-2d-2026-11-19T07-24-51.jpg`）。
+   * `hou_xibai`：打造高记忆点花间奇俊公子——冷玉肤色对比剑挑浓眉与狭长魅惑桃花眼、单缕散落颊发、鸦青墨竹叠绯边长袍配冰白镂空玉冠、乌木金箔“美人扇”半掩唇下含邪雅深情（`characters/hou_xibai-2d-2026-11-19T07-25-18.jpg`）。（累计估算总花费 `$2.1318`）。
 
 ## 第一阶段实测踩坑保留备忘
 
