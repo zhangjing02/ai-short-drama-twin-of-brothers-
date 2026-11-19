@@ -62,6 +62,8 @@ function readRequestBody(req, maxBytes = 15 * 1024 * 1024) {
   });
 }
 
+const ALLOWED_MEDIA_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
+
 export function createSandtableServer({ rootDir = PROJECT_ROOT } = {}) {
   const webDir = path.join(rootDir, "web", "sandtable");
   const threeDir = path.join(rootDir, "node_modules", "three");
@@ -75,9 +77,82 @@ export function createSandtableServer({ rootDir = PROJECT_ROOT } = {}) {
         return;
       }
 
+      if (req.method === "GET" && (reqPath === "/chronicle" || reqPath === "/chronicle.html")) {
+        serveStaticFile(res, path.join(webDir, "chronicle.html"));
+        return;
+      }
+
       if (req.method === "GET" && reqPath.startsWith("/vendor/three/")) {
         const sub = reqPath.slice("/vendor/three/".length);
         serveStaticFile(res, safeResolveUnder(threeDir, sub));
+        return;
+      }
+
+      if (req.method === "GET" && reqPath.startsWith("/projects/")) {
+        const rest = reqPath.slice("/projects/".length);
+        const slashIdx = rest.indexOf("/");
+        if (slashIdx <= 0) {
+          sendJson(res, 404, { error: "Not found" });
+          return;
+        }
+        const project = rest.slice(0, slashIdx);
+        const relAsset = rest.slice(slashIdx + 1);
+        if (!/^[a-zA-Z0-9_-]+$/.test(project)) {
+          sendJson(res, 400, { error: "Invalid project name" });
+          return;
+        }
+        const projectDir = path.join(rootDir, "projects", project);
+        const resolved = safeResolveUnder(projectDir, relAsset);
+        if (!resolved || !ALLOWED_MEDIA_EXTS.has(path.extname(resolved).toLowerCase())) {
+          sendJson(res, 404, { error: "Not found" });
+          return;
+        }
+        serveStaticFile(res, resolved);
+        return;
+      }
+
+      if (req.method === "GET" && reqPath.startsWith("/api/chronicle/")) {
+        const project = reqPath.slice("/api/chronicle/".length);
+        if (!/^[a-zA-Z0-9_-]+$/.test(project)) {
+          sendJson(res, 400, { error: "Invalid project name" });
+          return;
+        }
+        const projectDir = path.join(rootDir, "projects", project);
+        const chroniclePath = path.join(projectDir, "chronicle-data.json");
+        if (!fs.existsSync(chroniclePath)) {
+          sendJson(res, 404, { error: `Chronicle data not found for project "${project}"` });
+          return;
+        }
+        const chronicle = JSON.parse(fs.readFileSync(chroniclePath, "utf8"));
+        const biblePath = path.join(projectDir, "bible.json");
+        const bibleAssets = {};
+        if (fs.existsSync(biblePath)) {
+          const bible = JSON.parse(fs.readFileSync(biblePath, "utf8"));
+          for (const [id, entry] of Object.entries(bible.characters || {})) {
+            bibleAssets[id] = {
+              id,
+              name: entry.name || id,
+              role: entry.role || "",
+              images: (entry.referenceImages2d || []).map(
+                (rel) => `/projects/${encodeURIComponent(project)}/${rel.replace(/^\/+/, "")}`
+              ),
+              updatedAt: entry.updatedAt || null,
+            };
+          }
+        }
+        const sandtablePath = path.join(projectDir, "sandtable-data.json");
+        const locations = {};
+        if (fs.existsSync(sandtablePath)) {
+          const st = JSON.parse(fs.readFileSync(sandtablePath, "utf8"));
+          for (const loc of st.locations || []) {
+            locations[loc.id] = { id: loc.id, name: loc.name, faction: loc.faction, color: loc.color };
+          }
+        }
+        res.writeHead(200, {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "no-store",
+        });
+        res.end(JSON.stringify({ project, chronicle, bibleAssets, locations }));
         return;
       }
 

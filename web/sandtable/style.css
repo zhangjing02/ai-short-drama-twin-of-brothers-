@@ -313,3 +313,35 @@ html, body {
   height: 9px;
   border-radius: 50%;
 }
+
+.view-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(10, 11, 14, 0.72);
+  border: 1px solid rgba(214, 177, 109, 0.3);
+  gap: 2px;
+}
+
+.view-tab {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.view-tab:hover {
+  color: var(--text);
+  background: rgba(214, 177, 109, 0.12);
+}
+
+.view-tab.active {
+  background: rgba(214, 177, 109, 0.24);
+  color: #fff2d6;
+  border: 1px solid rgba(214, 177, 109, 0.55);
+}

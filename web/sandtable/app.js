@@ -796,6 +796,22 @@ async function main() {
     renderer.render(scene, camera);
   }
 
+  const tabSandtable = document.getElementById("tab-sandtable");
+  const tabChronicle = document.getElementById("tab-chronicle");
+  if (tabSandtable) tabSandtable.href = `/?project=${encodeURIComponent(PROJECT_NAME)}`;
+  if (tabChronicle) tabChronicle.href = `/chronicle?project=${encodeURIComponent(PROJECT_NAME)}`;
+
+  const focusLocationId = params.get("location");
+  if (focusLocationId) {
+    const targetLoc = data.locations.find((l) => l.id === focusLocationId);
+    if (targetLoc) {
+      selectLocation(targetLoc, controls);
+      const { x, z } = lonLatToXZ(targetLoc.lon, targetLoc.lat, data.bounds);
+      const y = Math.max(0.5, computeTerrainHeight(targetLoc.lon, targetLoc.lat, data));
+      flyTo([x + 6, y + 15, z + 18], [x, y + 1, z]);
+    }
+  }
+
   animate();
 }
 

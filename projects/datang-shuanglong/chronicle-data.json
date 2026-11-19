@@ -1,0 +1,711 @@
+{
+  "title": "大唐双龙传 · 群像关系与剧情编年史",
+  "subtitle": "随隋末天下大势演进，追踪三十二位豪杰宗师、红颜枭雄的造型蜕变与恩怨脉络",
+  "factions": [
+    { "id": "shuanglong", "name": "双龙·少帅军", "color": "#e2a83b" },
+    { "id": "li_tang", "name": "李唐·天策府", "color": "#d6453a" },
+    { "id": "cihang", "name": "慈航静斋·清修名宿", "color": "#67b7d1" },
+    { "id": "momen", "name": "魔门两派六道", "color": "#a855f7" },
+    { "id": "songfa", "name": "岭南宋阀", "color": "#2f9e95" },
+    { "id": "zheng_wagang", "name": "瓦岗·洛阳·河北群雄", "color": "#5f9f6f" },
+    { "id": "yuwen", "name": "宇文阀·前朝旧势", "color": "#8e5ea2" },
+    { "id": "saiwai", "name": "突厥·高丽·塞外", "color": "#c95b3c" },
+    { "id": "jianghu", "name": "飞马·名伶·江湖奇士", "color": "#d4af37" }
+  ],
+  "relationTypes": [
+    { "id": "brotherhood", "name": "生死义结", "color": "#e2a83b", "dash": "" },
+    { "id": "mentor", "name": "师徒传承", "color": "#67b7d1", "dash": "" },
+    { "id": "romance", "name": "情愫羁绊", "color": "#f472b6", "dash": "6,3" },
+    { "id": "ally", "name": "盟友合作", "color": "#34d399", "dash": "4,3" },
+    { "id": "rival", "name": "敌对厮杀", "color": "#ef4444", "dash": "" },
+    { "id": "kin", "name": "血亲宗族", "color": "#cbd5e1", "dash": "2,3" }
+  ],
+  "eras": [
+    {
+      "id": "era-1",
+      "order": 1,
+      "year": "公元 617 年春–夏",
+      "name": "第 I 卷 · 扬州长生诀",
+      "shortName": "扬州初出",
+      "focusLocationId": "yangzhou",
+      "summary": "隋炀帝流连江都，扬州双龙混混偶然窃得道家奇书《长生诀》，被高丽女剑客傅君婥收为义子兼启蒙。宇文化及追杀夺宝，傅君婥为护双龙死于玄冰劲下，少年的江湖血路正式启程。",
+      "events": [
+        {
+          "id": "evt-1-1",
+          "title": "石龙道场盗得《长生诀》",
+          "locationId": "yangzhou",
+          "characters": ["kou_zhong", "xu_ziling", "fu_junchuo", "yuwen_huaji"],
+          "summary": "寇仲、徐子陵借傅君婥脱险，并在江都夜雨与市井亡命中初悟《长生诀》玄机，从此命运彻底绑定。"
+        },
+        {
+          "id": "evt-1-2",
+          "title": "江舟血战与傅君婥托付遗愿",
+          "locationId": "yangzhou",
+          "characters": ["fu_junchuo", "yuwen_huaji", "kou_zhong", "xu_ziling", "fu_cailin"],
+          "summary": "傅君婥硬接宇文化及玄冰掌重伤不治，临终命双龙转投高丽寻师傅采林并立誓亲手手刃仇人。"
+        },
+        {
+          "id": "evt-1-3",
+          "title": "江淮惊鸿遇秀宁与宋玉致",
+          "locationId": "liyang_jianghuai",
+          "characters": ["kou_zhong", "xu_ziling", "li_xiuning", "song_yuzhi"],
+          "summary": "双龙逃亡途中结识平阳公主李秀宁与宋阀小姐宋玉致，寇仲对高雅脱俗的李秀宁心生爱慕，与刁蛮真挚的宋玉致则成欢喜冤家。"
+        }
+      ]
+    },
+    {
+      "id": "era-2",
+      "order": 2,
+      "year": "公元 617 年秋–冬",
+      "name": "第 II 卷 · 东溟飞马与幽林箫声",
+      "shortName": "飞马扬帆",
+      "focusLocationId": "feima_ranch",
+      "summary": "杜伏威收双龙为义子却暗藏枭心；李渊于太原起兵反隋入长安；双龙脱出江淮转赴中立军马枢纽飞马牧场，护牧场抗四大寇，同时得奇才鲁妙子倾囊相授，又结交名伶尚秀芳与幽林仙子石青璇。",
+      "events": [
+        {
+          "id": "evt-2-1",
+          "title": "李渊太原誓师与李秀宁出征关中",
+          "locationId": "taiyuan",
+          "characters": ["li_yuan", "li_shimin", "li_jiancheng", "li_yuanji", "li_xiuning"],
+          "summary": "唐国公李渊晋阳起兵直取长安，李秀宁整编娘子军响应，秦王李世民锋芒毕露。"
+        },
+        {
+          "id": "evt-2-2",
+          "title": "历阳义结杜伏威与江南船舫遇名伶",
+          "locationId": "liyang_jianghuai",
+          "characters": ["kou_zhong", "xu_ziling", "du_fuwei", "shang_xiufang", "wanwan"],
+          "summary": "江淮霸主杜伏威以袖里乾坤收双龙为义子又生猜忌；水舫之上双龙结识倾城才女尚秀芳，并与阴癸派魔女婠婠初度交锋。"
+        },
+        {
+          "id": "evt-2-3",
+          "title": "飞马牧场守卫战与鲁妙子传艺",
+          "locationId": "feima_ranch",
+          "characters": ["kou_zhong", "xu_ziling", "shang_xiuxun", "lu_miaozi", "shi_qingxuan"],
+          "summary": "双龙助场主商秀珣击退四大寇；隐居暗室的绝代宗匠鲁妙子相中双龙，揭露杨公宝库秘钥，女儿石青璇悄然于竹林吹箫留痕。"
+        }
+      ]
+    },
+    {
+      "id": "era-3",
+      "order": 3,
+      "year": "公元 618 年初",
+      "name": "第 III 卷 · 竟陵少帅旗与正魔初试",
+      "shortName": "少帅立旗",
+      "focusLocationId": "jiangling",
+      "summary": "双龙决意告别盲从别人，于竟陵立起“少帅军”大旗，并得《井中月》宝刀。另一边慈航静斋圣女师妃暄入世点化天下共主，阴癸派祝玉妍、婠婠步步紧逼；多情公子侯希白也以折扇入中原。",
+      "events": [
+        {
+          "id": "evt-3-1",
+          "title": "竟陵立军旗 · 寇仲得井中月重刀",
+          "locationId": "jiangling",
+          "characters": ["kou_zhong", "xu_ziling", "lei_jiuzhi", "song_yuzhi"],
+          "summary": "寇仲雄心勃发组建少帅军，以长生诀螺旋真气破井中八法桎梏，与雷九指等人整军聚义。"
+        },
+        {
+          "id": "evt-3-2",
+          "title": "瓦岗内讧 · 李密暗杀翟让与沈落雁谋断",
+          "locationId": "wagang",
+          "characters": ["li_mi", "shen_luoyan", "wang_shichong", "kou_zhong", "xu_ziling"],
+          "summary": "魏公李密雄才却多疑失人心，女军师沈落雁苦撑大局；瓦岗势力盛极而衰，令双龙彻底看透枭雄本质。"
+        },
+        {
+          "id": "evt-3-3",
+          "title": "师妃暄出世与正魔双姝交错",
+          "locationId": "luoyang",
+          "characters": ["shifeixuan", "wanwan", "xu_ziling", "hou_xibai", "shi_qingxuan"],
+          "summary": "师妃暄清净无尘却独对徐子陵生出别样敬重；婠婠偏对子陵痴缠不休；花间派传人侯希白游走江湖，独倾心石青璇风仪。"
+        }
+      ]
+    },
+    {
+      "id": "era-4",
+      "order": 4,
+      "year": "公元 618 年夏–秋",
+      "name": "第 IV 卷 · 洛阳风云与邪王归来",
+      "shortName": "洛阳逐鹿",
+      "focusLocationId": "luoyang",
+      "summary": "宇文化及江都弑杀隋炀帝北归，洛阳郑王王世充老谋深算；魔门绝世邪王石之轩破关重出，影子刺客杨虚彦在暗处织网，天下武林围绕“和氏璧”与真龙天子齐聚东都洛阳。",
+      "events": [
+        {
+          "id": "evt-4-1",
+          "title": "江都兵变弑君 · 宇文化及北逃",
+          "locationId": "yangzhou",
+          "characters": ["yuwen_huaji", "kou_zhong", "xu_ziling", "dou_jiande"],
+          "summary": "宇文化及弑杨广挟禁军北返，沿途惨遭瓦岗与河北夏王窦建德夹击，走向穷途末路。"
+        },
+        {
+          "id": "evt-4-2",
+          "title": "东都夺璧 · 邪王石之轩双面震慑江湖",
+          "locationId": "luoyang",
+          "characters": ["shi_zhixuan", "zhu_yuyan", "shifeixuan", "wanwan", "yang_xuyan", "kou_zhong", "xu_ziling"],
+          "summary": "精分儒雅圣僧与冷酷魔尊合一的石之轩震动武林，阴后祝玉妍宿怨燃起；杨虚彦以影子剑法刺杀群雄，双龙于净念禅院与铜殿绝境抢出和氏璧蜕变筋骨。"
+        },
+        {
+          "id": "evt-4-3",
+          "title": "长堤挥泪 · 寇仲与李秀宁情断长安",
+          "locationId": "changan",
+          "characters": ["kou_zhong", "li_xiuning", "li_shimin", "song_yuzhi"],
+          "summary": "为李唐基业，李秀宁忍痛应下柴绍婚约；寇仲彻夜难眠后彻底斩断儿女私意，立志以剑问鼎中原一较高下。"
+        }
+      ]
+    },
+    {
+      "id": "era-5",
+      "order": 5,
+      "year": "公元 619–621 年",
+      "name": "第 V 卷 · 虎牢决战与天刀论道",
+      "shortName": "虎牢决战",
+      "focusLocationId": "hulao_pass",
+      "summary": "李世民一战定洛阳与虎牢，同时擒下王世充与窦建德两大雄主。寇仲统帅少帅军成为江南江淮关键第三方势力，并与师妃暄以“天下苍生”赌局，远赴岭南求教“天刀”宋缺。",
+      "events": [
+        {
+          "id": "evt-5-1",
+          "title": "虎牢关一役擒两王 · 李世民天威大振",
+          "locationId": "hulao_pass",
+          "characters": ["li_shimin", "wang_shichong", "dou_jiande", "li_jiancheng", "li_yuanji"],
+          "summary": "秦王以玄甲精骑大破窦建德援军并逼降王世充，令太子李建成与齐王李元吉忌惮至极。"
+        },
+        {
+          "id": "evt-5-2",
+          "title": "洛阳天津桥之约 · 师妃暄以身劝让",
+          "locationId": "luoyang",
+          "characters": ["shifeixuan", "kou_zhong", "xu_ziling", "li_shimin", "ning_daoqi"],
+          "summary": "三大宗师散人宁道奇出面评判武道；寇仲为护战火免生灵涂炭，初见统一隐退与天下共主的抉择权重。"
+        },
+        {
+          "id": "evt-5-3",
+          "title": "岭南问刀 · 天刀宋缺独断八法",
+          "locationId": "lingnan_guangzhou",
+          "characters": ["song_que", "song_yuzhi", "kou_zhong", "xu_ziling"],
+          "summary": "孤傲冷厉的天刀宋缺以无上刀意劈开寇仲心障，认可这位草莽青年，也让宋玉致与寇仲感情定调。"
+        }
+      ]
+    },
+    {
+      "id": "era-6",
+      "order": 6,
+      "year": "公元 622–624 年",
+      "name": "第 VI 卷 · 塞外弯刀与成都除魔",
+      "shortName": "塞外秘境",
+      "focusLocationId": "turkic_court",
+      "summary": "突厥武尊毕玄南下窥伺中原，双龙携手异域奇才跋锋寒共破突厥强阵；西南巴蜀之中，阴后祝玉妍拼死引动天魔策与石之轩两败俱伤，独孤凤、尚秀芳、石青璇各迎宿命转折。",
+      "events": [
+        {
+          "id": "evt-6-1",
+          "title": "塞北血战突厥王庭 · 死抗炎阳大法毕玄",
+          "locationId": "turkic_court",
+          "characters": ["bi_xuan", "ba_fenghan", "kou_zhong", "xu_ziling", "fu_cailin"],
+          "summary": "双龙与至交跋锋寒力抗突厥铁塔宗师毕玄的炎阳大法，声望直追天下三大宗师。"
+        },
+        {
+          "id": "evt-6-2",
+          "title": "巴蜀终极恩怨 · 祝玉妍玉石俱焚破邪王",
+          "locationId": "chengdu",
+          "characters": ["zhu_yuyan", "shi_zhixuan", "wanwan", "shi_qingxuan", "hou_xibai", "xu_ziling"],
+          "summary": "阴后为痴情执念施展天魔解体玉石俱焚，逼出石之轩深藏内心的仁善人性；石青璇终对亡父放下仇恨。"
+        },
+        {
+          "id": "evt-6-3",
+          "title": "长安夜袭 · 影子刺客杨虚彦绝境反扑",
+          "locationId": "changan",
+          "characters": ["yang_xuyan", "hou_xibai", "dugu_feng", "li_shimin", "xu_ziling"],
+          "summary": "大隋旧皇族杨虚彦勾结李建成东宫图谋不轨，与同门侯希白上演生死暗斗，最终倒在黎明前的阴影之中。"
+        }
+      ]
+    },
+    {
+      "id": "era-7",
+      "order": 7,
+      "year": "公元 626 年",
+      "name": "第 VII 卷 · 玄武门定鼎与双龙归隐",
+      "shortName": "玄武归隐",
+      "focusLocationId": "changan",
+      "summary": "李建成与李元吉勾结魔门设局伏杀李世民，双龙力助秦王平定玄武门之变、促成贞观盛世基业。功成之日寇仲放弃帝王业携手宋玉致潇洒远行，徐子陵则与石青璇归隐山林，大宗师风范永留江湖。",
+      "events": [
+        {
+          "id": "evt-7-1",
+          "title": "玄武门之变 · 双龙舍命定鼎贞观",
+          "locationId": "changan",
+          "characters": ["li_shimin", "li_jiancheng", "li_yuanji", "kou_zhong", "xu_ziling", "li_yuan"],
+          "summary": "皇城玄武门杀机四起，李建成、李元吉伏诛；寇仲重创力竭换得大唐四海升平。"
+        },
+        {
+          "id": "evt-7-2",
+          "title": "杨公宝库终局与花间传承",
+          "locationId": "changan",
+          "characters": ["shi_zhixuan", "hou_xibai", "wanwan", "yang_xuyan", "shifeixuan"],
+          "summary": "魔门百年纷争随宝库闭幕，石之轩大彻大悟出家；侯希白继承花间正统与美人折扇行走天涯，师妃暄重返静斋。"
+        },
+        {
+          "id": "evt-7-3",
+          "title": "玉致相伴、青璇抚箫 · 双龙功成身退",
+          "locationId": "lingnan_guangzhou",
+          "characters": ["kou_zhong", "song_yuzhi", "song_que", "xu_ziling", "shi_qingxuan", "shang_xiufang"],
+          "summary": "天下安定后，寇仲与宋玉致并骑远去得天刀首肯；徐子陵摆脱世俗羁绊，与幽林仙子石青璇隐居听箫度日。"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "kou_zhong",
+      "name": "寇仲",
+      "title": "少帅 · 年轻霸主",
+      "faction": "shuanglong",
+      "weapon": "井中月重刀 / 井中八法",
+      "cluster": "core",
+      "appearsFrom": "era-1",
+      "appearsTo": "era-7",
+      "summary": "扬州街头混混出身，天资卓绝、重情重义且极具统帅野望。历经傅君婥遗恨、江淮磨砺与少帅立旗，以《长生诀》结合井中八法成为雄霸一方的少帅军统帅，最终心怀苍生功成身退。",
+      "stageModels": [
+        { "era": "era-1", "bibleId": "kou_zhong_youth", "stageLabel": "少年混混期 · 16岁" },
+        { "era": "era-2", "bibleId": "kou_zhong", "stageLabel": "江湖少侠初成 · 20岁" },
+        { "era": "era-3", "bibleId": "kou_zhong", "stageLabel": "竟陵少帅初立 · 21岁" },
+        { "era": "era-4", "bibleId": "kou_zhong", "stageLabel": "洛阳争锋期 · 22岁" },
+        { "era": "era-5", "bibleId": "kou_zhong_commander", "stageLabel": "统帅争霸巅峰期 · 25岁" },
+        { "era": "era-6", "bibleId": "kou_zhong_commander", "stageLabel": "抗突厥统帅期 · 25岁+" },
+        { "era": "era-7", "bibleId": "kou_zhong_commander", "stageLabel": "定鼎归隐 · 25岁" }
+      ]
+    },
+    {
+      "id": "xu_ziling",
+      "name": "徐子陵",
+      "title": "武道大宗师 · 洒脱隐士",
+      "faction": "shuanglong",
+      "weapon": "长生诀螺旋真气 / 九字真言手印",
+      "cluster": "core",
+      "appearsFrom": "era-1",
+      "appearsTo": "era-7",
+      "summary": "寇仲过命兄弟，表面散漫野性带着市井痞气，内心却淡泊澄明。机缘契合道家清静真意，周旋于师妃暄的净心与婠婠的魔缠间，最终与石青璇携箫退隐，达天人合一宗师之境。",
+      "stageModels": [
+        { "era": "era-1", "bibleId": "xu_ziling_youth", "stageLabel": "扬州混混期 · 16岁" },
+        { "era": "era-2", "bibleId": "xu_ziling", "stageLabel": "长生诀破茧期 · 20岁" },
+        { "era": "era-3", "bibleId": "xu_ziling", "stageLabel": "正魔试炼期 · 21岁" },
+        { "era": "era-4", "bibleId": "xu_ziling", "stageLabel": "和氏璧蜕变期 · 22岁" },
+        { "era": "era-5", "bibleId": "xu_ziling", "stageLabel": "中原游侠期 · 23岁" },
+        { "era": "era-6", "bibleId": "xu_ziling_master", "stageLabel": "大宗师隐士期 · 25岁" },
+        { "era": "era-7", "bibleId": "xu_ziling_master", "stageLabel": "道骨隐者归真 · 25岁" }
+      ]
+    },
+    {
+      "id": "fu_junchuo",
+      "name": "傅君婥",
+      "title": "高丽弈剑名徒 · 双龙义母",
+      "faction": "saiwai",
+      "weapon": "奕剑术剑法",
+      "cluster": "west",
+      "appearsFrom": "era-1",
+      "appearsTo": "era-1",
+      "deadAfter": "era-1",
+      "summary": "高丽大宗师傅采林弟子，冷艳冰清而内怀慈母柔情。在双龙最无助时收为义子、手把手传授武学基础，为保护二人死于宇文化及掌下，成为双龙一生精神脊梁。",
+      "stageModels": [{ "era": "era-1", "bibleId": "fu_junchuo", "stageLabel": "江都护子时期" }]
+    },
+    {
+      "id": "yuwen_huaji",
+      "name": "宇文化及",
+      "title": "宇文阀二号枭雄",
+      "faction": "yuwen",
+      "weapon": "玄冰劲",
+      "cluster": "north",
+      "appearsFrom": "era-1",
+      "appearsTo": "era-4",
+      "deadAfter": "era-4",
+      "summary": "前朝贵族枭雄，七尺枯瘦如修罗，以霸道绝伦的玄冰劲横行一时。既杀双龙义母结下死仇，又在江都弑杀隋炀帝，终在枭雄围剿中败亡。",
+      "stageModels": [{ "era": "era-1", "bibleId": "yuwen_huaji", "stageLabel": "禁军权臣枭雄" }]
+    },
+    {
+      "id": "shifeixuan",
+      "name": "师妃暄",
+      "title": "慈航静斋圣女",
+      "faction": "cihang",
+      "weapon": "色空剑 · 慈航剑典",
+      "cluster": "east",
+      "appearsFrom": "era-3",
+      "appearsTo": "era-7",
+      "summary": "白衣胜雪、清雅无瑕的慈航静斋下代传人。怀悲天悯人之心下山代天选帝，全力辅助秦王李世民，却在与徐子陵的交往中破开无情剑心，留下一段高洁深情。",
+      "stageModels": [{ "era": "era-3", "bibleId": "shifeixuan", "stageLabel": "下山入世期" }]
+    },
+    {
+      "id": "wanwan",
+      "name": "婠婠",
+      "title": "阴癸派圣女",
+      "faction": "momen",
+      "weapon": "天魔双刃 · 天魔大法 · 天魔带",
+      "cluster": "south",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-7",
+      "summary": "阴后祝玉妍嫡传弟子，一袭雪衣赤足却妖媚入骨、智计绝顶。与师妃暄为正魔宿敌，独独对看透她本心的徐子陵芳心暗动、亦戏亦真。",
+      "stageModels": [{ "era": "era-2", "bibleId": "wanwan", "stageLabel": "阴癸妖女初现" }]
+    },
+    {
+      "id": "hou_xibai",
+      "name": "侯希白",
+      "title": "多情公子 · 花间派传人",
+      "faction": "momen",
+      "weapon": "花间折扇（美人扇）",
+      "cluster": "south",
+      "appearsFrom": "era-3",
+      "appearsTo": "era-7",
+      "summary": "邪王石之轩座下花间派唯一高徒，出身魔门却风度清朗、一袭素净白衣如飘逸儒生，唇上短须俊雅，手摇水墨双仕女折扇。处事正直磊落、重情克制，终脱师门枷锁。",
+      "stageModels": [{ "era": "era-3", "bibleId": "hou_xibai", "stageLabel": "白衣儒侠定稿" }]
+    },
+    {
+      "id": "shi_zhixuan",
+      "name": "石之轩",
+      "title": "魔门邪王",
+      "faction": "momen",
+      "weapon": "不死印法 · 幻魔身法",
+      "cluster": "south",
+      "appearsFrom": "era-4",
+      "appearsTo": "era-7",
+      "summary": "统一花间与补天两道的天纵魔才，兼融儒释道与魔门精义。因碧秀心惨死而精神分裂成圣僧大德与狂暴邪王双重人格，直到终局在爱女石青璇与祝玉妍冲击下重归清明。",
+      "stageModels": [{ "era": "era-4", "bibleId": "shi_zhixuan", "stageLabel": "双面邪王归来" }]
+    },
+    {
+      "id": "zhu_yuyan",
+      "name": "祝玉妍",
+      "title": "阴癸派阴后",
+      "faction": "momen",
+      "weapon": "天魔大法（第十八重）",
+      "cluster": "south",
+      "appearsFrom": "era-4",
+      "appearsTo": "era-6",
+      "deadAfter": "era-6",
+      "summary": "魔门第一女魔头，雍容冷艳而内心执拗痴怨。毕生因被石之轩欺骗情感导致天魔功止步第十七重，巴蜀一战以天魔解体绝命破敌，也算了结半世情仇。",
+      "stageModels": [{ "era": "era-4", "bibleId": "zhu_yuyan", "stageLabel": "阴后绝艳冷厉" }]
+    },
+    {
+      "id": "yang_xuyan",
+      "name": "杨虚彦",
+      "title": "影子刺客 · 补天阁传人",
+      "faction": "momen",
+      "weapon": "影子剑法",
+      "cluster": "south",
+      "appearsFrom": "era-4",
+      "appearsTo": "era-7",
+      "deadAfter": "era-7",
+      "summary": "亡隋皇孙遗孤兼邪王门下补天阁刺客，面色冷白如枯骨。满腔复国怨毒、受李建成暗中利用刺杀政敌与同门侯希白，最终埋骨长安暗夜。",
+      "stageModels": [{ "era": "era-4", "bibleId": "yang_xuyan", "stageLabel": "冷绝影子刺客" }]
+    },
+    {
+      "id": "shi_qingxuan",
+      "name": "石青璇",
+      "title": "幽林仙子",
+      "faction": "cihang",
+      "weapon": "碧玉长箫 · 慈航/魔门兼修底蕴",
+      "cluster": "east",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-7",
+      "summary": "邪王石之轩与慈航静斋碧秀心之女，幽居巴蜀山谷、独善箫律。淡漠绝尘却在山川逃难中与徐子陵灵魂相契，为侯希白心目中的完美化身，终与徐子陵携手归隐。",
+      "stageModels": [{ "era": "era-2", "bibleId": "shi_qingxuan", "stageLabel": "幽林吹箫仙子" }]
+    },
+    {
+      "id": "shang_xiufang",
+      "name": "尚秀芳",
+      "title": "天下第一才女名伶",
+      "faction": "jianghu",
+      "weapon": "无武功 · 琴棋歌舞冠天下",
+      "cluster": "east",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-7",
+      "summary": "牡丹国色般的绝世名伶，虽流落青楼清雅卖艺却风华傲骨，连石之轩与王公贵族亦为之倾倒。与双龙生死互助，曾倾心寇仲却保持高贵边界，始终是一代乱世中的温暖绝色。",
+      "stageModels": [{ "era": "era-2", "bibleId": "shang_xiufang", "stageLabel": "画舫绝色名伶" }]
+    },
+    {
+      "id": "song_que",
+      "name": "宋缺",
+      "title": "天刀 · 岭南宋阀阀主",
+      "faction": "songfa",
+      "weapon": "天刀（八诀）",
+      "cluster": "west",
+      "appearsFrom": "era-5",
+      "appearsTo": "era-7",
+      "summary": "四大门阀宋氏之主，自负天下无敌的天刀宗师。只重汉室正统与纯粹刀道，不屑李唐混血。对宁道奇、毕玄均有一战之自信，唯独欣赏敢于问刀的年轻寇仲。",
+      "stageModels": [{ "era": "era-5", "bibleId": "song_que", "stageLabel": "岭南磨刀宗师" }]
+    },
+    {
+      "id": "song_yuzhi",
+      "name": "宋玉致",
+      "title": "宋阀千金 · 银雕侠女",
+      "faction": "songfa",
+      "weapon": "银雪短剑 / 宋氏刀法",
+      "cluster": "west",
+      "appearsFrom": "era-1",
+      "appearsTo": "era-7",
+      "summary": "天刀宋缺最疼爱的长女，豪爽明艳、刀子嘴豆腐心。初见便看透寇仲野心与孤勇，跨越家族立场的千山万水默默伴随在少帅身侧，最终换得双宿双栖。",
+      "stageModels": [{ "era": "era-1", "bibleId": "song_yuzhi", "stageLabel": "明艳直爽千金" }]
+    },
+    {
+      "id": "li_shimin",
+      "name": "李世民",
+      "title": "秦王 · 天策上将",
+      "faction": "li_tang",
+      "weapon": "统兵玄甲精骑",
+      "cluster": "north",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-7",
+      "summary": "龙凤之姿、天日之表的天纵明主，太原起兵平关中、东征虎牢擒两王、玄武门力挽狂澜开创大唐贞观盛世。与双龙既为挚友又曾为天下对垒。",
+      "stageModels": [{ "era": "era-2", "bibleId": "li_shimin", "stageLabel": "玄甲秦王统帅" }]
+    },
+    {
+      "id": "li_xiuning",
+      "name": "李秀宁",
+      "title": "平阳昭公主",
+      "faction": "li_tang",
+      "weapon": "娘子军令箭",
+      "cluster": "north",
+      "appearsFrom": "era-1",
+      "appearsTo": "era-7",
+      "summary": "李渊三女，关中起兵拉起数万娘子军的巾帼统帅。端庄隐忍，心里曾被热情赤诚的寇仲深深打动，却为家族江山忍痛嫁与柴绍，留下两人一生遗憾。",
+      "stageModels": [{ "era": "era-1", "bibleId": "li_xiuning", "stageLabel": "平阳昭公主" }]
+    },
+    {
+      "id": "li_jiancheng",
+      "name": "李建成",
+      "title": "唐国皇太子",
+      "faction": "li_tang",
+      "weapon": "东宫长剑 / 政谋",
+      "cluster": "north",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-7",
+      "deadAfter": "era-7",
+      "summary": "李唐长子，外貌儒雅大度却对功高震主的秦王心生妒忌，与魔门及齐王李元吉暗合欲除弟弟，终在玄武门之变兵败伏诛。",
+      "stageModels": [{ "era": "era-2", "bibleId": "li_jiancheng", "stageLabel": "深沉东宫太子" }]
+    },
+    {
+      "id": "li_yuanji",
+      "name": "李元吉",
+      "title": "齐王",
+      "faction": "li_tang",
+      "weapon": "强弓硬弩 / 马槊",
+      "cluster": "north",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-7",
+      "deadAfter": "era-7",
+      "summary": "李唐四子，暴戾残忍、好斗嗜杀，死心塌地依附太子李建成打压李世民与双龙，玄武门伏击中被尉迟恭与秦王亲兵射杀。",
+      "stageModels": [{ "era": "era-2", "bibleId": "li_yuanji", "stageLabel": "凶悍齐王悍将" }]
+    },
+    {
+      "id": "li_mi",
+      "name": "李密",
+      "title": "瓦岗魏公",
+      "faction": "zheng_wagang",
+      "weapon": "乱世兵策",
+      "cluster": "east",
+      "appearsFrom": "era-3",
+      "appearsTo": "era-4",
+      "deadAfter": "era-4",
+      "summary": "关陇门阀出身的绝世枭雄，一度坐拥中原百万义军，却因气量狭小杀义弟翟让、猜忌下属，被王世充击溃后落寞身死。",
+      "stageModels": [{ "era": "era-3", "bibleId": "li_mi", "stageLabel": "瓦岗魏公时期" }]
+    },
+    {
+      "id": "shen_luoyan",
+      "name": "沈落雁",
+      "title": "瓦岗女军师 · 蛇蝎美人",
+      "faction": "zheng_wagang",
+      "weapon": "羽扇筹谋",
+      "cluster": "east",
+      "appearsFrom": "era-3",
+      "appearsTo": "era-7",
+      "summary": "貌美而极具政治智慧的军帐女谋士，先为瓦岗鞠躬尽瘁，瓦岗倾覆后一度寄居洛阳又转助李世民与双龙周旋，尽显乱世智女的坚韧与世故。",
+      "stageModels": [{ "era": "era-3", "bibleId": "shen_luoyan", "stageLabel": "帐下军师羽扇" }]
+    },
+    {
+      "id": "wang_shichong",
+      "name": "王世充",
+      "title": "东都郑王",
+      "faction": "zheng_wagang",
+      "weapon": "阴狠权术 / 武功",
+      "cluster": "east",
+      "appearsFrom": "era-3",
+      "appearsTo": "era-5",
+      "deadAfter": "era-5",
+      "summary": "胡汉混血的中原老狐狸，笑里藏刀、善用权术并笼络洛阳帮派，曾短暂借助双龙抗击李密，最后虎牢一败归降李唐而被流放刺死。",
+      "stageModels": [{ "era": "era-3", "bibleId": "wang_shichong", "stageLabel": "老谋洛阳郑王" }]
+    },
+    {
+      "id": "dou_jiande",
+      "name": "窦建德",
+      "title": "河北夏王",
+      "faction": "zheng_wagang",
+      "weapon": "义军长刃",
+      "cluster": "east",
+      "appearsFrom": "era-4",
+      "appearsTo": "era-5",
+      "deadAfter": "era-5",
+      "summary": "割据河北的草莽真英雄，仁义质朴、深得河北民心。率军讨伐弑君贼宇文化及，后不忍洛阳孤城覆灭援郑迎战秦王，虎牢兵败从容赴死。",
+      "stageModels": [{ "era": "era-4", "bibleId": "dou_jiande", "stageLabel": "河北厚道夏王" }]
+    },
+    {
+      "id": "ning_daoqi",
+      "name": "宁道奇",
+      "title": "中原第一大宗师 · 散人",
+      "faction": "cihang",
+      "weapon": "散手八扑",
+      "cluster": "east",
+      "appearsFrom": "era-5",
+      "appearsTo": "era-7",
+      "summary": "鹤发童颜的中原武道第一人，随性潇洒却屡为慈航静斋与天下苍生托付而出山压阵，其“散手八扑”直逼自然至境，是与宋缺、毕玄并称绝顶的存在。",
+      "stageModels": [{ "era": "era-5", "bibleId": "ning_daoqi", "stageLabel": "中原道骨散人" }]
+    },
+    {
+      "id": "bi_xuan",
+      "name": "毕玄",
+      "title": "突厥武尊 · 三大宗师",
+      "faction": "saiwai",
+      "weapon": "阿古斯月牙长戟 · 炎阳大法",
+      "cluster": "north",
+      "appearsFrom": "era-6",
+      "appearsTo": "era-7",
+      "summary": "东突厥擎天铁塔般的大宗师，气势如地狱烈阳压顶。统领塞北狼师窥伺关中，在塞外王庭与双龙、跋锋寒激斗至惨烈境地，方叹中原人才辈出。",
+      "stageModels": [{ "era": "era-6", "bibleId": "bi_xuan", "stageLabel": "塞北铁塔武尊" }]
+    },
+    {
+      "id": "fu_cailin",
+      "name": "傅采林",
+      "title": "高丽奕剑大师 · 三大宗师",
+      "faction": "saiwai",
+      "weapon": "奕剑术",
+      "cluster": "north",
+      "appearsFrom": "era-1",
+      "appearsTo": "era-7",
+      "summary": "高丽国神一般存在的三大宗师之首，傅君婥师尊，九玄大法与奕剑术以算天下招路闻名。虽与双龙立有灭徒报仇之远约，终生敬重中原正道与奇士。",
+      "stageModels": []
+    },
+    {
+      "id": "lu_miaozi",
+      "name": "鲁妙子",
+      "title": "天下第一奇才",
+      "faction": "jianghu",
+      "weapon": "机括巧技 · 武艺杂家",
+      "cluster": "west",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-2",
+      "deadAfter": "era-2",
+      "summary": "通晓武功、兵法、医术、易容与建筑机关的绝代鬼才，杨公宝库真正设计者兼石青璇生父之至交挚友（青璇实为石之轩之女，由鲁妙子抚养照顾）。临终将宝库图诀寄托双龙。",
+      "stageModels": []
+    },
+    {
+      "id": "shang_xiuxun",
+      "name": "商秀珣",
+      "title": "飞马牧场场主",
+      "faction": "jianghu",
+      "weapon": "骑射 · 战阵防御",
+      "cluster": "west",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-5",
+      "summary": "鲁妙子与祝玉妍旧情风波后的孤高侠女（生母实乃祝玉妍同门，身世复杂），统领南方军马命脉飞马牧场。在双龙危难时数次供马助粮，为少帅军最大后勤铁盟。",
+      "stageModels": []
+    },
+    {
+      "id": "du_fuwei",
+      "name": "杜伏威",
+      "title": "江淮军总管",
+      "faction": "zheng_wagang",
+      "weapon": "袖里乾坤长袖功",
+      "cluster": "east",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-6",
+      "summary": "割据江淮的枭雄，喜收干儿子以聚羽翼。初对天分过人的双龙赏识有加，后发现难以驾驭便反目追杀，促成双龙独立自立。",
+      "stageModels": []
+    },
+    {
+      "id": "ba_fenghan",
+      "name": "跋锋寒",
+      "title": "绝世武痴 · 双龙挚友",
+      "faction": "saiwai",
+      "weapon": "偷天换日斩玄剑",
+      "cluster": "north",
+      "appearsFrom": "era-5",
+      "appearsTo": "era-7",
+      "summary": "自突厥苦寒之地踏血而出的狠辣刀剑狂客，以“偷天换日大法”挑战天下强敌，视毕玄为宿敌，与寇仲徐子陵结下最纯粹、绝不猜疑的生死交情。",
+      "stageModels": []
+    },
+    {
+      "id": "li_yuan",
+      "name": "李渊",
+      "title": "唐国公 · 唐高祖",
+      "faction": "li_tang",
+      "weapon": "帝王权衡之术",
+      "cluster": "north",
+      "appearsFrom": "era-2",
+      "appearsTo": "era-7",
+      "summary": "太原留守起兵一统关中建大唐，却因忌惮次子李世民锋芒而纵容东宫，直至玄武门兵变后幡然退位为太上皇。",
+      "stageModels": []
+    },
+    {
+      "id": "dugu_feng",
+      "name": "独孤凤",
+      "title": "独孤阀女剑首",
+      "faction": "zheng_wagang",
+      "weapon": "碧落红尘剑",
+      "cluster": "east",
+      "appearsFrom": "era-3",
+      "appearsTo": "era-6",
+      "summary": "大兴门阀独孤家最傲气的绝世剑姬，外冷内炽。曾将徐子陵视为唯一可匹敌的知己对手，屡次在门阀政变间留下一抹飒爽剑影。",
+      "stageModels": []
+    },
+    {
+      "id": "lei_jiuzhi",
+      "name": "雷九指",
+      "title": "天下第一赌王",
+      "faction": "shuanglong",
+      "weapon": "千术手法 · 轻功",
+      "cluster": "core",
+      "appearsFrom": "era-3",
+      "appearsTo": "era-7",
+      "summary": "豁达通透的江湖神偷赌王，于少帅军初建资金与情报最匮乏时倾囊相助，是双龙最可靠的草根长辈幕僚。",
+      "stageModels": []
+    }
+  ],
+  "relations": [
+    { "id": "r01", "source": "kou_zhong", "target": "xu_ziling", "type": "brotherhood", "label": "过命双龙", "fromEra": "era-1", "toEra": "era-7", "detail": "自扬州街巷吃同碗饭长大，生死相托、共练《长生诀》，历经霸业与退隐从未生嫌。" },
+    { "id": "r02", "source": "fu_junchuo", "target": "kou_zhong", "type": "mentor", "label": "义母启蒙", "fromEra": "era-1", "toEra": "era-7", "detail": "傅君婥救护并授双龙九玄心法基础，牺牲托孤成为寇仲一生追索的源动力。" },
+    { "id": "r03", "source": "fu_junchuo", "target": "xu_ziling", "type": "mentor", "label": "义母护佑", "fromEra": "era-1", "toEra": "era-7", "detail": "江舟临终一别烙印深沉恩情，使徐子陵始终铭记高丽义母之恩。" },
+    { "id": "r04", "source": "fu_cailin", "target": "fu_junchuo", "type": "mentor", "label": "师徒传承", "fromEra": "era-1", "toEra": "era-7", "detail": "傅采林爱徒傅君婥惨死中原，令双龙对其亦师亦敬。" },
+    { "id": "r05", "source": "yuwen_huaji", "target": "kou_zhong", "type": "rival", "label": "杀母死敌", "fromEra": "era-1", "toEra": "era-4", "detail": "因抢夺《长生诀》害死傅君婥，双龙誓杀宇文化及以告慰义母在天之灵。" },
+    { "id": "r06", "source": "yuwen_huaji", "target": "xu_ziling", "type": "rival", "label": "血海深仇", "fromEra": "era-1", "toEra": "era-4", "detail": "千里追逃令双龙九死一生，直至宇文化及北逃覆灭方告雪恨。" },
+    { "id": "r07", "source": "kou_zhong", "target": "li_xiuning", "type": "romance", "label": "心仪惊鸿", "fromEra": "era-1", "toEra": "era-3", "detail": "初出茅庐的寇仲视李秀宁为高不可攀的仙子，发誓立业以求配。" },
+    { "id": "r08", "source": "kou_zhong", "target": "li_xiuning", "type": "rival", "label": "长堤挥别 · 阵营相左", "fromEra": "era-4", "toEra": "era-7", "detail": "李秀宁为大唐家业忍痛嫁入柴家，寇仲彻悟后挥剑斩情各自为战。" },
+    { "id": "r09", "source": "kou_zhong", "target": "song_yuzhi", "type": "romance", "label": "欢喜冤家", "fromEra": "era-1", "toEra": "era-4", "detail": "嘴硬心软屡屡拌嘴，却在危难关头次次默默护佑彼此。" },
+    { "id": "r10", "source": "kou_zhong", "target": "song_yuzhi", "type": "romance", "label": "生死定情", "fromEra": "era-5", "toEra": "era-7", "detail": "经过李秀宁情伤与岭南闯关，宋玉致成寇仲唯一真心相许之人，终共赴白首。" },
+    { "id": "r11", "source": "du_fuwei", "target": "kou_zhong", "type": "mentor", "label": "江淮义父", "fromEra": "era-2", "toEra": "era-2", "detail": "初赏双龙才干收作螟蛉子，赋予早期江湖实战眼界。" },
+    { "id": "r12", "source": "du_fuwei", "target": "kou_zhong", "type": "rival", "label": "反目割袍", "fromEra": "era-3", "toEra": "era-6", "detail": "枭雄难容卧榻虎狼，双龙逃出江淮自立少帅军与之分庭抗礼。" },
+    { "id": "r13", "source": "lu_miaozi", "target": "xu_ziling", "type": "mentor", "label": "机关托付", "fromEra": "era-2", "toEra": "era-2", "detail": "鲁妙子临终倾囊授予机关易容之学与杨公宝库密匙。" },
+    { "id": "r14", "source": "shang_xiuxun", "target": "kou_zhong", "type": "ally", "label": "飞马盟约", "fromEra": "era-2", "toEra": "era-5", "detail": "双龙守护牧场退寇，换来飞马牧场源源不断的精良战马补给。" },
+    { "id": "r15", "source": "xu_ziling", "target": "shifeixuan", "type": "romance", "label": "青灯剑心相知", "fromEra": "era-3", "toEra": "era-7", "detail": "圣女唯对淡泊名利的徐子陵敞开心扉，发乎情止乎礼的精神知音。" },
+    { "id": "r16", "source": "xu_ziling", "target": "wanwan", "type": "romance", "label": "正魔纠缠", "fromEra": "era-2", "toEra": "era-7", "detail": "婠婠屡次戏弄却偏偏只对子陵动真情，一正一邪永生难解的牵挂。" },
+    { "id": "r17", "source": "xu_ziling", "target": "shi_qingxuan", "type": "romance", "label": "幽林归隐伴侣", "fromEra": "era-2", "toEra": "era-7", "detail": "箫声知音到患难相依，最终二人携手远离纷争、隐逸山林。" },
+    { "id": "r18", "source": "shifeixuan", "target": "wanwan", "type": "rival", "label": "正魔圣女宿敌", "fromEra": "era-3", "toEra": "era-7", "detail": "慈航静斋与阴癸派当代顶峰对决，毕生相互较劲又彼此欣赏。" },
+    { "id": "r19", "source": "hou_xibai", "target": "shi_qingxuan", "type": "romance", "label": "倾心仰慕", "fromEra": "era-3", "toEra": "era-7", "detail": "多情公子折扇遍绘天下美人，独将石青璇奉为可望而不可即的精神女神。" },
+    { "id": "r20", "source": "shi_zhixuan", "target": "hou_xibai", "type": "mentor", "label": "花间师徒", "fromEra": "era-4", "toEra": "era-7", "detail": "石之轩传花间正法予侯希白，侯希白坚守仁心走出魔性阴霾。" },
+    { "id": "r21", "source": "shi_zhixuan", "target": "yang_xuyan", "type": "mentor", "label": "补天师徒", "fromEra": "era-4", "toEra": "era-7", "detail": "补天阁一脉冷血杀手传承，实为邪王执念的阴暗投影。" },
+    { "id": "r22", "source": "hou_xibai", "target": "yang_xuyan", "type": "rival", "label": "同门死斗", "fromEra": "era-4", "toEra": "era-7", "detail": "花间白衣君子与补天黑衣刺客，正邪一念间的宿命决裂。" },
+    { "id": "r23", "source": "shi_zhixuan", "target": "shi_qingxuan", "type": "kin", "label": "父女恩怨释怀", "fromEra": "era-4", "toEra": "era-7", "detail": "石青璇因亡母碧秀心怨父二十载，直到终局见老父忏悔出家方得谅解。" },
+    { "id": "r24", "source": "shi_zhixuan", "target": "zhu_yuyan", "type": "rival", "label": "廿年情孽死仇", "fromEra": "era-4", "toEra": "era-6", "detail": "昔日风流纠葛化作魔门最高内耗，直至阴后天魔解体才双双谢幕。" },
+    { "id": "r25", "source": "zhu_yuyan", "target": "wanwan", "type": "mentor", "label": "阴癸师徒", "fromEra": "era-2", "toEra": "era-6", "detail": "祝玉妍倾注全部期望与天魔秘传于婠婠，令其复兴阴癸一脉。" },
+    { "id": "r26", "source": "li_shimin", "target": "kou_zhong", "type": "ally", "label": "亦敌亦友", "fromEra": "era-3", "toEra": "era-6", "detail": "曾兵戎相向争夺天下大位，却同样敬重对方绝世才具。" },
+    { "id": "r27", "source": "li_shimin", "target": "kou_zhong", "type": "brotherhood", "label": "玄武门托付盛世", "fromEra": "era-7", "toEra": "era-7", "detail": "寇仲看清秦王乃黎民真主，甘愿助其除东宫乱局后让出天下。" },
+    { "id": "r28", "source": "li_shimin", "target": "li_jiancheng", "type": "kin", "label": "太原共兴手足", "fromEra": "era-2", "toEra": "era-4", "detail": "早期共同辅佐父皇李渊取长安、谋关中。" },
+    { "id": "r29", "source": "li_shimin", "target": "li_jiancheng", "type": "rival", "label": "皇储喋血玄武", "fromEra": "era-5", "toEra": "era-7", "detail": "战功猜忌白热化至不死不休，终在玄武门一决生死。" },
+    { "id": "r30", "source": "li_jiancheng", "target": "li_yuanji", "type": "ally", "label": "东宫齐王同盟", "fromEra": "era-4", "toEra": "era-7", "detail": "兄弟联合并勾结杨虚彦欲剪除秦王势力。" },
+    { "id": "r31", "source": "li_jiancheng", "target": "yang_xuyan", "type": "ally", "label": "暗夜刺杀密谋", "fromEra": "era-5", "toEra": "era-7", "detail": "东宫暗蓄亡隋影子刺客图谋行刺秦王与双龙。" },
+    { "id": "r32", "source": "li_yuan", "target": "li_shimin", "type": "kin", "label": "父子君臣猜忌", "fromEra": "era-2", "toEra": "era-7", "detail": "借李世民定鼎江山却又惧其威望过盛。" },
+    { "id": "r33", "source": "li_shimin", "target": "li_xiuning", "type": "kin", "label": "唐室同胞兄妹", "fromEra": "era-2", "toEra": "era-7", "detail": "平阳公主始终心系家族大唐大局，助二兄开拓江山。" },
+    { "id": "r34", "source": "song_que", "target": "song_yuzhi", "type": "kin", "label": "父女情深", "fromEra": "era-1", "toEra": "era-7", "detail": "冷峻天刀对唯独古灵精怪的小女儿纵容疼爱，终肯首其下嫁寇仲。" },
+    { "id": "r35", "source": "song_que", "target": "kou_zhong", "type": "mentor", "label": "岭南论刀", "fromEra": "era-5", "toEra": "era-7", "detail": "天刀宋缺认可寇仲“井中八法”的枭雄刀道，由磨砺走向半师兼翁婿。" },
+    { "id": "r36", "source": "shifeixuan", "target": "ning_daoqi", "type": "ally", "label": "正道忘年支柱", "fromEra": "era-5", "toEra": "era-7", "detail": "中原道门宗师多次代表慈航静斋与天下苍生压阵护法。" },
+    { "id": "r37", "source": "ba_fenghan", "target": "kou_zhong", "type": "brotherhood", "label": "并肩铁血兄弟", "fromEra": "era-5", "toEra": "era-7", "detail": "毫无利益算计的生死挚友，同闯龙潭虎穴、共破突厥王庭。" },
+    { "id": "r38", "source": "ba_fenghan", "target": "xu_ziling", "type": "brotherhood", "label": "生死知交", "fromEra": "era-5", "toEra": "era-7", "detail": "刀剑狂客最敬服子陵的高深造诣与赤诚品格。" },
+    { "id": "r39", "source": "bi_xuan", "target": "ba_fenghan", "type": "rival", "label": "塞外必杀宿敌", "fromEra": "era-6", "toEra": "era-7", "detail": "跋锋寒毕生以超越并击败突厥武尊毕玄为武道唯一执念。" },
+    { "id": "r40", "source": "bi_xuan", "target": "kou_zhong", "type": "rival", "label": "炎阳宗师阻击", "fromEra": "era-6", "toEra": "era-6", "detail": "塞北王庭惊天之战，毕玄以无匹威压试炼双龙锋芒。" },
+    { "id": "r41", "source": "li_mi", "target": "shen_luoyan", "type": "ally", "label": "魏公与美女军师", "fromEra": "era-3", "toEra": "era-4", "detail": "沈落雁以过人智谋苦辅李密，然难挽瓦岗猜忌崩盘。" },
+    { "id": "r42", "source": "li_mi", "target": "wang_shichong", "type": "rival", "label": "洛阳争夺战", "fromEra": "era-3", "toEra": "era-4", "detail": "两雄于河南决胜，最终李密中计溃败被王世充夺势。" },
+    { "id": "r43", "source": "li_shimin", "target": "wang_shichong", "type": "rival", "label": "东都围城战", "fromEra": "era-4", "toEra": "era-5", "detail": "秦王围困洛阳逼降郑王王世充，尽收中原腹心。" },
+    { "id": "r44", "source": "li_shimin", "target": "dou_jiande", "type": "rival", "label": "虎牢关决胜", "fromEra": "era-5", "toEra": "era-5", "detail": "以少胜多于虎牢关活捉河北义士窦建德，奠定大唐统一基石。" },
+    { "id": "r45", "source": "kou_zhong", "target": "shang_xiufang", "type": "ally", "label": "知己守望", "fromEra": "era-2", "toEra": "era-7", "detail": "尚秀芳以绝代风华照耀双龙危局，两人之间亦友亦慕、止步于坦荡知己。" },
+    { "id": "r46", "source": "xu_ziling", "target": "dugu_feng", "type": "romance", "label": "傲剑宿缘", "fromEra": "era-3", "toEra": "era-6", "detail": "独孤凤以死敌之姿试剑交锋，却对看破其孤寂的徐子陵暗生异样好感。" },
+    { "id": "r47", "source": "kou_zhong", "target": "lei_jiuzhi", "type": "ally", "label": "少帅智囊长辈", "fromEra": "era-3", "toEra": "era-7", "detail": "赌坛圣手雷九指于微末时鼎力筹资侦察，托起少帅军大业。" },
+    { "id": "r48", "source": "kou_zhong", "target": "hou_xibai", "type": "ally", "label": "正邪交心", "fromEra": "era-4", "toEra": "era-7", "detail": "虽出自花间魔门，侯希白清雅坦荡之品格令双龙将其引为可托死生之友。" }
+  ]
+}

@@ -72,6 +72,11 @@
    * 设计决策（导演）：以“侯希白＝白衣、飘逸出尘”为准，**不戴竹笠**（与原文“头顶竹笠”有出入，已在 `role` 中注明）；去簪，黑巾束发；白衣素面无花纹无镶边。
    * 圣经入档对齐：将 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json) 中 `hou_xibai.referenceImages2d` 收敛为单一正式定稿 `["characters/hou_xibai-2d-2026-11-19T09-00-51.jpg"]`（保留磁盘历史稿件供溯源），并同步修订 `promptAnchor` 与 `turnaroundPrompt`，移除旧版玉簪、青灰袍与背悬竹笠描述，确保文图一致。
    * 待改进：宽袖略近道袍轮廓；“飘”主要靠下摆，可让衣袖随风；背景可压暗以突出白衣。
+11. **同源双视图架构升级：`人物关系 × 造型图谱 × 剧情时间线` 交互网页交付**
+   * **结构化编年史数据** [chronicle-data.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/chronicle-data.json)：按原著主线划分 **7 大时代卷**（扬州长生诀 → 东溟飞马与幽林箫声 → 竟陵少帅旗与正魔初试 → 洛阳风云与邪王归来 → 虎牢决战与天刀论道 → 塞外弯刀与成都除魔 → 玄武门定鼎与双龙归隐），涵盖 **32 位核心角色**（整合全部 28 组既有定妆图，实现寇仲/徐子陵随时间推进自动切换 16岁/20岁/25岁三期立绘；另补充傅采林、鲁妙子、商秀珣、杜伏威、跋锋寒、李渊、独孤凤、雷九指 8 位文字篆章占位配角）、**9 大阵营**、**21 桩关键事件**及 **48 条分时期演进关系边**。
+   * **后端服务与安全隔离** [sandtable-server.js](file:///Users/apple/Desktop/ai-short-film/src/sandtable-server.js)：扩展 `/chronicle` 页面路由、`/api/chronicle/:project` 聚合接口及 `/projects/:project/...` 只读图片资产路由（仅限 `.jpg/.jpeg/.png/.webp` 并严格拦截目录穿越与非图片文件访问）。
+   * **前端双视图互动台** [chronicle.html](file:///Users/apple/Desktop/ai-short-film/web/sandtable/chronicle.html) / [chronicle.css](file:///Users/apple/Desktop/ai-short-film/web/sandtable/chronicle.css) / [chronicle.js](file:///Users/apple/Desktop/ai-short-film/web/sandtable/chronicle.js) & [index.html](file:///Users/apple/Desktop/ai-short-film/web/sandtable/index.html) / [app.js](file:///Users/apple/Desktop/ai-short-film/web/sandtable/app.js)：实现顶部胶囊切换（`3D 军事沙盘` | `人物关系 · 时间线`）、SVG 曲线关系网+HTML 高清头像拖拽缩放、按势力与关系性质筛选、时间轴演进播放、多阶段造型对比与高清大图灯箱，以及从剧情事件直达 3D 沙盘 `?location=<id>` 的飞跃聚焦联动。
+   * **验证与同步**：`npm test` 扩展至 **19 / 19 全部通过**；本机 Chrome Headless 实拍校验第 I / IV / V 卷页面布局及全部 28 张立绘 HTTP 200 渲染正常。
 
 ## 第一阶段实测踩坑保留备忘
 

@@ -106,3 +106,84 @@ test("sandtable server serves static assets, project data, blocks path traversal
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
+
+test("chronicle-data.json links valid eras, characters, relations, and sandtable locations", () => {
+  const chronicle = JSON.parse(
+    fs.readFileSync(path.resolve("projects/datang-shuanglong/chronicle-data.json"), "utf8")
+  );
+  const sandtable = JSON.parse(
+    fs.readFileSync(path.resolve("projects/datang-shuanglong/sandtable-data.json"), "utf8")
+  );
+  const bible = JSON.parse(
+    fs.readFileSync(path.resolve("projects/datang-shuanglong/bible.json"), "utf8")
+  );
+
+  const eraIds = new Set(chronicle.eras.map((e) => e.id));
+  const charIds = new Set(chronicle.characters.map((c) => c.id));
+  const locIds = new Set(sandtable.locations.map((l) => l.id));
+  const factionIds = new Set(chronicle.factions.map((f) => f.id));
+  const relTypeIds = new Set(chronicle.relationTypes.map((r) => r.id));
+
+  assert.ok(chronicle.eras.length >= 6);
+  assert.ok(chronicle.characters.length >= 28);
+  assert.ok(chronicle.relations.length >= 40);
+
+  for (const era of chronicle.eras) {
+    assert.ok(locIds.has(era.focusLocationId), `Invalid era location: ${era.focusLocationId}`);
+    for (const ev of era.events) {
+      assert.ok(locIds.has(ev.locationId), `Invalid event location: ${ev.locationId}`);
+      for (const cid of ev.characters) {
+        assert.ok(charIds.has(cid), `Unknown event character: ${cid}`);
+      }
+    }
+  }
+
+  for (const c of chronicle.characters) {
+    assert.ok(factionIds.has(c.faction), `Invalid faction: ${c.faction}`);
+    assert.ok(eraIds.has(c.appearsFrom) && eraIds.has(c.appearsTo));
+    for (const st of c.stageModels || []) {
+      assert.ok(eraIds.has(st.era));
+      assert.ok(bible.characters[st.bibleId], `Missing bibleId: ${st.bibleId}`);
+    }
+  }
+
+  for (const r of chronicle.relations) {
+    assert.ok(charIds.has(r.source) && charIds.has(r.target), `Invalid relation edge: ${r.id}`);
+    assert.ok(relTypeIds.has(r.type), `Invalid relation type: ${r.type}`);
+    assert.ok(eraIds.has(r.fromEra) && eraIds.has(r.toEra));
+  }
+});
+
+test("chronicle server routes serve page, aggregated API, and safe character images only", async () => {
+  const { server, url } = await startSandtableServer({ port: 0, host: "127.0.0.1" });
+  try {
+    const pageRes = await fetch(`${url}/chronicle`);
+    assert.equal(pageRes.status, 200);
+    assert.match(pageRes.headers.get("content-type") || "", /text\/html/);
+    assert.match(await pageRes.text(), /chronicle\.js/);
+
+    const apiRes = await fetch(`${url}/api/chronicle/datang-shuanglong`);
+    assert.equal(apiRes.status, 200);
+    const payload = await apiRes.json();
+    assert.ok(payload.chronicle.eras.length >= 7);
+    assert.ok(payload.bibleAssets.hou_xibai.images[0].endsWith("hou_xibai-2d-2026-11-19T09-00-51.jpg"));
+
+    const imgRes = await fetch(`${url}${payload.bibleAssets.hou_xibai.images[0]}`);
+    assert.equal(imgRes.status, 200);
+    assert.match(imgRes.headers.get("content-type") || "", /image\/jpeg/);
+    const imgBytes = Buffer.from(await imgRes.arrayBuffer());
+    assert.ok(imgBytes.length > 10000);
+
+    // 禁止读取非图像文件（如 bible.json）与路径穿越
+    const jsonDenyRes = await fetch(`${url}/projects/datang-shuanglong/bible.json`);
+    assert.equal(jsonDenyRes.status, 404);
+    await jsonDenyRes.arrayBuffer();
+
+    const travRes = await fetch(`${url}/projects/datang-shuanglong/characters/..%2F..%2F.env`);
+    assert.equal(travRes.status, 404);
+    await travRes.arrayBuffer();
+  } finally {
+    server.closeAllConnections?.();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});

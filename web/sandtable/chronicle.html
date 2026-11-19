@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大唐双龙传 · 人物关系与剧情编年史</title>
+  <link rel="stylesheet" href="/chronicle.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-box">
+      <div class="badge">写实电影前期资产 · 人物谱系与剧情编年台</div>
+      <div class="brand-row">
+        <h1 id="page-title">大唐双龙传 · 群像关系与剧情时间线</h1>
+        <span id="era-pill" class="era-pill">加载中...</span>
+      </div>
+      <p id="page-subtitle">随时代卷轴推进，查看登场人物、造型蜕变与势力恩怨交织</p>
+    </div>
+
+    <div class="top-controls">
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="搜索人物名或称号 (如 侯希白 / 师妃暄)..." autocomplete="off" />
+      </div>
+      <nav class="view-tabs" aria-label="视图切换">
+        <a id="tab-sandtable" class="view-tab" href="/?project=datang-shuanglong">3D 军事沙盘</a>
+        <a id="tab-chronicle" class="view-tab active" href="/chronicle?project=datang-shuanglong">人物关系 · 时间线</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="graph-stage" id="graph-stage">
+      <div id="graph-viewport" class="graph-viewport">
+        <div id="graph-world" class="graph-world">
+          <svg id="edges-svg" class="edges-svg"></svg>
+          <div id="nodes-layer" class="nodes-layer"></div>
+        </div>
+      </div>
+
+      <!-- 左上角过滤控制条 -->
+      <aside class="float-panel filter-panel">
+        <div class="filter-head">
+          <span class="panel-label">图谱筛选</span>
+          <div class="canvas-actions">
+            <button id="btn-relayout" class="mini-btn" title="按势力重新排列位置">整理阵型</button>
+            <button id="btn-reset-zoom" class="mini-btn" title="重置居中">居中</button>
+            <button id="btn-clear-focus" class="mini-btn hidden">取消聚焦</button>
+          </div>
+        </div>
+
+        <label class="switch-row">
+          <input id="toggle-active-only" type="checkbox" checked />
+          <span>仅显示本时期已登场人物</span>
+        </label>
+        <label class="switch-row">
+          <input id="toggle-edge-labels" type="checkbox" checked />
+          <span>显示关系连线标签</span>
+        </label>
+
+        <div class="sub-label">按势力过滤</div>
+        <div id="faction-chips" class="chip-grid"></div>
+
+        <div class="sub-label">按关系性质过滤</div>
+        <div id="relation-chips" class="chip-grid"></div>
+      </aside>
+
+      <!-- 左下角操作提示与统计 -->
+      <div class="float-panel graph-stats" id="graph-stats">
+        空白处拖拽平移 · 滚轮缩放 · 拖动头像可微调位置 · 点击节点或事件查看高清造型与详情
+      </div>
+    </section>
+
+    <!-- 右侧情报与高清造型抽屉 -->
+    <aside class="inspector" id="inspector">
+      <div class="inspector-tabs">
+        <button id="ins-tab-era" class="ins-tab active">本时期大事记</button>
+        <button id="ins-tab-char" class="ins-tab">人物与造型档案</button>
+      </div>
+
+      <!-- 视图1：时期大事记与事件卡 -->
+      <div id="panel-era" class="inspector-body">
+        <div class="era-banner">
+          <div class="era-year" id="era-year"></div>
+          <h2 id="era-name"></h2>
+          <p id="era-summary"></p>
+          <div class="era-actions">
+            <a id="era-sandtable-link" class="sandtable-link-btn" href="/">在 3D 沙盘查看核心战场</a>
+          </div>
+        </div>
+
+        <div class="section-heading">本阶段关键剧情事件 <span id="event-count" class="count-tag"></span></div>
+        <div id="events-list" class="events-list"></div>
+      </div>
+
+      <!-- 视图2：人物详情与定妆照画廊 -->
+      <div id="panel-char" class="inspector-body hidden">
+        <div id="char-empty" class="empty-hint">
+          在左侧关系网点击任意人物头像，即可查看高清定妆造型、时期变化与全部关系脉络。
+        </div>
+
+        <div id="char-content" class="hidden">
+          <div class="char-hero">
+            <div class="portrait-box" id="portrait-box">
+              <img id="char-portrait" alt="人物造型图" />
+              <div id="char-portrait-placeholder" class="portrait-placeholder hidden">
+                <div class="seal-glyph" id="placeholder-glyph"></div>
+                <div class="placeholder-note">暂无定妆照 · 剧本角色占位</div>
+              </div>
+              <span id="char-stage-badge" class="stage-badge"></span>
+              <button id="btn-zoom-portrait" class="zoom-icon-btn" title="放大查看高清定妆照">放大原图</button>
+            </div>
+
+            <div id="stage-switcher" class="stage-switcher hidden"></div>
+          </div>
+
+          <div class="char-meta-head">
+            <span id="char-faction-tag" class="faction-tag"></span>
+            <span id="char-status-tag" class="status-tag"></span>
+          </div>
+          <h2 id="char-name"></h2>
+          <div id="char-title" class="char-role-title"></div>
+          <div id="char-weapon" class="char-weapon"></div>
+
+          <div class="detail-block">
+            <h3>人物小传</h3>
+            <p id="char-summary"></p>
+          </div>
+
+          <div class="detail-block">
+            <h3>当期人际关系 <span id="char-rel-count" class="count-tag"></span></h3>
+            <div id="char-relations" class="char-relations"></div>
+          </div>
+
+          <div class="detail-block">
+            <h3>参演阶段事件</h3>
+            <div id="char-events" class="char-events"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 底部剧情时间轴 -->
+  <footer class="timeline-dock">
+    <div class="timeline-controls">
+      <button id="btn-prev-era" class="step-btn" title="上一时期">‹</button>
+      <button id="btn-play-era" class="play-btn" title="按时间线自动演进">▶ 演进</button>
+      <button id="btn-next-era" class="step-btn" title="下一时期">›</button>
+    </div>
+    <div id="timeline-track" class="timeline-track"></div>
+  </footer>
+
+  <!-- 高清大图灯箱 -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-card">
+      <button id="lightbox-close" class="lightbox-close" title="关闭">×</button>
+      <img id="lightbox-img" alt="高清造型预览" />
+      <div class="lightbox-caption">
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-sub"></span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/chronicle.js"></script>
+</body>
+</html>
