@@ -77,6 +77,11 @@
    * **后端服务与安全隔离** [sandtable-server.js](file:///Users/apple/Desktop/ai-short-film/src/sandtable-server.js)：扩展 `/chronicle` 页面路由、`/api/chronicle/:project` 聚合接口及 `/projects/:project/...` 只读图片资产路由（仅限 `.jpg/.jpeg/.png/.webp` 并严格拦截目录穿越与非图片文件访问）。
    * **前端双视图互动台** [chronicle.html](file:///Users/apple/Desktop/ai-short-film/web/sandtable/chronicle.html) / [chronicle.css](file:///Users/apple/Desktop/ai-short-film/web/sandtable/chronicle.css) / [chronicle.js](file:///Users/apple/Desktop/ai-short-film/web/sandtable/chronicle.js) & [index.html](file:///Users/apple/Desktop/ai-short-film/web/sandtable/index.html) / [app.js](file:///Users/apple/Desktop/ai-short-film/web/sandtable/app.js)：实现顶部胶囊切换（`3D 军事沙盘` | `人物关系 · 时间线`）、SVG 曲线关系网+HTML 高清头像拖拽缩放、按势力与关系性质筛选、时间轴演进播放、多阶段造型对比与高清大图灯箱，以及从剧情事件直达 3D 沙盘 `?location=<id>` 的飞跃聚焦联动。
    * **验证与同步**：`npm test` 扩展至 **19 / 19 全部通过**；本机 Chrome Headless 实拍校验第 I / IV / V 卷页面布局及全部 28 张立绘 HTTP 200 渲染正常。
+12. **升级三视图架构：新增《剧情事件时序图（五大类型甘特泳道）》**
+   * **全剧事件泳道化扩展** [chronicle-data.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/chronicle-data.json)：新增 `eventCategories`（战役攻伐、逃亡突围、追杀暗战、比武论道、立业羁绊 5 大故事线分类），全书事件扩展至 **26 桩**，补全如“宇文化及千里追杀”、“杨虚彦暗杀织网”、“脱出江淮”等长跨度并发线，并附 `startPos`/`endPos`、`timeLabel` 与 `outcome`。
+   * **服务端优化与新路由** [sandtable-server.js](file:///Users/apple/Desktop/ai-short-film/src/sandtable-server.js)：新增 `/timeline` 页面路由，并为图片静态资源开启 `Cache-Control: public, max-age=3600` 缓存，防止百个头像节点重复拉取 2K 大图造成加载卡顿。
+   * **多泳道甘特时序图页面** [timeline.html](file:///Users/apple/Desktop/ai-short-film/web/sandtable/timeline.html) / [timeline.css](file:///Users/apple/Desktop/ai-short-film/web/sandtable/timeline.css) / [timeline.js](file:///Users/apple/Desktop/ai-short-film/web/sandtable/timeline.js)：实现按像素防撞宽度自适应排布（`packLaneEvents`）、可拖动“游标”扫描并发大事、事件条内直嵌按时期自动换装的人物圆形头像、人物全剧生涯轨迹连线（`#trajectory-svg`）、及与 `3D 军事沙盘`、`人物关系网` 的顶部三视图互通联动。
+   * **验证与验收**：`npm test` 19/19 通过；通过 Chrome DevTools CDP 实拍验证全部 94 个内嵌头像（含 28 组写实定妆图与篆章占位）完整加载解码、`江舟血战` 与 `李渊太原` 无交叠且右侧详报/轨迹功能完好。
 
 ## 第一阶段实测踩坑保留备忘
 

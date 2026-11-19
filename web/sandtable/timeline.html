@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大唐双龙传 · 剧情事件时序总图</title>
+  <link rel="stylesheet" href="/timeline.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-box">
+      <div class="badge">写实电影前期资产 · 剧情脉络与多线程时序总图</div>
+      <div class="brand-row">
+        <h1 id="page-title">大唐双龙传 · 剧情事件时序图（甘特泳道）</h1>
+        <span id="cursor-pill" class="era-pill">全局时间流 · 公元 617–626 年</span>
+      </div>
+      <p>横向推进历史卷轴，纵向对照战役、逃亡、追杀、比武与权谋五大故事线及关键参演人物</p>
+    </div>
+
+    <div class="top-controls">
+      <nav class="view-tabs" aria-label="视图切换">
+        <a id="tab-sandtable" class="view-tab" href="/?project=datang-shuanglong">3D 军事沙盘</a>
+        <a id="tab-timeline" class="view-tab active" href="/timeline?project=datang-shuanglong">剧情事件时序图</a>
+        <a id="tab-chronicle" class="view-tab" href="/chronicle?project=datang-shuanglong">人物关系网</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 紧凑控制条：泳道筛选 / 人物轨迹追踪 / 横向缩放 -->
+  <section class="control-strip">
+    <div class="strip-group" id="category-chips"></div>
+
+    <div class="strip-divider"></div>
+
+    <div class="strip-group">
+      <label class="select-label" for="char-focus-select">人物轨迹追踪：</label>
+      <select id="char-focus-select" class="char-select">
+        <option value="">全部人物（点击头像也可追踪）</option>
+      </select>
+      <button id="btn-clear-track" class="mini-btn hidden">取消追踪</button>
+    </div>
+
+    <div class="strip-group strip-right">
+      <span class="zoom-label">时间轴尺度：</span>
+      <button class="zoom-btn active" data-zoom="1">全景适应</button>
+      <button class="zoom-btn" data-zoom="1.5">1.5× 舒展</button>
+      <button class="zoom-btn" data-zoom="2.2">2.2× 详览</button>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- 左侧：泳道头部 + 可横向滚动甘特画布 -->
+    <section class="gantt-stage">
+      <div class="gantt-scroll" id="gantt-scroll">
+        <div class="gantt-canvas" id="gantt-canvas">
+          <!-- 顶部固定年代尺 -->
+          <div class="ruler-row">
+            <div class="lane-corner">故事线分类</div>
+            <div class="ruler-track" id="ruler-track">
+              <div id="cursor-head" class="cursor-head" title="左右拖动时间游标扫描并行事件">
+                <span>游标</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 泳道本体区域 -->
+          <div class="lanes-wrap" id="lanes-wrap">
+            <div id="grid-overlay" class="grid-overlay"></div>
+            <svg id="trajectory-svg" class="trajectory-svg"></svg>
+            <div id="cursor-line" class="cursor-line"></div>
+            <div id="lanes-body" class="lanes-body"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部当前时刻并行事件快速条 -->
+      <div class="concurrent-bar" id="concurrent-bar">
+        <span class="concurrent-title">⏱️ 游标时刻并行大事：</span>
+        <div id="concurrent-list" class="concurrent-list"></div>
+      </div>
+    </section>
+
+    <!-- 右侧详情与高清造型抽屉 -->
+    <aside class="inspector" id="inspector">
+      <div class="inspector-tabs">
+        <button id="ins-tab-event" class="ins-tab active">事件战报详情</button>
+        <button id="ins-tab-char" class="ins-tab">人物与高清造型</button>
+      </div>
+
+      <!-- 面板1：选中事件详情 -->
+      <div id="panel-event" class="inspector-body">
+        <div id="event-empty" class="empty-hint">
+          点击时间图上任意事件条查看详细经过与结局；点击事件条上的圆形头像可追踪该角色并预览高清定妆照。
+        </div>
+
+        <div id="event-content" class="hidden">
+          <div class="evt-badge-row">
+            <span id="evt-cat-tag" class="faction-tag"></span>
+            <span id="evt-time-tag" class="time-tag"></span>
+          </div>
+          <h2 id="evt-title"></h2>
+
+          <div class="evt-links">
+            <a id="evt-sandtable-link" class="sandtable-link-btn" href="/">📍 在 3D 沙盘查看地点</a>
+            <a id="evt-graph-link" class="sandtable-link-btn secondary" href="/chronicle">🕸️ 查看此时期关系网</a>
+          </div>
+
+          <div class="detail-block">
+            <h3>剧情经过</h3>
+            <p id="evt-summary"></p>
+          </div>
+
+          <div class="detail-block outcome-box">
+            <h3>战果与格局影响</h3>
+            <p id="evt-outcome"></p>
+          </div>
+
+          <div class="detail-block">
+            <h3>关键参演人物 <span id="evt-cast-count" class="count-tag"></span></h3>
+            <div id="evt-cast-list" class="cast-cards"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 面板2：选中人物档案与高清造型 -->
+      <div id="panel-char" class="inspector-body hidden">
+        <div id="char-empty" class="empty-hint">
+          在事件条上点击任意人物头像，或从上方下拉框选择人物，即可查看高清定妆造型与全程事件轨迹。
+        </div>
+
+        <div id="char-content" class="hidden">
+          <div class="char-hero">
+            <div class="portrait-box" id="portrait-box">
+              <img id="char-portrait" alt="人物造型图" />
+              <div id="char-portrait-placeholder" class="portrait-placeholder hidden">
+                <div class="seal-glyph" id="placeholder-glyph"></div>
+                <div class="placeholder-note">暂无定妆照 · 剧本角色占位</div>
+              </div>
+              <span id="char-stage-badge" class="stage-badge"></span>
+              <button id="btn-zoom-portrait" class="zoom-icon-btn">放大原图</button>
+            </div>
+            <div id="stage-switcher" class="stage-switcher hidden"></div>
+          </div>
+
+          <div class="evt-badge-row">
+            <span id="char-faction-tag" class="faction-tag"></span>
+            <a id="char-graph-link" class="mini-link-pill" href="/chronicle">去关系网定位 →</a>
+          </div>
+          <h2 id="char-name"></h2>
+          <div id="char-title" class="char-role-title"></div>
+          <div id="char-weapon" class="char-weapon"></div>
+
+          <div class="detail-block">
+            <h3>人物小传</h3>
+            <p id="char-summary"></p>
+          </div>
+
+          <div class="detail-block">
+            <h3>全程参与重大事件轨迹 <span id="char-evt-count" class="count-tag"></span></h3>
+            <div id="char-timeline-list" class="char-events"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 高清大图灯箱 -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-card">
+      <button id="lightbox-close" class="lightbox-close" title="关闭">×</button>
+      <img id="lightbox-img" alt="高清造型预览" />
+      <div class="lightbox-caption">
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-sub"></span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/timeline.js"></script>
+</body>
+</html>

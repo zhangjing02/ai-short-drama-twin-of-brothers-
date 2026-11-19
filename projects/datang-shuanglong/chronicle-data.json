@@ -20,6 +20,13 @@
     { "id": "rival", "name": "敌对厮杀", "color": "#ef4444", "dash": "" },
     { "id": "kin", "name": "血亲宗族", "color": "#cbd5e1", "dash": "2,3" }
   ],
+  "eventCategories": [
+    { "id": "campaign", "name": "大战 · 战役攻伐", "shortName": "战役攻伐", "icon": "⚔️", "color": "#ef4444" },
+    { "id": "escape", "name": "逃亡 · 千里奔袭", "shortName": "逃亡突围", "icon": "🏃", "color": "#38bdf8" },
+    { "id": "assassination", "name": "追杀 · 暗战刺杀", "shortName": "追杀暗战", "icon": "🗡️", "color": "#a855f7" },
+    { "id": "duel", "name": "比武 · 宗师论道", "shortName": "比武论道", "icon": "🥋", "color": "#f59e0b" },
+    { "id": "turning", "name": "立业 · 权谋羁绊", "shortName": "立业羁绊", "icon": "♟️", "color": "#34d399" }
+  ],
   "eras": [
     {
       "id": "era-1",
@@ -32,23 +39,50 @@
       "events": [
         {
           "id": "evt-1-1",
-          "title": "石龙道场盗得《长生诀》",
+          "category": "escape",
+          "startPos": 0.05,
+          "endPos": 0.45,
+          "timeLabel": "617年春",
+          "title": "石龙道场盗得《长生诀》亡命",
           "locationId": "yangzhou",
           "characters": ["kou_zhong", "xu_ziling", "fu_junchuo", "yuwen_huaji"],
+          "outcome": "双龙误入武林漩涡，躲过首轮全城搜捕并初悟真气。",
           "summary": "寇仲、徐子陵借傅君婥脱险，并在江都夜雨与市井亡命中初悟《长生诀》玄机，从此命运彻底绑定。"
         },
         {
+          "id": "evt-1-4",
+          "category": "assassination",
+          "startPos": 0.25,
+          "endPos": 3.35,
+          "timeLabel": "617年春 – 618年夏",
+          "title": "宇文化及千里追杀双龙与夺书暗线",
+          "locationId": "yangzhou",
+          "characters": ["yuwen_huaji", "kou_zhong", "xu_ziling", "fu_junchuo"],
+          "outcome": "迫使双龙九死一生不断蜕变，直至宇文化及兵败被灭才算了结。",
+          "summary": "宇文化及调动禁军与各路高手横跨江淮、中原万里追杀双龙抢夺《长生诀》，成为双龙早期最凶险的生存压力线。"
+        },
+        {
           "id": "evt-1-2",
+          "category": "campaign",
+          "startPos": 0.42,
+          "endPos": 0.68,
+          "timeLabel": "617年初夏",
           "title": "江舟血战与傅君婥托付遗愿",
           "locationId": "yangzhou",
           "characters": ["fu_junchuo", "yuwen_huaji", "kou_zhong", "xu_ziling", "fu_cailin"],
+          "outcome": "傅君婥牺牲护子，双龙立誓手刃宇文化及报仇。",
           "summary": "傅君婥硬接宇文化及玄冰掌重伤不治，临终命双龙转投高丽寻师傅采林并立誓亲手手刃仇人。"
         },
         {
           "id": "evt-1-3",
+          "category": "turning",
+          "startPos": 0.64,
+          "endPos": 0.96,
+          "timeLabel": "617年夏",
           "title": "江淮惊鸿遇秀宁与宋玉致",
           "locationId": "liyang_jianghuai",
           "characters": ["kou_zhong", "xu_ziling", "li_xiuning", "song_yuzhi"],
+          "outcome": "埋下寇仲一生情感双线纠葛。",
           "summary": "双龙逃亡途中结识平阳公主李秀宁与宋阀小姐宋玉致，寇仲对高雅脱俗的李秀宁心生爱慕，与刁蛮真挚的宋玉致则成欢喜冤家。"
         }
       ]
@@ -64,24 +98,63 @@
       "events": [
         {
           "id": "evt-2-1",
+          "category": "campaign",
+          "startPos": 1.04,
+          "endPos": 1.54,
+          "timeLabel": "617年秋",
           "title": "李渊太原誓师与李秀宁出征关中",
           "locationId": "taiyuan",
           "characters": ["li_yuan", "li_shimin", "li_jiancheng", "li_yuanji", "li_xiuning"],
+          "outcome": "李唐平定关中，定鼎长安大兴城。",
           "summary": "唐国公李渊晋阳起兵直取长安，李秀宁整编娘子军响应，秦王李世民锋芒毕露。"
         },
         {
           "id": "evt-2-2",
-          "title": "历阳义结杜伏威与江南船舫遇名伶",
+          "category": "turning",
+          "startPos": 1.08,
+          "endPos": 1.44,
+          "timeLabel": "617年秋",
+          "title": "历阳义结杜伏威与船舫遇尚秀芳",
           "locationId": "liyang_jianghuai",
           "characters": ["kou_zhong", "xu_ziling", "du_fuwei", "shang_xiufang", "wanwan"],
+          "outcome": "双龙初识江湖权术虚伪，与才女名伶、魔女婠婠结缘。",
           "summary": "江淮霸主杜伏威以袖里乾坤收双龙为义子又生猜忌；水舫之上双龙结识倾城才女尚秀芳，并与阴癸派魔女婠婠初度交锋。"
         },
         {
+          "id": "evt-2-2b",
+          "category": "escape",
+          "startPos": 1.38,
+          "endPos": 1.92,
+          "timeLabel": "617年深秋",
+          "title": "识破枭心 · 血战突围逃离江淮军",
+          "locationId": "liyang_jianghuai",
+          "characters": ["kou_zhong", "xu_ziling", "du_fuwei"],
+          "outcome": "彻底摆脱杜伏威控制，决定自己立旗。",
+          "summary": "杜伏威忌惮双龙潜质难驭起意铲除，寇仲与徐子陵识破伏兵联手破阵，一路杀出江淮防线直奔荆襄。"
+        },
+        {
           "id": "evt-2-3",
-          "title": "飞马牧场守卫战与鲁妙子传艺",
+          "category": "campaign",
+          "startPos": 1.48,
+          "endPos": 1.88,
+          "timeLabel": "617年冬",
+          "title": "飞马牧场保卫战击退四大寇",
           "locationId": "feima_ranch",
-          "characters": ["kou_zhong", "xu_ziling", "shang_xiuxun", "lu_miaozi", "shi_qingxuan"],
-          "summary": "双龙助场主商秀珣击退四大寇；隐居暗室的绝代宗匠鲁妙子相中双龙，揭露杨公宝库秘钥，女儿石青璇悄然于竹林吹箫留痕。"
+          "characters": ["kou_zhong", "xu_ziling", "shang_xiuxun"],
+          "outcome": "力挽狂澜解牧场之危，赢得日后战马粮草后盾。",
+          "summary": "双龙率牧场护卫布置防线迎击四大寇联军，以精妙奇兵打响年轻一代实战第一战。"
+        },
+        {
+          "id": "evt-2-3b",
+          "category": "duel",
+          "startPos": 1.62,
+          "endPos": 1.98,
+          "timeLabel": "617年末",
+          "title": "鲁妙子暗室传艺与竹林幽箫",
+          "locationId": "feima_ranch",
+          "characters": ["kou_zhong", "xu_ziling", "lu_miaozi", "shi_qingxuan"],
+          "outcome": "得杨公宝库密钥与杂学奇术，徐子陵初闻青璇箫声。",
+          "summary": "隐居暗室的绝代宗匠鲁妙子相中双龙倾囊传授易容与机关术，女儿石青璇悄然于竹林吹箫留痕。"
         }
       ]
     },
@@ -96,23 +169,38 @@
       "events": [
         {
           "id": "evt-3-1",
+          "category": "turning",
+          "startPos": 2.04,
+          "endPos": 2.46,
+          "timeLabel": "618年初",
           "title": "竟陵立军旗 · 寇仲得井中月重刀",
           "locationId": "jiangling",
           "characters": ["kou_zhong", "xu_ziling", "lei_jiuzhi", "song_yuzhi"],
+          "outcome": "少帅军正式成军，创出独门“井中八法”。",
           "summary": "寇仲雄心勃发组建少帅军，以长生诀螺旋真气破井中八法桎梏，与雷九指等人整军聚义。"
         },
         {
           "id": "evt-3-2",
-          "title": "瓦岗内讧 · 李密暗杀翟让与沈落雁谋断",
+          "category": "assassination",
+          "startPos": 2.22,
+          "endPos": 2.72,
+          "timeLabel": "618年春",
+          "title": "瓦岗内讧 · 李密暗杀翟让",
           "locationId": "wagang",
           "characters": ["li_mi", "shen_luoyan", "wang_shichong", "kou_zhong", "xu_ziling"],
-          "summary": "魏公李密雄才却多疑失人心，女军师沈落雁苦撑大局；瓦岗势力盛极而衰，令双龙彻底看透枭雄本质。"
+          "outcome": "瓦岗离心骤衰，双龙彻底看透天下群雄权欲本质。",
+          "summary": "魏公李密雄才却多疑杀翟让失人心，女军师沈落雁苦撑大局；瓦岗势力盛极而衰，东都王世充伺机而动。"
         },
         {
           "id": "evt-3-3",
+          "category": "turning",
+          "startPos": 2.48,
+          "endPos": 2.94,
+          "timeLabel": "618年春夏之交",
           "title": "师妃暄出世与正魔双姝交错",
           "locationId": "luoyang",
           "characters": ["shifeixuan", "wanwan", "xu_ziling", "hou_xibai", "shi_qingxuan"],
+          "outcome": "徐子陵卷入圣女魔女之争；侯希白携美人扇入世倾心石青璇。",
           "summary": "师妃暄清净无尘却独对徐子陵生出别样敬重；婠婠偏对子陵痴缠不休；花间派传人侯希白游走江湖，独倾心石青璇风仪。"
         }
       ]
@@ -128,23 +216,62 @@
       "events": [
         {
           "id": "evt-4-1",
-          "title": "江都兵变弑君 · 宇文化及北逃",
+          "category": "campaign",
+          "startPos": 3.04,
+          "endPos": 3.48,
+          "timeLabel": "618年夏",
+          "title": "江都弑君北逃与窦建德河北截杀",
           "locationId": "yangzhou",
           "characters": ["yuwen_huaji", "kou_zhong", "xu_ziling", "dou_jiande"],
-          "summary": "宇文化及弑杨广挟禁军北返，沿途惨遭瓦岗与河北夏王窦建德夹击，走向穷途末路。"
+          "outcome": "宇文化及覆灭伏诛，傅君婥大仇终报。",
+          "summary": "宇文化及弑杨广挟禁军北返，沿途惨遭瓦岗与河北夏王窦建德夹击，大仇得报之战。"
         },
         {
           "id": "evt-4-2",
-          "title": "东都夺璧 · 邪王石之轩双面震慑江湖",
+          "category": "duel",
+          "startPos": 3.16,
+          "endPos": 3.60,
+          "timeLabel": "618年夏末",
+          "title": "邪王石之轩双面震慑东都洛阳",
           "locationId": "luoyang",
-          "characters": ["shi_zhixuan", "zhu_yuyan", "shifeixuan", "wanwan", "yang_xuyan", "kou_zhong", "xu_ziling"],
-          "summary": "精分儒雅圣僧与冷酷魔尊合一的石之轩震动武林，阴后祝玉妍宿怨燃起；杨虚彦以影子剑法刺杀群雄，双龙于净念禅院与铜殿绝境抢出和氏璧蜕变筋骨。"
+          "characters": ["shi_zhixuan", "zhu_yuyan", "shifeixuan", "wanwan", "hou_xibai"],
+          "outcome": "魔门群魔震动，正邪宗师级对峙全面升级。",
+          "summary": "精分儒雅圣僧与冷酷魔尊合一的石之轩震动武林，不死印法无人能敌，阴后祝玉妍宿怨骤燃。"
+        },
+        {
+          "id": "evt-4-2b",
+          "category": "escape",
+          "startPos": 3.38,
+          "endPos": 3.92,
+          "timeLabel": "618年秋",
+          "title": "铜殿抢和氏璧与东都绝境突围",
+          "locationId": "luoyang",
+          "characters": ["kou_zhong", "xu_ziling", "shifeixuan", "yang_xuyan", "wanwan"],
+          "outcome": "和氏璧异能改造双龙筋骨，武功一跃步入顶尖高手之林。",
+          "summary": "双龙联手于净念禅院铜殿杀出血路夺取和氏璧，在全城正魔群雄截杀下冲破重围蜕变筋骨。"
+        },
+        {
+          "id": "evt-4-4",
+          "category": "assassination",
+          "startPos": 3.45,
+          "endPos": 6.18,
+          "timeLabel": "618年秋 – 626年春",
+          "title": "影子刺客杨虚彦暗杀织网与东宫密谋",
+          "locationId": "changan",
+          "characters": ["yang_xuyan", "li_jiancheng", "li_yuanji", "hou_xibai", "dugu_feng"],
+          "outcome": "长安政坛与江湖险象环生，暗杀链延续至玄武门前夕。",
+          "summary": "亡隋皇族遗孤杨虚彦依托李建成东宫势力暗中刺杀政敌与同门，拉起跨越近八年的阴影潜伏战线。"
         },
         {
           "id": "evt-4-3",
+          "category": "turning",
+          "startPos": 3.58,
+          "endPos": 3.96,
+          "timeLabel": "618年深秋",
           "title": "长堤挥泪 · 寇仲与李秀宁情断长安",
           "locationId": "changan",
           "characters": ["kou_zhong", "li_xiuning", "li_shimin", "song_yuzhi"],
+          "outcome": "寇仲斩断儿女旧情，正式决意以刀锋争霸中原。",
           "summary": "为李唐基业，李秀宁忍痛应下柴绍婚约；寇仲彻夜难眠后彻底斩断儿女私意，立志以剑问鼎中原一较高下。"
         }
       ]
@@ -160,23 +287,38 @@
       "events": [
         {
           "id": "evt-5-1",
+          "category": "campaign",
+          "startPos": 4.08,
+          "endPos": 4.56,
+          "timeLabel": "620–621年春",
           "title": "虎牢关一役擒两王 · 李世民天威大振",
           "locationId": "hulao_pass",
           "characters": ["li_shimin", "wang_shichong", "dou_jiande", "li_jiancheng", "li_yuanji"],
+          "outcome": "郑、夏两大割据政权覆灭，秦王威望迫近皇储。",
           "summary": "秦王以玄甲精骑大破窦建德援军并逼降王世充，令太子李建成与齐王李元吉忌惮至极。"
         },
         {
           "id": "evt-5-2",
+          "category": "turning",
+          "startPos": 4.44,
+          "endPos": 4.86,
+          "timeLabel": "621年夏",
           "title": "洛阳天津桥之约 · 师妃暄以身劝让",
           "locationId": "luoyang",
           "characters": ["shifeixuan", "kou_zhong", "xu_ziling", "li_shimin", "ning_daoqi"],
+          "outcome": "天下共主归属初明，双龙权衡苍生与雄心。",
           "summary": "三大宗师散人宁道奇出面评判武道；寇仲为护战火免生灵涂炭，初见统一隐退与天下共主的抉择权重。"
         },
         {
           "id": "evt-5-3",
+          "category": "duel",
+          "startPos": 4.62,
+          "endPos": 4.98,
+          "timeLabel": "621年秋",
           "title": "岭南问刀 · 天刀宋缺独断八法",
           "locationId": "lingnan_guangzhou",
           "characters": ["song_que", "song_yuzhi", "kou_zhong", "xu_ziling"],
+          "outcome": "井中八法圆满登峰，宋缺点头首肯未来女婿。",
           "summary": "孤傲冷厉的天刀宋缺以无上刀意劈开寇仲心障，认可这位草莽青年，也让宋玉致与寇仲感情定调。"
         }
       ]
@@ -192,24 +334,39 @@
       "events": [
         {
           "id": "evt-6-1",
-          "title": "塞北血战突厥王庭 · 死抗炎阳大法毕玄",
+          "category": "duel",
+          "startPos": 5.06,
+          "endPos": 5.54,
+          "timeLabel": "622–623年",
+          "title": "塞北王庭力战突厥武尊毕玄",
           "locationId": "turkic_court",
           "characters": ["bi_xuan", "ba_fenghan", "kou_zhong", "xu_ziling", "fu_cailin"],
+          "outcome": "双龙与跋锋寒力挫塞北宗师，护得中原北境暂安。",
           "summary": "双龙与至交跋锋寒力抗突厥铁塔宗师毕玄的炎阳大法，声望直追天下三大宗师。"
         },
         {
+          "id": "evt-6-3",
+          "category": "assassination",
+          "startPos": 5.42,
+          "endPos": 5.88,
+          "timeLabel": "623–624年",
+          "title": "长安暗夜 · 侯希白死斗影子刺客杨虚彦",
+          "locationId": "changan",
+          "characters": ["yang_xuyan", "hou_xibai", "dugu_feng", "li_shimin", "xu_ziling"],
+          "outcome": "重创补天阁杀手线，保住长安关键盟友。",
+          "summary": "大隋旧皇族杨虚彦勾结李建成东宫图谋不轨，与同门侯希白上演生死暗斗。"
+        },
+        {
           "id": "evt-6-2",
+          "category": "duel",
+          "startPos": 5.54,
+          "endPos": 5.96,
+          "timeLabel": "624年秋",
           "title": "巴蜀终极恩怨 · 祝玉妍玉石俱焚破邪王",
           "locationId": "chengdu",
           "characters": ["zhu_yuyan", "shi_zhixuan", "wanwan", "shi_qingxuan", "hou_xibai", "xu_ziling"],
+          "outcome": "祝玉妍绝命破邪王心防，石之轩父女终得释怀。",
           "summary": "阴后为痴情执念施展天魔解体玉石俱焚，逼出石之轩深藏内心的仁善人性；石青璇终对亡父放下仇恨。"
-        },
-        {
-          "id": "evt-6-3",
-          "title": "长安夜袭 · 影子刺客杨虚彦绝境反扑",
-          "locationId": "changan",
-          "characters": ["yang_xuyan", "hou_xibai", "dugu_feng", "li_shimin", "xu_ziling"],
-          "summary": "大隋旧皇族杨虚彦勾结李建成东宫图谋不轨，与同门侯希白上演生死暗斗，最终倒在黎明前的阴影之中。"
         }
       ]
     },
@@ -224,23 +381,38 @@
       "events": [
         {
           "id": "evt-7-1",
+          "category": "campaign",
+          "startPos": 6.06,
+          "endPos": 6.46,
+          "timeLabel": "626年6月",
           "title": "玄武门之变 · 双龙舍命定鼎贞观",
           "locationId": "changan",
           "characters": ["li_shimin", "li_jiancheng", "li_yuanji", "kou_zhong", "xu_ziling", "li_yuan"],
+          "outcome": "李建成、李元吉伏诛，李世民登基开创大唐盛世。",
           "summary": "皇城玄武门杀机四起，李建成、李元吉伏诛；寇仲重创力竭换得大唐四海升平。"
         },
         {
           "id": "evt-7-2",
-          "title": "杨公宝库终局与花间传承",
+          "category": "escape",
+          "startPos": 6.42,
+          "endPos": 6.78,
+          "timeLabel": "626年夏",
+          "title": "杨公宝库机关逃生与魔门恩怨终局",
           "locationId": "changan",
           "characters": ["shi_zhixuan", "hou_xibai", "wanwan", "yang_xuyan", "shifeixuan"],
+          "outcome": "杨虚彦亡于宝库终战，石之轩出家，侯希白正脉独行。",
           "summary": "魔门百年纷争随宝库闭幕，石之轩大彻大悟出家；侯希白继承花间正统与美人折扇行走天涯，师妃暄重返静斋。"
         },
         {
           "id": "evt-7-3",
+          "category": "turning",
+          "startPos": 6.66,
+          "endPos": 6.96,
+          "timeLabel": "626年秋",
           "title": "玉致相伴、青璇抚箫 · 双龙功成身退",
           "locationId": "lingnan_guangzhou",
           "characters": ["kou_zhong", "song_yuzhi", "song_que", "xu_ziling", "shi_qingxuan", "shang_xiufang"],
+          "outcome": "寇仲宋玉致并骑江湖，徐子陵石青璇听箫归隐。",
           "summary": "天下安定后，寇仲与宋玉致并骑远去得天刀首肯；徐子陵摆脱世俗羁绊，与幽林仙子石青璇隐居听箫度日。"
         }
       ]

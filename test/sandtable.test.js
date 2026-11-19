@@ -123,7 +123,9 @@ test("chronicle-data.json links valid eras, characters, relations, and sandtable
   const locIds = new Set(sandtable.locations.map((l) => l.id));
   const factionIds = new Set(chronicle.factions.map((f) => f.id));
   const relTypeIds = new Set(chronicle.relationTypes.map((r) => r.id));
+  const catIds = new Set((chronicle.eventCategories || []).map((c) => c.id));
 
+  assert.equal(catIds.size, 5);
   assert.ok(chronicle.eras.length >= 6);
   assert.ok(chronicle.characters.length >= 28);
   assert.ok(chronicle.relations.length >= 40);
@@ -132,6 +134,11 @@ test("chronicle-data.json links valid eras, characters, relations, and sandtable
     assert.ok(locIds.has(era.focusLocationId), `Invalid era location: ${era.focusLocationId}`);
     for (const ev of era.events) {
       assert.ok(locIds.has(ev.locationId), `Invalid event location: ${ev.locationId}`);
+      assert.ok(catIds.has(ev.category), `Invalid event category: ${ev.category}`);
+      assert.equal(typeof ev.startPos, "number");
+      assert.equal(typeof ev.endPos, "number");
+      assert.ok(ev.endPos > ev.startPos, `Invalid event time span: ${ev.id}`);
+      assert.ok(ev.timeLabel && ev.outcome, `Missing timeLabel/outcome: ${ev.id}`);
       for (const cid of ev.characters) {
         assert.ok(charIds.has(cid), `Unknown event character: ${cid}`);
       }
@@ -161,6 +168,11 @@ test("chronicle server routes serve page, aggregated API, and safe character ima
     assert.equal(pageRes.status, 200);
     assert.match(pageRes.headers.get("content-type") || "", /text\/html/);
     assert.match(await pageRes.text(), /chronicle\.js/);
+
+    const timeRes = await fetch(`${url}/timeline`);
+    assert.equal(timeRes.status, 200);
+    assert.match(timeRes.headers.get("content-type") || "", /text\/html/);
+    assert.match(await timeRes.text(), /timeline\.js/);
 
     const apiRes = await fetch(`${url}/api/chronicle/datang-shuanglong`);
     assert.equal(apiRes.status, 200);

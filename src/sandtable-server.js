@@ -37,9 +37,10 @@ function serveStaticFile(res, filePath) {
     return;
   }
   const ext = path.extname(filePath).toLowerCase();
+  const cacheControl = ALLOWED_MEDIA_EXTS.has(ext) ? "public, max-age=3600" : "no-store";
   res.writeHead(200, {
     "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
-    "Cache-Control": "no-store",
+    "Cache-Control": cacheControl,
   });
   fs.createReadStream(filePath).pipe(res);
 }
@@ -79,6 +80,11 @@ export function createSandtableServer({ rootDir = PROJECT_ROOT } = {}) {
 
       if (req.method === "GET" && (reqPath === "/chronicle" || reqPath === "/chronicle.html")) {
         serveStaticFile(res, path.join(webDir, "chronicle.html"));
+        return;
+      }
+
+      if (req.method === "GET" && (reqPath === "/timeline" || reqPath === "/timeline.html")) {
+        serveStaticFile(res, path.join(webDir, "timeline.html"));
         return;
       }
 

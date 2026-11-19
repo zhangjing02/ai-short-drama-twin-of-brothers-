@@ -797,8 +797,10 @@ async function main() {
   }
 
   const tabSandtable = document.getElementById("tab-sandtable");
+  const tabTimeline = document.getElementById("tab-timeline");
   const tabChronicle = document.getElementById("tab-chronicle");
   if (tabSandtable) tabSandtable.href = `/?project=${encodeURIComponent(PROJECT_NAME)}`;
+  if (tabTimeline) tabTimeline.href = `/timeline?project=${encodeURIComponent(PROJECT_NAME)}`;
   if (tabChronicle) tabChronicle.href = `/chronicle?project=${encodeURIComponent(PROJECT_NAME)}`;
 
   const focusLocationId = params.get("location");

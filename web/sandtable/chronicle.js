@@ -915,8 +915,10 @@ function bindEvents() {
 
 async function main() {
   const tabSand = document.getElementById("tab-sandtable");
+  const tabTime = document.getElementById("tab-timeline");
   const tabChron = document.getElementById("tab-chronicle");
   if (tabSand) tabSand.href = `/?project=${encodeURIComponent(PROJECT_NAME)}`;
+  if (tabTime) tabTime.href = `/timeline?project=${encodeURIComponent(PROJECT_NAME)}`;
   if (tabChron) tabChron.href = `/chronicle?project=${encodeURIComponent(PROJECT_NAME)}`;
 
   const res = await fetch(`/api/chronicle/${encodeURIComponent(PROJECT_NAME)}`);
