@@ -10,6 +10,11 @@ import { buildStaticSite } from "../scripts/build-web.mjs";
 const SAMPLE_PNG_BASE64 =
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
 
+async function closeServer(server) {
+  server.closeAllConnections?.();
+  await new Promise((resolve) => server.close(resolve));
+}
+
 test("sandtable-data.json has valid bounds, terrain features, rivers, locations and campaigns", () => {
   const dataPath = path.resolve("projects/datang-shuanglong/sandtable-data.json");
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
@@ -55,6 +60,7 @@ test("sandtable server serves static assets, project data, blocks path traversal
     const threeRes = await fetch(`${url}/vendor/three/build/three.module.js`);
     assert.equal(threeRes.status, 200);
     assert.match(threeRes.headers.get("content-type") || "", /application\/javascript/);
+    await threeRes.arrayBuffer();
 
     const dataRes = await fetch(`${url}/api/sandtable/datang-shuanglong`);
     assert.equal(dataRes.status, 200);
@@ -63,17 +69,21 @@ test("sandtable server serves static assets, project data, blocks path traversal
 
     const missingRes = await fetch(`${url}/api/sandtable/nonexistent-project`);
     assert.equal(missingRes.status, 404);
+    await missingRes.arrayBuffer();
 
     const invalidProjectRes = await fetch(`${url}/api/sandtable/bad.project`);
     assert.equal(invalidProjectRes.status, 400);
+    await invalidProjectRes.arrayBuffer();
 
     const traversalVendor = await fetch(`${url}/vendor/three/..%2F..%2Fpackage.json`);
     assert.equal(traversalVendor.status, 404);
+    await traversalVendor.arrayBuffer();
 
     const traversalWeb = await fetch(`${url}/..%2F..%2F.env`);
     assert.equal(traversalWeb.status, 404);
+    await traversalWeb.arrayBuffer();
   } finally {
-    await new Promise((resolve) => server.close(resolve));
+    await closeServer(server);
   }
 
   // Test POST /api/capture/:project using an isolated temp rootDir
@@ -86,6 +96,7 @@ test("sandtable server serves static assets, project data, blocks path traversal
       body: JSON.stringify({ imageDataUrl: "not-a-png", label: "luoyang" }),
     });
     assert.equal(badRes.status, 400);
+    await badRes.arrayBuffer();
 
     const okRes = await fetch(`${capSrv.url}/api/capture/demo`, {
       method: "POST",
@@ -103,7 +114,7 @@ test("sandtable server serves static assets, project data, blocks path traversal
     const savedBytes = fs.readFileSync(payload.filePath);
     assert.equal(savedBytes.subarray(0, 4).toString("hex"), "89504e47");
   } finally {
-    await new Promise((resolve) => capSrv.server.close(resolve));
+    await closeServer(capSrv.server);
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
@@ -196,8 +207,7 @@ test("chronicle server routes serve page, aggregated API, and safe character ima
     assert.equal(travRes.status, 404);
     await travRes.arrayBuffer();
   } finally {
-    server.closeAllConnections?.();
-    await new Promise((resolve) => server.close(resolve));
+    await closeServer(server);
   }
 });
 

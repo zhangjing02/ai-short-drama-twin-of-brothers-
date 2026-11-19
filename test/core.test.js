@@ -43,8 +43,8 @@ test("loadApiKey falls back to .env when process.env.GEMINI_API_KEY is unset", (
 
 test("resolveProjectPaths builds expected workspace subdirectories", () => {
   const paths = resolveProjectPaths("/tmp/demo");
-  assert.equal(paths.outputs.images, "/tmp/demo/outputs/images");
-  assert.equal(paths.workspace.sessions, "/tmp/demo/workspace/sessions.json");
+  assert.equal(paths.outputs.images, path.join("/tmp/demo", "outputs", "images"));
+  assert.equal(paths.workspace.sessions, path.join("/tmp/demo", "workspace", "sessions.json"));
 });
 
 test("cost estimators calculate image and video estimates accurately", () => {
