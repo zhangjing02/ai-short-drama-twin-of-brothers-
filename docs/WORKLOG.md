@@ -41,7 +41,13 @@
    * **三期同脸衍生**：以 `kou_zhong-2d-v2.jpg` 为统一人脸锚点（`--ref`），分别生成 16 岁扬州街头混混期 `kou_zhong_youth`（清瘦少年的破麻衣补丁装与码头背景，`characters/kou_zhong_youth-2d-2026-11-19T05-34-53.jpg`）及 25 岁巅峰统帅期 `kou_zhong_commander`（棱角沉毅、浅疤微沧桑、明光双镜铠+绯红披风+井中月，`characters/kou_zhong_commander-2d-2026-11-19T05-35-23.jpg`），均已写入 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json)。
 6. **逐人物精细打磨第 2 位：徐子陵“市井泥腿子野性痞骨 + 仙风道骨”三时期图谱定稿**
    * 淘汰首版偏白净偶像感的远景试样（`characters/xu_ziling-2d-2026-11-19T05-51-10.jpg`），重写三阶段设定并定脸 20 岁基准图 `characters/xu_ziling-2d-2026-11-19T06-04-51.jpg`（浅麦粗砺肤质、歪襟水洗麻衣、单手插腰带散漫痞笑并存竹林清气）。
-   * 以此为统一 `--ref` 人脸锚点衍生 **16岁扬州混混期** `xu_ziling_youth`（瘦骨野性乱发补丁衣，`characters/xu_ziling_youth-2d-2026-11-19T06-07-17.jpg`）与 **25岁隐士大宗师期** `xu_ziling_master`（细雨松崖青竹簪、深松青宽袍麻绳腰系、仙风道骨外象下仍留一丝散淡痞韵，`characters/xu_ziling_master-2d-2026-11-19T06-07-49.jpg`），全套已写入 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json)（累计估算总花费 `$1.0902`）。
+   * 以此为统一 `--ref` 人脸锚点衍生 **16岁扬州混混期** `xu_ziling_youth`（瘦骨野性乱发补丁衣，`characters/xu_ziling_youth-2d-2026-11-19T06-07-17.jpg`）与 **25岁隐士大宗师期** `xu_ziling_master`（细雨松崖青竹簪、深松青宽袍麻绳腰系、仙风道骨外象下仍留一丝散淡痞韵，`characters/xu_ziling_master-2d-2026-11-19T06-07-49.jpg`），全套已写入 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json)。
+7. **全部剩余 20 位主要人物分 4 批生成、全量审片自检与收官定稿**
+   * **第 1 批（宗师与核心红颜/亲友 · 5人）**：`ning_daoqi`（散人宁道奇，全身草鞋布衣）、`bi_xuan`（武尊毕玄，狼裘铜甲月泉矛）、`fu_junchuo`（傅君婥）、`shi_qingxuan`（石青璇，古竹竖箫）及 `wanwan`（婠婠，初版赤足白衣已出后**主动原地微调神态至 v2** 点出天魔圣女妖魅狡黠，`characters/wanwan-2d-v2.jpg`）。
+   * **第 2 批（名门千金、才女与公子 · 5人）**：`song_yuzhi`（宋玉致）、`shang_xiufang`（尚秀芳）、`hou_xibai`（侯希白，墨梅折扇）、`shen_luoyan`（沈落雁，羽扇竹简）及 `li_xiuning`（李秀宁，**主动消除桌面背景玻璃灯罩穿帮并重绘替换为青铜高足油盏至 v2**，`characters/li_xiuning-2d-v2.jpg`）。
+   * **第 3 批（魔门双尊与影子宿敌 · 4人）**：`shi_zhixuan`（邪王石之轩）、`zhu_yuyan`（阴后祝玉妍）、`yang_xuyan`（影子刺客杨虚彦）及 `yuwen_huaji`（宇文化及），均一次通过审片。
+   * **第 4 批（李唐皇室与天下群雄 · 6人）**：`li_shimin`（李世民）、`li_jiancheng`（李建成）、`li_yuanji`（李元吉）、`li_mi`（李密）、`wang_shichong`（王世充）及 `dou_jiande`（窦建德，**主动移除腰间现代方形金属皮带扣并替换为暗铁圆环粗麻绳结至 v2**，`characters/dou_jiande-2d-v2.jpg`）。
+   * 至此全剧圣经 `characters` 共计 28 个造型条目（覆盖 24 位原著主要人物及双龙各自 3 个时代演进形象）**2D 写实电影级定妆照已 100% 收官定稿**（累计估算总花费 `$1.8630`），并全量同步至 GitHub 仓库 `zhangjing02/ai-short-drama-twin-of-brothers-`。
 
 ## 第一阶段实测踩坑保留备忘
 

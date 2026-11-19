@@ -18,13 +18,13 @@ npm run film -- asset datang-shuanglong --type map --id suimo_grand_map_2d --siz
 
 ---
 
-## 第二阶段：28 组主要人物 2D 写实定妆（含双龙跨时期演进，逐一精细打磨）
+## 第二阶段：28 组主要人物 2D 写实定妆（已全员定稿，待分批转 3D 三视图）
 
 * **双龙三阶段（已定稿）**：`kou_zhong_youth` / `kou_zhong` / `kou_zhong_commander`（寇仲 16/20/25岁）、`xu_ziling_youth` / `xu_ziling` / `xu_ziling_master`（徐子陵 16/20/25岁）
-* **正道与红颜**：`shifeixuan`（师妃暄，已有初版试样）、`song_yuzhi`（宋玉致）、`li_xiuning`（李秀宁）、`shi_qingxuan`（石青璇）、`shang_xiufang`（尚秀芳）、`fu_junchuo`（傅君婥）
-* **魔门群像**：`wanwan`（婠婠）、`zhu_yuyan`（祝玉妍）、`shi_zhixuan`（石之轩）、`hou_xibai`（侯希白）、`yang_xuyan`（杨虚彦）
-* **三大宗师**：`song_que`（天刀宋缺，已定稿）、`ning_daoqi`（散人宁道奇）、`bi_xuan`（武尊毕玄）
-* **门阀皇室与群雄**：`yuwen_huaji`（宇文化及）、`li_shimin`（李世民）、`li_jiancheng`（李建成）、`li_yuanji`（李元吉）、`shen_luoyan`（沈落雁）、`li_mi`（李密）、`wang_shichong`（王世充）、`dou_jiande`（窦建德）
+* **正道与红颜（已定稿）**：`shifeixuan`（师妃暄）、`song_yuzhi`（宋玉致）、`li_xiuning`（李秀宁）、`shi_qingxuan`（石青璇）、`shang_xiufang`（尚秀芳）、`fu_junchuo`（傅君婥）
+* **魔门群像（已定稿）**：`wanwan`（婠婠）、`zhu_yuyan`（祝玉妍）、`shi_zhixuan`（石之轩）、`hou_xibai`（侯希白）、`yang_xuyan`（杨虚彦）
+* **三大宗师（已定稿）**：`song_que`（天刀宋缺）、`ning_daoqi`（散人宁道奇）、`bi_xuan`（武尊毕玄）
+* **门阀皇室与群雄（已定稿）**：`yuwen_huaji`（宇文化及）、`li_shimin`（李世民）、`li_jiancheng`（李建成）、`li_yuanji`（李元吉）、`shen_luoyan`（沈落雁）、`li_mi`（李密）、`wang_shichong`（王世充）、`dou_jiande`（窦建德）
 
 ```bash
 # 先跑 2D 写实人设（默认 3:4 竖版定妆照，自动存入 referenceImages2d）
