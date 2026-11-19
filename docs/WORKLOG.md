@@ -86,6 +86,11 @@
    * **共用构建逻辑与静态导出** [scripts/build-web.mjs](file:///Users/apple/Desktop/ai-short-film/scripts/build-web.mjs) / [src/sandtable-server.js](file:///Users/apple/Desktop/ai-short-film/src/sandtable-server.js)：抽离共用 `buildChroniclePayload`，一键生成自足的静态站点 `dist/`（仅含 3 页 HTML/CSS/JS、最小化 Three.js 核心 3 文件、静态化 API JSON、28 张引用角色定妆图及 `_redirects`，全包约 `27MB`）。
    * **导出兼容与路由重写** [netlify.toml](file:///Users/apple/Desktop/ai-short-film/netlify.toml) / [app.js](file:///Users/apple/Desktop/ai-short-film/web/sandtable/app.js)：配置 `/chronicle`、`/timeline` 与 `/api/...` 的 200 重写规则；当 3D 沙盘底图导出处于静态托管环境（无 `/api/capture`）时自动降级触发浏览器本地下载 PNG。
    * **上线部署与核验**：部署至 Netlify 站点 `datang-shuanglong-film`（`https://datang-shuanglong-film.netlify.app`，Deploy ID `6afeca406e046563a6c6c859`）。核验确认账号团队默认开启 `account_sso_login: true`，未登录请求返回 401 Login Redirect，需登录团队账号浏览器预览或在 Netlify 控制台调整访问权限为 Public。`npm test` 全量 `20 / 20` 通过。
+14. **Windows 测试兼容修复、寇仲三时期造型重塑、双龙合影制作与 Netlify 增量更新**
+   * **跨平台测试修复**：修复 [test/core.test.js](../test/core.test.js) 中 `resolveProjectPaths` 硬编码 POSIX 斜杠断言，以及 [test/sandtable.test.js](../test/sandtable.test.js) 中测试 HTTP 服务器 `finally` 块遗漏 `closeAllConnections?.()` 导致 keep-alive 挂起的问题，恢复 `npm test` `20 / 20` 全绿通过。
+   * **寇仲三时期定妆重铸与双龙辨识度拉升**：基于新确定的 16 岁实拍真人质感底稿（`characters/kou_zhong_youth-2d-2026-11-19T14-21-40.jpg`），消除动漫/CG 塑料感并按原著重铸“暗黑锻铁螺旋纹、明显弧曲重型弯刀井中月”，向上同脸定稿 20 岁（`characters/kou_zhong-2d-2026-11-19T14-34-35.jpg`）与 25 岁统帅版（`characters/kou_zhong_commander-2d-2026-11-19T14-44-22.jpg`），并收敛写入 [bible.json](../projects/datang-shuanglong/bible.json)。
+   * **双龙 5 组经典姿势 16:9 剧照合影**：以新版 20 岁 `kou_zhong` 与 `xu_ziling` 为双参考锚点生成 5 张实拍风双人剧照（蹲着、勾肩搭背、河岸戏耍打闹、客栈对谈、竹林生气争执），存至 `projects/datang-shuanglong/renders/`，并原地修正对谈图中的近代煤油灯穿帮为隋唐明火油盏灯。
+   * **Netlify 增量发布**：重新执行 `npm run build:web` 并将更新后的 43 个文件通过 Netlify File Digest API 增量部署至 `https://datang-shuanglong-film.netlify.app`（Deploy ID `6aff118951a6cc054b70e12d`），线上接口与三期新图均已返回 HTTP 200。
 
 ## 第一阶段实测踩坑保留备忘
 
