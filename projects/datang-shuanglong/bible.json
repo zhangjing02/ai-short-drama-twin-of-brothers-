@@ -272,15 +272,20 @@
     "hou_xibai": {
       "id": "hou_xibai",
       "name": "侯希白",
-      "role": "多情公子（身型高挺儒生打扮、唇上浓黑文雅小胡子、锐目温柔藏距、背悬竹笠摇美人扇）",
+      "role": "多情公子（身型高挺、一袭白色儒生长衫飘逸出尘、唇上浓黑文雅小胡子、锐目温柔藏距、手摇美人扇；魔门花间派传人。注：原著原文为头顶竹笠，导演定稿决定不戴笠）",
       "promptAnchor": "24-year-old tall, upright, well-proportioned Chinese Confucian scholar-knight (Hou Xibai, the Gallant Young Master) — strictly matching the classic original novel portrait rather than a baby-faced idol pretty-boy. Handsome masculine East Asian features with authentic skin texture, distinguished by a neatly trimmed, crisp, dark cultured mustache neatly groomed along his upper lip ONLY (clean chin without heavy beard), sharp intelligent dark eyes radiating disarming gentle warmth paired with a proud, slightly distant aristocratic smile ('approachable yet maintaining an uncrossable noble distance'). Neatly gathered dark hair under a clean scholar jade hairpin (NOT messy idol fringe). Dressed as an authentic Late Sui traveling Confucian scholar in refined misty-celadon and pale moon-white textured linen-silk scholar robes with cloth belt, a finely woven natural bamboo traveler's hat (zhuli) slung cleanly behind his back on a woven cord, casually holding an open monochrome ink-wash painted 'Beauty Fan' folding fan.",
-      "concept2dPrompt": "Live-action feature film 2D character concept portrait (medium knee-up sunlit 3/4 framing, 3:4 portrait) of 24-year-old Hou Xibai, faithful to Huang Yi's original description: a dashing, heroic, radiant young scholar-swordsman in his prime. Tall, straight, broad-shouldered yet slender, exceptionally well-proportioned. Youthful clear healthy skin with natural texture but NO weathering, NO wrinkles, NO haggard or tired look, NO dark eye bags. Strong defined sword-like dark eyebrows rising at the ends, bright sharp piercing eyes full of vitality, a straight nose and firm jawline giving crisp heroic bearing (英气逼人), while the gaze stays gently warm with a faint proud smile that keeps a noble distance. His signature feature: a short, thick, jet-black, neatly trimmed cultured mustache on the upper lip ONLY (clean-shaven chin, no stubble, no goatee). Dark hair neatly combed up into a clean scholar topknot with a simple white jade pin, glossy and tidy. Wearing a crisp refined traveling scholar's long gown in pale slate-blue and off-white silk-linen with a neat sash, a finely woven bamboo hat (zhuli) slung behind his back on a dark braided cord so the face is fully visible, one hand elegantly holding an open paper folding fan painted with black ink-wash beauty figures. Standing confidently upright at a sunlit Jiangnan roadside pavilion by misty willows, soft golden light, 35mm cinema photography, photorealistic.",
+      "concept2dPrompt": "Live-action feature film 2D character concept portrait (full-length to knee-up, sunlit 3/4 framing, 3:4 portrait) of 24-year-old Hou Xibai, the gallant young master of the Flower-Interlude sect, faithful to Huang Yi's text: very tall, straight, broad-shouldered, well-proportioned, handsome with an ethereal, transcendent, 'fairy-like drifting' air, yet clearly masculine. KEEP THE FACE EXACTLY AS IN THE REFERENCE IMAGE (youthful clear skin, strong sword-like brows, sharp bright warm eyes, short thick jet-black neat mustache on the upper lip only, clean chin, firm jawline). EXPRESSION: relaxed, calm, assured, eyes steady with gentle warmth, a faint easy half-smile with a hint of proud distance; manly, not sweet, not coy. NO bamboo hat, NO straw hat anywhere in the image. HAIR: glossy black hair gathered into a tidy topknot bound with a plain black cloth scarf band (scholar's jin), NO hairpin, NO jade pin, NO ornament. COSTUME: a flowing pure-white scholar's long gown (changshan) of fine white silk-linen, plain solid white with natural soft fabric folds, NO floral pattern, NO embroidery, NO colored trim, long straight lines with a loose elegant drape and slightly wide but not exaggerated sleeves, simple round collar worn neatly, a plain narrow white-grey cloth sash at the waist (no metal buckle), the hem and sleeves lifted by a light mountain breeze to give a drifting, immortal-like grace. One hand holds an open folding fan painted in black ink-wash beauty figures at waist height; the other hand rests naturally behind his back. Posture upright and unhurried, standing on a sunlit Jiangnan stone path beside a pavilion by misty willows, soft golden light, 35mm cinema photography, photorealistic.",
       "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Hou Xibai, neutral light-grey backdrop, front, 3/4 side, and back views preserving his upright masculine scholar face, cultured upper-lip dark mustache, scholar jade pin, slate-blue and off-white scholar robes, slung woven bamboo hat on back, and ink-painted Beauty Fan.",
       "referenceImages2d": [
-        "characters/hou_xibai-2d-v2.jpg"
+        "characters/hou_xibai-2d-v2.jpg",
+        "characters/hou_xibai-2d-2026-11-19T08-41-38.jpg",
+        "characters/hou_xibai-2d-2026-11-19T08-46-06.jpg",
+        "characters/hou_xibai-2d-2026-11-19T08-53-07.jpg",
+        "characters/hou_xibai-2d-2026-11-19T08-57-36.jpg",
+        "characters/hou_xibai-2d-2026-11-19T09-00-51.jpg"
       ],
       "referenceImages": [],
-      "updatedAt": "2026-11-19T08:40:45.000Z"
+      "updatedAt": "2026-11-19T09:01:27.797Z"
     },
     "yang_xuyan": {
       "id": "yang_xuyan",
@@ -418,5 +423,5 @@
       "referenceImages": []
     }
   },
-  "updatedAt": "2026-11-19T07:50:08.511Z"
+  "updatedAt": "2026-11-19T09:01:27.797Z"
 }
