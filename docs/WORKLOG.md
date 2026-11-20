@@ -91,6 +91,12 @@
    * **寇仲三时期定妆重铸与双龙辨识度拉升**：基于新确定的 16 岁实拍真人质感底稿（`characters/kou_zhong_youth-2d-2026-11-19T14-21-40.jpg`），消除动漫/CG 塑料感并按原著重铸“暗黑锻铁螺旋纹、明显弧曲重型弯刀井中月”，向上同脸定稿 20 岁（`characters/kou_zhong-2d-2026-11-19T14-34-35.jpg`）与 25 岁统帅版（`characters/kou_zhong_commander-2d-2026-11-19T14-44-22.jpg`），并收敛写入 [bible.json](../projects/datang-shuanglong/bible.json)。
    * **双龙 5 组经典姿势 16:9 剧照合影**：以新版 20 岁 `kou_zhong` 与 `xu_ziling` 为双参考锚点生成 5 张实拍风双人剧照（蹲着、勾肩搭背、河岸戏耍打闹、客栈对谈、竹林生气争执），存至 `projects/datang-shuanglong/renders/`，并原地修正对谈图中的近代煤油灯穿帮为隋唐明火油盏灯。
    * **Netlify 增量发布**：重新执行 `npm run build:web` 并将更新后的 43 个文件通过 Netlify File Digest API 增量部署至 `https://datang-shuanglong-film.netlify.app`（Deploy ID `6aff118951a6cc054b70e12d`），线上接口与三期新图均已返回 HTTP 200。
+15. **女性核心角色选角高辨识度重塑：`婠婠` & `师妃暄` 演员参考骨相重铸入档与全线同步**
+   * **解决问题**：针对原剧组多位女性角色面孔趋同（尤其`师妃暄`与`石青璇`高度撞脸）的问题，采用导演提供的高清演员面孔参考图（`--ref` 仅锁定面部骨相神韵，提示词强力剥离原剧服化与配饰，100% 回归《大唐双龙传》原著造型）完成 2K 重绘定稿。
+   * **定稿入档**：
+     * `wanwan`（[wanwan-2d-2026-11-20T09-32-10.jpg](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/characters/wanwan-2d-2026-11-20T09-32-10.jpg)）：小巧心形短中庭幼态浓颜配狡黠妖媚神态，严格保留白纱单露肩长裙、黑红天魔飘带、腰悬月牙弯刃与雨夜石板赤足。
+     * `shifeixuan`（[shifeixuan-2d-2026-11-20T09-32-11.jpg](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/characters/shifeixuan-2d-2026-11-20T09-32-11.jpg)）：瘦削清冷方折下颌青衣骨相配疏离慈悲眼神，白绸素束高道髻、层叠纯白麻纱长袍、清晨山寺雾景竖持色空剑。
+   * **全线同步与验证**：收敛更新 [bible.json](file:///Users/apple/Desktop/ai-short-film/projects/datang-shuanglong/bible.json) 锚点字段；执行 `npm test`（`20 / 20` 全绿）、`npm run build:web` 打包、部署更新 Netlify 线上站点并推送至 GitHub。
 
 ## 第一阶段实测踩坑保留备忘
 

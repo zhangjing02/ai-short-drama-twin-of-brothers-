@@ -116,15 +116,15 @@
     "shifeixuan": {
       "id": "shifeixuan",
       "name": "师妃暄",
-      "role": "慈航静斋圣女（圣洁空灵，出尘脱俗）",
-      "promptAnchor": "19-year-old ethereal Chinese female swordswoman (Shi Feixuan), transcendent classic beauty, pure porcelain-clear skin, crystal-clear compassionate yet detached eyes, dark hair styled in a simple neat Taoist-style bun with subtle white silk ribbon. Dressed in layered flowing pure snow-white linen and sheer silk robes fluttering gently in wind, holding the ancient spirit-like Sekong Sword (Color-Emptiness straight Chinese jian) with serene wisdom rather than bloodlust.",
-      "concept2dPrompt": "Live-action feature film 2D character concept portrait of Shi Feixuan, an ethereal 19-year-old Chinese swordswoman of sacred tranquil beauty, clear calm eyes piercing worldly illusion. Wearing layered pure snow-white coarse-and-fine silk robes with delicate sheer veil sleeves billowing softly, holding the ancient straight Sekong Jian sword vertically in serene poise. Soft backlit misty mountain-temple dawn, photorealistic skin and flowing fabric physics.",
-      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Shi Feixuan, neutral light-grey backdrop, front, 3/4 side, and back views matching her pure snow-white layered silk robes, serene facial portrait close-up, and the straight Sekong Jian sword detail.",
+      "role": "慈航静斋圣女（清冷骨相、方折紧致下颌、圣洁空灵、素白持色空剑）",
+      "promptAnchor": "19-year-old ethereal Chinese female swordswoman (Shi Feixuan), distinct refined angular lower-jaw contour and slender cool-toned aristocratic bone structure (clearly distinct from rounder soft faces), porcelain-clear natural skin, tranquil clear compassionate yet aloof eyes, straight delicate nose, and thin calm lips, dark hair styled in a simple unadorned Taoist high topknot bound solely with a plain white silk ribbon (zero earrings, zero colored trim). Dressed in layered flowing pure snow-white coarse linen and sheer silk robes fluttering gently in dawn wind, holding her ancient straight Chinese Jian sword (Sekong Sword) vertically in serene spiritual poise.",
+      "concept2dPrompt": "Live-action 35mm cinema character concept portrait (medium knee-up framing, 3:4 portrait) of 19-year-old Cihang Jingzhai Saintess Shi Feixuan from Late Sui martial-arts world. STRICTLY PRESERVE the lean chiseled lower-jaw contour, composed clear serene eyes, straight delicate nose, and thin calm lips of the casting benchmark (NO round dolly face, NO earrings, NO colored collar). HAIR: dark hair gathered neatly into a simple unadorned Taoist high topknot bound solely with a plain white silk ribbon. COSTUME: layered pure snow-white coarse linen and sheer flowing silk Daoist-knight robes with wide veiled sleeves billowing softly in dawn breeze (100% pure white/ivory ONLY). Gripping an ancient unadorned straight Chinese Sekong Jian sword vertically with calm spiritual poise against a backlit misty mountain-temple dawn courtyard with pine trees and golden-white morning fog, 35mm cinema photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Shi Feixuan, neutral light-grey backdrop, front, 3/4 side, and back views strictly matching her slender angular-jaw clear serene face, white silk-bound high Taoist topknot, pure snow-white layered silk robes, and ancient straight Sekong Jian sword detail.",
       "referenceImages2d": [
-        "characters/shifeixuan-2d-2026-11-19T02-09-50.jpg"
+        "characters/shifeixuan-2d-2026-11-20T09-32-11.jpg"
       ],
       "referenceImages": [],
-      "updatedAt": "2026-11-19T02:10:10.181Z"
+      "updatedAt": "2026-11-20T09:34:50.000Z"
     },
     "song_que": {
       "id": "song_que",
@@ -194,15 +194,15 @@
     "wanwan": {
       "id": "wanwan",
       "name": "婠婠",
-      "role": "阴癸派圣女（入骨妖媚尤物，又纯又欲，雪衣赤足天魔带）",
-      "promptAnchor": "19-year-old irresistibly seductive, bewitching Chinese demonic-sect prodigy (Wanwan) — a breathtaking contrast of soft sweet doll-like cheeks and radiant youthful allure fused with sultry, dangerously enchanting siren charm: large expressive almond-cat eyes brimming with dark teasing temptation, upturned fox-like outer eye corners, lush full parted rosy lips curved into an intoxicating provocative smile, silky glossy black hair tumbling over bare pale collarbones, and a graceful, voluptuous feminine hourglass figure veiled softly in semi-sheer flowing snow-white silk. Strictly BAREFOOT showing pale delicate bare feet and ankles stepping gracefully on damp night flagstones (NO footwear), trailed by dark crimson-charcoal Heavenly Demon silk ribbons and twin small curved Tianmo crescent blades.",
-      "concept2dPrompt": "Live-action feature film 2D character concept portrait (FULL-BODY head-to-toe framing so her BARE FEET are clearly visible at the bottom of the frame, 3:4 portrait) of 19-year-old Yin Gui Saintess Wanwan — radiating intoxicating, undeniable demonic siren allure and captivating feminine curves hidden beneath pure-looking white silk. Striking voluptuous-slender East Asian beauty with large sultry upward-tilted seductive cat eyes, deceptively sweet face brimming with wicked erotic charisma, plump rose lips curved into a teasing come-hither smirk, and glossy long black hair cascading loosely around one subtly bared pale shoulder as her translucent snow-white silk chiffon gown clings delicately to her curves before billowing loose at the hem. Strictly BAREFOOT on moonlit rain-slick stone paving (pale toes clearly visible, zero shoes), leaning into a sinuous graceful 3/4 turn with a sidelong hypnotic gaze directly at the viewer while swirling dark crimson-black Heavenly Demon silk ribbons curl sensually around her arms and twin small curved blades glint at her silk waist sash, 35mm cinema photography.",
-      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Wanwan, neutral light-grey backdrop, front, 3/4 side, and back views preserving her exact sultry enchanting siren-sweet face, alluring shapely white-silk silhouette barefoot, and Heavenly Demon ribbons/twin blades.",
+      "role": "阴癸派圣女（小骨架心形灵动浓颜、娇俏又妖媚、雪衣微露肩、赤足黑红天魔带）",
+      "promptAnchor": "19-year-old irresistibly seductive, mischievously bewitching Chinese demonic-sect prodigy (Wanwan) — distinctive petite heart-shaped face, short youthful mid-face, cute short upturned nose, full petite rosebud lips curved in a teasing alluring half-smile, and large luminous round-almond eyes full of wicked playful charm (completely distinct from aloof classical faces). Long glossy black hair cascading past her waist around one subtly bared pale shoulder, veiled softly in semi-sheer flowing pure snow-white silk chiffon gown with simple white-grey silk waist sash holding curved Tianmo crescent daggers, trailed by swirling dark crimson-black Heavenly Demon silk ribbons. Strictly BAREFOOT stepping on wet dark night stone paving (zero footwear).",
+      "concept2dPrompt": "Live-action 35mm cinema character concept full-body head-to-toe portrait (3:4 portrait) of 19-year-old Yin Gui Saintess Wanwan from Late Sui martial-arts world. STRICTLY PRESERVE the exact petite heart-shaped face, short youthful mid-face, large luminous round-almond eyes, cute short nose, and petite full rosebud lips of the casting benchmark (long flowing black hair past waist, zero golden crowns or modern wear). COSTUME (strictly historical martial-arts): flowing semi-sheer pure snow-white silk chiffon gown with one pale shoulder subtly bared, tied with a simple white-grey silk waist sash holding curved crescent daggers, trailed by swirling dark crimson-black silk Heavenly Demon ribbons in the night wind. Strictly BAREFOOT standing on wet moonlit ancient stone courtyard paving (pale bare feet and ankles clearly visible at bottom of frame, zero shoes) with warm courtyard lantern glow, 35mm cinema photography.",
+      "turnaroundPrompt": "Photorealistic live-action cinema 3D asset turnaround sheet of Wanwan, neutral light-grey backdrop, front, 3/4 side, and back views strictly matching her petite heart-shaped bewitching face, waist-length loose black hair, one-shoulder bare semi-sheer snow-white silk chiffon gown barefoot, dark crimson-black Heavenly Demon silk ribbons, and curved crescent daggers.",
       "referenceImages2d": [
-        "characters/wanwan-2d-2026-11-19T07-08-10.jpg"
+        "characters/wanwan-2d-2026-11-20T09-32-10.jpg"
       ],
       "referenceImages": [],
-      "updatedAt": "2026-11-19T07:08:38.597Z"
+      "updatedAt": "2026-11-20T09:34:50.000Z"
     },
     "shi_qingxuan": {
       "id": "shi_qingxuan",
