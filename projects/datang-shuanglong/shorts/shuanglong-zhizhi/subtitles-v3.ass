@@ -1,0 +1,17 @@
+[Script Info]
+Title: 大唐双龙传 · 志比天高（v3 白昼一镜连贯版 30s）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 1
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cinema,STHeiti,46,&H00EBE6DC,&H000000FF,&H0012100C,&H80000000,1,0,0,0,100,100,1.5,0,1,2.6,1.2,2,80,80,54,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:04.50,Cinema,KouZhong,0,0,0,,大丈夫立身世上，难道一辈子当个小喽啰？
+Dialogue: 0,0:00:12.50,0:00:16.50,Cinema,XuZiling,0,0,0,,今趟你又有什么鬼主意？再不是要当盐商了吧？
+Dialogue: 0,0:00:17.20,0:00:21.60,Cinema,KouZhong,0,0,0,,我要当皇帝！我寇仲要争霸天下！
