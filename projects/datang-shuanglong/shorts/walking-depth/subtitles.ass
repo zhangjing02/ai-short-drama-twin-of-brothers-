@@ -1,0 +1,21 @@
+[Script Info]
+Title: 大唐双龙传 · 长街漫步深度对谈（30秒一镜到底方案A）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 1
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cinema,STHeiti,46,&H00EBE6DC,&H000000FF,&H0012100C,&H80000000,1,0,0,0,100,100,1.5,0,1,2.6,1.2,2,80,80,54,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.55,0:00:04.10,Cinema,KouZhong,0,0,0,,世家拿百姓的骨头熬汤，
+Dialogue: 0,0:00:04.40,0:00:06.90,Cinema,KouZhong,0,0,0,,没权就只能在鼎里挨煮。
+Dialogue: 0,0:00:07.35,0:00:11.05,Cinema,KouZhong,0,0,0,,我争天下，是要攥住那把掀翻破鼎的锤。
+Dialogue: 0,0:00:11.65,0:00:15.65,Cinema,XuZiling,0,0,0,,可古来起兵者，起初哪个不是这么说？
+Dialogue: 0,0:00:16.05,0:00:20.70,Cinema,XuZiling,0,0,0,,我怕鼎底火没熄，坐鼎边的人却换成了你。
+Dialogue: 0,0:00:21.60,0:00:24.80,Cinema,KouZhong,0,0,0,,正因人心会变，才要你站我身边。
+Dialogue: 0,0:00:25.35,0:00:29.40,Cinema,KouZhong,0,0,0,,哪天眼里真只剩棋局，你一拳砸醒我。

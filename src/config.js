@@ -79,20 +79,43 @@ export function parseEnvContent(content) {
   return result;
 }
 
+function loadEnvVar(envFilePath, keyName) {
+  if (process.env[keyName]?.trim()) {
+    return process.env[keyName].trim();
+  }
+  if (envFilePath && fs.existsSync(envFilePath)) {
+    const parsed = parseEnvContent(fs.readFileSync(envFilePath, "utf8"));
+    if (parsed[keyName]?.trim()) {
+      return parsed[keyName].trim();
+    }
+  }
+  return "";
+}
+
 /**
  * Load GEMINI_API_KEY from process.env first, falling back to local .env.
  */
 export function loadApiKey(envFilePath) {
-  if (process.env.GEMINI_API_KEY?.trim()) {
-    return process.env.GEMINI_API_KEY.trim();
+  return loadEnvVar(envFilePath, "GEMINI_API_KEY");
+}
+
+/**
+ * Load GEMINI_FREE_API_KEY (unbilled AI Studio Free Tier key) if configured.
+ */
+export function loadFreeApiKey(envFilePath) {
+  return loadEnvVar(envFilePath, "GEMINI_FREE_API_KEY");
+}
+
+/**
+ * Prefer GEMINI_FREE_API_KEY for lightweight text/TTS tasks, falling back to GEMINI_API_KEY.
+ */
+export function loadPreferredFreeApiKey(envFilePath) {
+  const freeKey = loadFreeApiKey(envFilePath);
+  if (freeKey) {
+    return { apiKey: freeKey, source: "GEMINI_FREE_API_KEY" };
   }
-  if (envFilePath && fs.existsSync(envFilePath)) {
-    const parsed = parseEnvContent(fs.readFileSync(envFilePath, "utf8"));
-    if (parsed.GEMINI_API_KEY?.trim()) {
-      return parsed.GEMINI_API_KEY.trim();
-    }
-  }
-  return "";
+  const paidKey = loadApiKey(envFilePath);
+  return { apiKey: paidKey, source: paidKey ? "GEMINI_API_KEY" : "" };
 }
 
 /**

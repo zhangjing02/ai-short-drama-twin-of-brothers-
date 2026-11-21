@@ -4,7 +4,13 @@ import path from "node:path";
 import readline from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { MODELS, loadApiKey, resolveProjectPaths, resolveProxyUrl } from "./config.js";
+import {
+  MODELS,
+  loadApiKey,
+  loadPreferredFreeApiKey,
+  resolveProjectPaths,
+  resolveProxyUrl,
+} from "./config.js";
 import {
   estimateImageCost,
   estimateVideoCost,
@@ -39,6 +45,11 @@ import {
   mergeStoryboardIntoBible,
 } from "./storyboard.js";
 import { extractFrame, stitchVideos, SUPPORTED_TRANSITIONS } from "./media.js";
+import {
+  formatPreflightReport,
+  formatTemplateGuide,
+  runPreflightChecks,
+} from "./preflight.js";
 
 const HELP_TEXT = `
 ai-short-film — Nano Banana 2.1 + Gemini Omni 1.2 Flash 短片生产工作流 CLI
@@ -60,6 +71,8 @@ ai-short-film — Nano Banana 2.1 + Gemini Omni 1.2 Flash 短片生产工作流 
 三、本地剪辑与工具 (0 API 费用):
   extract-frame <video.mp4> [--pos last|first]       抽取首帧或尾帧供下一镜头衔接
   stitch <v1.mp4> <v2.mp4> ... [--transition fade|dissolve|none]  多镜头转场拼接为完整成片
+  templates [walk|dialogue|keyframe|action]          查看导演标准提示词模板
+  preflight <draft|image|extend|transition> "<词>"   零费用执行一致性与防呆预检
   status [--id <interactionId前缀>]                  查看本地累计预估费用与历史链路
 
 常用参数:
@@ -76,7 +89,8 @@ ai-short-film — Nano Banana 2.1 + Gemini Omni 1.2 Flash 短片生产工作流 
   --ratio <aspect>      画幅比例（image 支持 1:1..21:9..8:1 等；video 支持 16:9 / 9:16）
   --thinking <level>    image / asset 思考深度: minimal | medium | high
   --out <path>          自定义输出路径
-  --dry-run             零费用检查参数、请求 Payload 与预算预估
+  --strict              遇高危防呆冲突直接拦截，拒绝提交 API 请求
+  --dry-run             零费用检查参数、防呆预检、请求 Payload 与预算预估
   --yes, -y             跳过运行前的费用确认
   --help, -h            显示帮助
 `;
@@ -192,6 +206,8 @@ async function executeWithBudget({
   estimate,
   outputPath,
   payload,
+  preflight,
+  strict = false,
   dryRun,
   yes,
   io,
@@ -201,9 +217,28 @@ async function executeWithBudget({
 }) {
   if (dryRun) {
     console.log(
-      JSON.stringify({ dryRun: true, command: step, model, estimate, outputPath, payload }, null, 2)
+      JSON.stringify(
+        {
+          dryRun: true,
+          command: step,
+          model,
+          estimate,
+          outputPath,
+          ...(preflight ? { preflight } : {}),
+          payload,
+        },
+        null,
+        2
+      )
     );
     return 0;
+  }
+
+  if (preflight?.warnings?.length) {
+    console.log(`\n${formatPreflightReport(preflight)}`);
+    if (strict && preflight.hasHighRisk) {
+      throw new Error("命中 --strict 高危防呆拦截，请按上述建议修改参考图或提示词后再运行。");
+    }
   }
 
   const ledger = readLedger(paths.workspace.ledger);
@@ -514,6 +549,7 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
       thinking: { type: "string" },
       id: { type: "string" },
       out: { type: "string" },
+      strict: { type: "boolean", default: false },
       "dry-run": { type: "boolean", default: false },
       yes: { type: "boolean", short: "y", default: false },
       help: { type: "boolean", short: "h", default: false },
@@ -533,6 +569,33 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
     handleStatus(paths, values.id || positionals[1]);
     return 0;
   }
+  if (command === "templates") {
+    console.log(formatTemplateGuide(positionals[1]));
+    return 0;
+  }
+  if (command === "preflight") {
+    const targetCmd = positionals[1] || "draft";
+    const rawPrompt = positionals.slice(2).join(" ").trim();
+    if (!rawPrompt) {
+      throw new Error('preflight 用法: preflight <draft|image|extend|transition> "提示词" [--project ...] [--char ...]');
+    }
+    const { prompt, refs } = values.project
+      ? enrichWithProjectContext(baseDir, values, rawPrompt)
+      : { prompt: rawPrompt, refs: values.ref };
+    const result = runPreflightChecks({
+      command: targetCmd,
+      prompt,
+      rawPrompt,
+      refs,
+      resolution: values.resolution || "360p",
+      project: values.project || "",
+    });
+    console.log(formatPreflightReport(result));
+    if (values.strict && result.hasHighRisk) {
+      throw new Error("命中 --strict 高危防呆拦截。");
+    }
+    return 0;
+  }
   if (command === "project") {
     return handleProjectCommand(baseDir, positionals);
   }
@@ -540,10 +603,15 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
     return handleMediaCommand({ command, baseDir, paths, values, positionals, deps });
   }
 
-  const getClient = () => {
+  const getClient = ({ preferFree = false } = {}) => {
     if (deps.client) return deps.client;
     const proxyUrl = resolveProxyUrl(paths.envFile);
     if (proxyUrl) console.log(`[网络代理] ${proxyUrl}`);
+    if (preferFree) {
+      const { apiKey, source } = loadPreferredFreeApiKey(paths.envFile);
+      if (source) console.log(`[API 密钥] 使用 ${source} (末尾 ...${apiKey.slice(-4)})`);
+      return createClient(apiKey, { proxyUrl });
+    }
     return createClient(loadApiKey(paths.envFile), { proxyUrl });
   };
   const pollHandlers = {
@@ -552,7 +620,14 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
   };
 
   if (command === "storyboard") {
-    return handleStoryboardCommand({ baseDir, paths, values, positionals, getClient, io: deps.io });
+    return handleStoryboardCommand({
+      baseDir,
+      paths,
+      values,
+      positionals,
+      getClient: () => getClient({ preferFree: true }),
+      io: deps.io,
+    });
   }
   if (command === "asset") {
     return handleAssetCommand({ baseDir, paths, values, positionals, getClient, io: deps.io });
@@ -566,6 +641,14 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
     const ratio = values.ratio || "16:9";
     validateImageOptions({ size, ratio, refs });
     const outputPath = values.out || buildDefaultOutputPath(paths.outputs.images, "img", "jpg");
+    const preflight = runPreflightChecks({
+      command: "image",
+      prompt,
+      rawPrompt,
+      refs,
+      resolution: size,
+      project: values.project || "",
+    });
 
     return executeWithBudget({
       paths,
@@ -573,6 +656,8 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
       model: MODELS.image,
       estimate: estimateImageCost(size),
       outputPath,
+      preflight,
+      strict: values.strict,
       dryRun: values["dry-run"],
       yes: values.yes,
       io: deps.io,
@@ -607,6 +692,14 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
     const ratio = values.ratio || "16:9";
     validateVideoOptions({ resolution, duration: durationSec, ratio, refs });
     const outputPath = values.out || buildDefaultOutputPath(paths.outputs.drafts, "draft", "mp4");
+    const preflight = runPreflightChecks({
+      command: "draft",
+      prompt,
+      rawPrompt,
+      refs,
+      resolution,
+      project: values.project || "",
+    });
 
     return executeWithBudget({
       paths,
@@ -614,6 +707,8 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
       model: MODELS.video,
       estimate: estimateVideoCost(resolution, durationSec),
       outputPath,
+      preflight,
+      strict: values.strict,
       dryRun: values["dry-run"],
       yes: values.yes,
       io: deps.io,
@@ -659,6 +754,13 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
       values.out || buildDefaultOutputPath(paths.outputs.drafts, "transition", "mp4");
     const refs = [values.start, values.end];
     validateVideoOptions({ resolution, duration: durationSec, ratio, refs });
+    const preflight = runPreflightChecks({
+      command: "transition",
+      prompt: rawPrompt,
+      rawPrompt,
+      refs,
+      resolution,
+    });
 
     return executeWithBudget({
       paths,
@@ -666,6 +768,8 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
       model: MODELS.video,
       estimate: estimateVideoCost(resolution, durationSec),
       outputPath,
+      preflight,
+      strict: values.strict,
       dryRun: values["dry-run"],
       yes: values.yes,
       io: deps.io,
@@ -721,6 +825,13 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
     const ratio = values.ratio || parent?.ratio || "16:9";
     validateVideoOptions({ resolution, duration: durationSec, ratio, refs: values.ref });
     const outputPath = values.out || buildDefaultOutputPath(paths.outputs.edits, "edit", "mp4");
+    const preflight = runPreflightChecks({
+      command: "edit",
+      prompt,
+      rawPrompt: prompt,
+      refs: values.ref,
+      resolution,
+    });
 
     return executeWithBudget({
       paths,
@@ -728,6 +839,8 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
       model: MODELS.video,
       estimate: estimateVideoCost(resolution, durationSec),
       outputPath,
+      preflight,
+      strict: values.strict,
       dryRun: values["dry-run"],
       yes: values.yes,
       io: deps.io,
@@ -782,6 +895,13 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
     const ratio = values.ratio || parent?.ratio || "16:9";
     validateVideoOptions({ resolution, duration: durationSec, ratio, refs: [] });
     const outputPath = values.out || buildDefaultOutputPath(paths.outputs.edits, "extend", "mp4");
+    const preflight = runPreflightChecks({
+      command: "extend",
+      prompt,
+      rawPrompt: prompt,
+      refs: [],
+      resolution,
+    });
 
     return executeWithBudget({
       paths,
@@ -789,6 +909,8 @@ export async function runCli(argv = process.argv.slice(2), deps = {}) {
       model: MODELS.video,
       estimate: estimateVideoCost(resolution, durationSec),
       outputPath,
+      preflight,
+      strict: values.strict,
       dryRun: values["dry-run"],
       yes: values.yes,
       io: deps.io,
