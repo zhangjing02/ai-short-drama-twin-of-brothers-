@@ -125,32 +125,49 @@ ${storyText}
 """`;
 }
 
+function isTransientCapacityError(err) {
+  const status = err?.status ?? err?.statusCode;
+  if (status === 503 || status === 429) return true;
+  return /503|UNAVAILABLE|high demand|429|RESOURCE_EXHAUSTED/i.test(String(err?.message || ""));
+}
+
 /**
  * Call Gemini text model with JSON Schema to generate a structured storyboard plan.
+ * Falls back to fallbackModel (default MODELS.text) when a newer model returns 503/429.
  */
 export async function generateStoryboard(
   ai,
-  { storyText, existingBible = null, model = MODELS.text }
+  { storyText, existingBible = null, model = MODELS.text, fallbackModel = MODELS.text }
 ) {
   if (!storyText?.trim()) {
     throw new Error("Story text cannot be empty.");
   }
-  const response = await ai.models.generateContent({
-    model,
-    contents: buildStoryboardPrompt(storyText, existingBible),
-    config: {
-      responseMimeType: "application/json",
-      responseJsonSchema: STORYBOARD_RESPONSE_SCHEMA,
-      temperature: 0.4,
-    },
-  });
+  const contents = buildStoryboardPrompt(storyText, existingBible);
+  const config = {
+    responseMimeType: "application/json",
+    responseJsonSchema: STORYBOARD_RESPONSE_SCHEMA,
+    temperature: 0.4,
+  };
+
+  let usedModel = model;
+  let response;
+  try {
+    response = await ai.models.generateContent({ model, contents, config });
+  } catch (err) {
+    if (model !== fallbackModel && fallbackModel && isTransientCapacityError(err)) {
+      usedModel = fallbackModel;
+      response = await ai.models.generateContent({ model: fallbackModel, contents, config });
+    } else {
+      throw err;
+    }
+  }
 
   const text = response?.text;
   if (!text) {
     throw new Error("Storyboard generation returned empty response text.");
   }
   const storyboard = JSON.parse(text);
-  return { storyboard, usageMetadata: response.usageMetadata || null };
+  return { storyboard, usageMetadata: response.usageMetadata || null, usedModel };
 }
 
 /**

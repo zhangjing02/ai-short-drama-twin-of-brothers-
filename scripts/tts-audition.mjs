@@ -4,9 +4,16 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loadPreferredFreeApiKey, resolveProxyUrl } from "../src/config.js";
 import { createClient } from "../src/client.js";
+import {
+  listVoices,
+  createPromptedVoice,
+  saveVoiceAlias,
+  resolveVoiceSpec,
+} from "../src/voices.js";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 export const DEFAULT_TTS_MODEL = "gemini-3.8-flash-tts";
+export const DEFAULT_VOICES_FILE = path.join(REPO_ROOT, "projects/datang-shuanglong/voices.json");
 
 const PRESET_SCRIPTS = Object.freeze({
   walk: [
@@ -216,6 +223,21 @@ function loadDialogueLines({ preset = "walk", scriptPath = "" }) {
   return PRESET_SCRIPTS[preset];
 }
 
+async function handleListVoices(ai, { customOnly = false, voicesFile }) {
+  const voices = await listVoices(ai, { customOnly, pageSize: 50 });
+  console.log(`=== 云端声线列表 (${voices.length} 条) ===`);
+  for (const v of voices) {
+    console.log(
+      `- ${v.id} | type=${v.type} | name="${v.display_name || ""}" | lang=${v.language_code || "-"} | pitch=${v.pitch || "-"}`
+    );
+  }
+  if (fs.existsSync(voicesFile)) {
+    const reg = JSON.parse(fs.readFileSync(voicesFile, "utf8"));
+    console.log(`\n=== 本地注册表 (${voicesFile}) ===`);
+    console.log(JSON.stringify(reg.voices || {}, null, 2));
+  }
+}
+
 async function main() {
   const { values, positionals } = parseArgs({
     args: process.argv.slice(2),
@@ -224,14 +246,17 @@ async function main() {
       script: { type: "string", default: "" },
       "kou-voice": { type: "string", default: "Fenrir" },
       "xu-voice": { type: "string", default: "Achird" },
+      "list-voices": { type: "boolean", default: false },
+      "custom-only": { type: "boolean", default: false },
+      "remix-alias": { type: "string", default: "" },
+      "voice-prompt": { type: "string", default: "" },
+      "base-voice": { type: "string", default: "" },
+      "display-name": { type: "string", default: "" },
+      "save-sample": { type: "string", default: "" },
+      "voices-file": { type: "string", default: DEFAULT_VOICES_FILE },
     },
     allowPositionals: true,
   });
-
-  const model = positionals[0] || DEFAULT_TTS_MODEL;
-  const outArg = positionals[1] || "outputs/short-drama/walking-depth/tts-3.8-audition.wav";
-  const outPath = path.isAbsolute(outArg) ? outArg : path.resolve(REPO_ROOT, outArg);
-  const lines = loadDialogueLines({ preset: values.preset, scriptPath: values.script });
 
   const envPath = path.join(REPO_ROOT, ".env");
   const { apiKey, source } = loadPreferredFreeApiKey(envPath);
@@ -241,9 +266,67 @@ async function main() {
   console.log(`[API 密钥] TTS 使用 ${source} (末尾 ...${apiKey.slice(-4)})`);
 
   const ai = createClient(apiKey, { proxyUrl: resolveProxyUrl(envPath) });
+  const voicesFile = path.isAbsolute(values["voices-file"])
+    ? values["voices-file"]
+    : path.resolve(REPO_ROOT, values["voices-file"]);
+
+  if (values["list-voices"]) {
+    await handleListVoices(ai, { customOnly: values["custom-only"], voicesFile });
+    return;
+  }
+
+  if (values["remix-alias"]) {
+    if (!values["voice-prompt"]) {
+      throw new Error("--remix-alias requires --voice-prompt");
+    }
+    const created = await createPromptedVoice(ai, {
+      displayName: values["display-name"] || values["remix-alias"],
+      prompt: values["voice-prompt"],
+      baseVoice: values["base-voice"],
+      languageCode: "zh-CN",
+    });
+    let sampleSavedPath = "";
+    if (values["save-sample"] && created.sampleAudio?.data) {
+      sampleSavedPath = path.isAbsolute(values["save-sample"])
+        ? values["save-sample"]
+        : path.resolve(REPO_ROOT, values["save-sample"]);
+      saveAudioBuffer(
+        Buffer.from(created.sampleAudio.data, "base64"),
+        created.sampleAudio.mime_type || "audio/wav",
+        sampleSavedPath
+      );
+      console.log(`Saved remix preview sample -> ${sampleSavedPath}`);
+    }
+    saveVoiceAlias(voicesFile, values["remix-alias"], {
+      id: created.id,
+      displayName: created.displayName,
+      baseVoice: created.baseVoice || values["base-voice"],
+      prompt: values["voice-prompt"],
+      languageCode: "zh-CN",
+      model: created.model,
+      expireTime: created.expireTime,
+      samplePath: sampleSavedPath ? path.relative(REPO_ROOT, sampleSavedPath) : "",
+    });
+    console.log(
+      `Created & saved voice alias "${values["remix-alias"]}" -> ${created.id} (base=${created.baseVoice || "none"})`
+    );
+    if (!values.script && !positionals[1]) {
+      return;
+    }
+  }
+
+  const model = positionals[0] || DEFAULT_TTS_MODEL;
+  const outArg = positionals[1] || "outputs/short-drama/walking-depth/tts-3.8-audition.wav";
+  const outPath = path.isAbsolute(outArg) ? outArg : path.resolve(REPO_ROOT, outArg);
+  const lines = loadDialogueLines({ preset: values.preset, scriptPath: values.script });
+
+  const kouVoice = resolveVoiceSpec(values["kou-voice"], voicesFile, "Fenrir");
+  const xuVoice = resolveVoiceSpec(values["xu-voice"], voicesFile, "Achird");
+  console.log(`[声线解析] KouZhong -> ${kouVoice} | XuZiling -> ${xuVoice}`);
+
   const speakerVoices = [
-    { speaker: "KouZhong", voice: values["kou-voice"] },
-    { speaker: "XuZiling", voice: values["xu-voice"] },
+    { speaker: "KouZhong", voice: kouVoice },
+    { speaker: "XuZiling", voice: xuVoice },
   ];
 
   const isInteractionsTts = /gemini-3\.8/i.test(model);

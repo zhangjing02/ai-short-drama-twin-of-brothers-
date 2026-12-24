@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "voices": {
+    "xu_ziling": {
+      "id": "voice_dyom6x26l2ul",
+      "displayName": "Xu Ziling Calm",
+      "baseVoice": "",
+      "prompt": "A calm, lucid, unhurried young man in his early twenties with a clear, gentle, slightly airy voice, relaxed everyday Mandarin cadence, quiet inner composure.",
+      "languageCode": "zh-CN",
+      "model": "models/gemini-3.8-flash-tts",
+      "expireTime": "2027-11-25T07:14:55.539525774Z",
+      "samplePath": "outputs/short-drama/shuanglong-zhizhi/voice-auditions/xu-ziling-prompted-preview.wav",
+      "updatedAt": "2026-11-25T07:14:57.815Z"
+    }
+  }
+}

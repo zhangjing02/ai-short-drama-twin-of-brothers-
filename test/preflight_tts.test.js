@@ -13,7 +13,13 @@ import {
 import { runCli } from "../src/cli.js";
 import { upsertBibleAsset, initFilmProject } from "../src/bible.js";
 import { buildInteractionsTtsInput, extractAudioOutput } from "../scripts/tts-audition.mjs";
-import { loadFreeApiKey, loadPreferredFreeApiKey } from "../src/config.js";
+import { loadFreeApiKey, loadPreferredFreeApiKey, MODELS } from "../src/config.js";
+import {
+  createPromptedVoice,
+  saveVoiceAlias,
+  resolveVoiceSpec,
+} from "../src/voices.js";
+import { generateStoryboard } from "../src/storyboard.js";
 
 test("preflight detects drawn-weapon mismatch, lighting conflict, walk stagnation, and audio ambiguity", () => {
   const res = runPreflightChecks({
@@ -138,4 +144,84 @@ test("loadPreferredFreeApiKey prefers GEMINI_FREE_API_KEY and falls back to GEMI
     if (prevFree !== undefined) process.env.GEMINI_FREE_API_KEY = prevFree;
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("createPromptedVoice handles base_voice case retry and local voice alias resolution", async () => {
+  const calls = [];
+  const mockAi = {
+    voices: {
+      create: async (body) => {
+        calls.push(body);
+        if (body.voice.prompted.base_voice === "enceladus") {
+          const err = new Error("INVALID_ARGUMENT: unknown base_voice");
+          err.status = 400;
+          throw err;
+        }
+        return {
+          id: "voice_xu_custom_01",
+          display_name: body.voice.display_name,
+          type: "prompted",
+          model: "gemini-3.8-voice-design",
+          expire_time: "2027-11-25T00:00:00Z",
+          sample_audio: { data: "UklGRg==", mime_type: "audio/wav" },
+        };
+      },
+    },
+  };
+
+  const created = await createPromptedVoice(mockAi, {
+    displayName: "Xu Ziling",
+    baseVoice: "enceladus",
+    prompt: "calm clear voice",
+  });
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].store, true);
+  assert.equal(calls[0].voice.type, "prompted");
+  assert.equal(calls[1].voice.prompted.base_voice, "Enceladus");
+  assert.equal(created.id, "voice_xu_custom_01");
+  assert.equal(created.sampleAudio.mime_type, "audio/wav");
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ai-short-film-voices-"));
+  try {
+    const regPath = path.join(tmpDir, "voices.json");
+    saveVoiceAlias(regPath, "xu_ziling", { id: created.id, baseVoice: created.baseVoice });
+    assert.equal(resolveVoiceSpec("xu_ziling", regPath, "Achird"), "voice_xu_custom_01");
+    assert.equal(resolveVoiceSpec("Fenrir", regPath, "Achird"), "Fenrir");
+    assert.equal(resolveVoiceSpec("", regPath, "Achird"), "Achird");
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("generateStoryboard falls back to MODELS.text on 503/429 transient errors", async () => {
+  const attempted = [];
+  const fakePayload = {
+    title: "Test",
+    era: "Sui",
+    visualStyle: "Cinematic",
+    characters: [],
+    scenes: [],
+    shots: [],
+  };
+  const mockAi = {
+    models: {
+      generateContent: async ({ model }) => {
+        attempted.push(model);
+        if (model === "gemini-3.8-flash") {
+          const err = new Error("This model is currently experiencing high demand");
+          err.status = 503;
+          throw err;
+        }
+        return { text: JSON.stringify(fakePayload), usageMetadata: { totalTokenCount: 120 } };
+      },
+    },
+  };
+
+  const res = await generateStoryboard(mockAi, {
+    storyText: "寇仲与徐子陵走在扬州长街上。",
+    model: "gemini-3.8-flash",
+  });
+  assert.deepEqual(attempted, ["gemini-3.8-flash", MODELS.text]);
+  assert.equal(res.usedModel, MODELS.text);
+  assert.equal(res.storyboard.title, "Test");
 });

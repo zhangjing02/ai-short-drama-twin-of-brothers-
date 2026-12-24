@@ -85,8 +85,9 @@ npm run film -- stitch shot1.mp4 shot2.mp4 --transition dissolve --out final.mp4
 npm run film -- templates walk
 npm run film -- preflight draft "walking down street" --project datang-shuanglong --char kou_zhong --strict
 
-# 独立 3.8 TTS 双人配音试听 (Audio-First)
-node scripts/tts-audition.mjs gemini-3.8-flash-tts outputs/short-drama/demo/tts.wav --preset walk
+# 独立 3.8 TTS 双人配音试听 & 自定义声线重混 (Audio-First)
+node scripts/tts-audition.mjs --remix-alias xu_ziling --base-voice Enceladus --display-name "Xu Ziling" --voice-prompt "..." --save-sample outputs/short-drama/demo/xu-preview.wav
+node scripts/tts-audition.mjs gemini-3.8-flash-tts outputs/short-drama/demo/tts.wav --script projects/datang-shuanglong/shorts/shuanglong-zhizhi/zhizhi-colloquial-v3.json --kou-voice Fenrir --xu-voice xu_ziling
 ```
 
 ---
@@ -96,4 +97,4 @@ node scripts/tts-audition.mjs gemini-3.8-flash-tts outputs/short-drama/demo/tts.
 1. **投拍前必须过 `preflight`**：凡涉及 `--project` 注入人物全身持械图（如出鞘重刀）去拍日常闲逛/茶馆戏，务必先经 `preflight --strict` 检查；命中 `weapon-pose-mismatch` 时，必须先用 `templates keyframe` 生成收刀入鞘关键帧，再配纯脸部裁切图锚定骨相，严禁直接混用持刀立绘开拍。
 2. **明确口型或环境音策略**：`draft`/`extend` 提示词必须显式二选一——要嘛指定 `Ambient audio only, NO dialogue` 留静默街景后配独立 TTS，要嘛用引号写清说话人与简短中文台词让模型生成自然口型；禁止留空任由模型自发乱配播音腔。
 3. **同景连续优先原镜 `extend`**：室内或同光影连戏禁止拼入另一时段参考图（防“白天进门、室内天黑”）。
-4. **独立配音使用 `gemini-3.8-flash-tts`**：通过 `scripts/tts-audition.mjs` 走 Interactions API `speech_metadata` 分轨生成标准 RIFF WAV 音频，禁止在正文里硬写 `KouZhong:` 前缀以免照读。
+4. **独立配音使用 `gemini-3.8-flash-tts`**：通过 `scripts/tts-audition.mjs` 走 Interactions API `speech_metadata` 分轨生成标准 RIFF WAV 音频，禁止在正文里硬写 `KouZhong:` 前缀以免照读；自定义重混声线 ID 统一沉淀于 `projects/datang-shuanglong/voices.json`（可通过 `--kou-voice` / `--xu-voice` 传入别名自动解析），并全部优先走 `GEMINI_FREE_API_KEY`。
